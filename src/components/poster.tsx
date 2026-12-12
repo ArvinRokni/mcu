@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { posterFiles } from "@/data/posters";
 import type { Title } from "@/data/types";
 import { formatYear, hashString } from "@/lib/format";
 
@@ -37,7 +38,9 @@ export function Poster({
   const [imageFailed, setImageFailed] = useState(false);
   const hue = (phaseHues[title.phase] + (hashString(title.slug) % 28) - 14 + 360) % 360;
   const monogram = title.title.replace(/^(the|a|an)\s+/i, "").slice(0, 1).toUpperCase();
-  const hasImage = Boolean(title.poster) && !imageFailed;
+  const localPoster = posterFiles[title.slug];
+  const posterSrc = title.poster ?? (localPoster ? `/posters/${localPoster}` : undefined);
+  const hasImage = Boolean(posterSrc) && !imageFailed;
   const isSeriesTitle = title.kind === "series";
   const style = { "--hue": String(hue) } as CSSProperties;
 
@@ -47,7 +50,7 @@ export function Poster({
         // eslint-disable-next-line @next/next/no-img-element -- poster URLs are optional external assets with a graceful fallback.
         <img
           className="poster__img"
-          src={title.poster}
+          src={posterSrc}
           alt={`پوستر ${isSeriesTitle ? "سریال" : "فیلم"} ${title.titleFa}`}
           loading={priority ? "eager" : "lazy"}
           onError={() => setImageFailed(true)}
