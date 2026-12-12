@@ -91,6 +91,14 @@ export function XIcon(props: IconProps) {
   );
 }
 
+export function CheckIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="m20 6-11 11-5-5" />
+    </IconBase>
+  );
+}
+
 export function FilmIcon(props: IconProps) {
   return (
     <IconBase {...props}>

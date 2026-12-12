@@ -10,6 +10,8 @@ import {
   XIcon,
 } from "@/components/icons";
 import { Poster } from "@/components/poster";
+import { WatchToggle } from "@/components/watch-toggle";
+import { useWatch } from "@/components/watch-provider";
 import type {
   MediaKind,
   PhaseInfo,
@@ -30,6 +32,7 @@ import { getTitleHref, isSeries } from "@/lib/media";
 type PhaseFilter = "all" | PhaseNumber;
 type StatusFilter = "all" | TitleStatus;
 type KindFilter = "all" | MediaKind;
+type WatchFilter = "all" | "watched" | "unwatched";
 
 function normalize(value: string): string {
   return value
@@ -143,10 +146,13 @@ function TitleCard({ item, phase }: { item: Title; phase: PhaseInfo }) {
             با بازی {item.cast.slice(0, 3).map((member) => member.name).join("، ")}
           </p>
 
-          <Link className="film-card__cta" href={href}>
-            {series ? "جزئیات سریال" : "جزئیات فیلم"}
-            <ArrowLeftIcon aria-hidden="true" />
-          </Link>
+          <div className="film-card__actions">
+            <Link className="film-card__cta" href={href}>
+              {series ? "جزئیات سریال" : "جزئیات فیلم"}
+              <ArrowLeftIcon aria-hidden="true" />
+            </Link>
+            <WatchToggle slug={item.slug} kind={item.kind} size="card" />
+          </div>
         </div>
       </article>
     </div>
@@ -154,10 +160,12 @@ function TitleCard({ item, phase }: { item: Title; phase: PhaseInfo }) {
 }
 
 export function TimelineExplorer() {
+  const { ready, isWatched, authenticated, loginEnabled, saving } = useWatch();
   const [query, setQuery] = useState("");
   const [phaseFilter, setPhaseFilter] = useState<PhaseFilter>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
+  const [watchFilter, setWatchFilter] = useState<WatchFilter>("all");
 
   const normalizedQuery = normalize(query);
 
@@ -176,9 +184,17 @@ export function TimelineExplorer() {
           return false;
         }
 
+        if (watchFilter !== "all") {
+          const watched = isWatched(item.slug);
+
+          if ((watchFilter === "watched") !== watched) {
+            return false;
+          }
+        }
+
         return matchesQuery(item, normalizedQuery);
       }),
-    [kindFilter, phaseFilter, statusFilter, normalizedQuery],
+    [kindFilter, phaseFilter, statusFilter, watchFilter, normalizedQuery, isWatched],
   );
 
   const visiblePhases = phases.filter((phase) => {
@@ -193,14 +209,19 @@ export function TimelineExplorer() {
     normalizedQuery.length > 0 ||
     phaseFilter !== "all" ||
     statusFilter !== "all" ||
-    kindFilter !== "all";
+    kindFilter !== "all" ||
+    watchFilter !== "all";
 
   const resetFilters = () => {
     setQuery("");
     setPhaseFilter("all");
     setStatusFilter("all");
     setKindFilter("all");
+    setWatchFilter("all");
   };
+
+  const watchedTotal = titles.filter((item) => isWatched(item.slug)).length;
+  const watchedPercent = Math.round((watchedTotal / Math.max(1, titles.length)) * 100);
 
   return (
     <section className="section" id="timeline" aria-labelledby="timeline-title">
@@ -312,6 +333,32 @@ export function TimelineExplorer() {
               </div>
             </div>
 
+            {ready ? (
+              <div className="timeline-toolbar__row">
+                <div className="filter-group" role="group" aria-label="فیلتر وضعیت تماشا">
+                  {[
+                    { value: "all" as const, label: "همه" },
+                    { value: "watched" as const, label: "دیده‌شده" },
+                    { value: "unwatched" as const, label: "ندیده" },
+                  ].map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className={`filter-chip${watchFilter === option.value ? " is-active" : ""}`}
+                      onClick={() => setWatchFilter(option.value)}
+                      aria-pressed={watchFilter === option.value}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+
+                <span className="timeline-status">
+                  {formatFaNumber(watchedTotal)} دیده‌شده
+                </span>
+              </div>
+            ) : null}
+
             <div className="timeline-summary" aria-live="polite">
               <span>
                 نمایش <strong>{formatFaNumber(filteredTitles.length)}</strong> اثر
@@ -323,6 +370,42 @@ export function TimelineExplorer() {
                 </button>
               ) : null}
             </div>
+
+            {ready ? (
+              <div className="watch-progress">
+                <div className="watch-progress__head">
+                  <span>
+                    شما <strong>{formatFaNumber(watchedTotal)}</strong> از{" "}
+                    {formatFaNumber(titles.length)} اثر را دیده‌اید
+                  </span>
+                  <span className="watch-progress__state">
+                    {authenticated ? (
+                      saving ? (
+                        "در حال ذخیره در حساب پاد…"
+                      ) : (
+                        "ذخیره‌شده در حساب پاد"
+                      )
+                    ) : loginEnabled ? (
+                      <a href={`/api/auth/login?redirect=${encodeURIComponent("/#timeline")}`}>
+                        ورود با پاد برای ذخیره روی حساب
+                      </a>
+                    ) : (
+                      "ذخیره در همین مرورگر"
+                    )}
+                  </span>
+                </div>
+                <div
+                  className="watch-progress__bar"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={titles.length}
+                  aria-valuenow={watchedTotal}
+                  aria-label="پیشرفت تماشا"
+                >
+                  <span style={{ width: `${watchedPercent}%` }} />
+                </div>
+              </div>
+            ) : null}
           </div>
 
           {visiblePhases.length === 0 ? (

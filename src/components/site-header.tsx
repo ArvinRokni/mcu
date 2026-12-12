@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountMenu } from "@/components/account-menu";
 import { ArrowLeftIcon, LogoIcon } from "@/components/icons";
 import { releasedTitles } from "@/data/titles";
 import { getTitleHref } from "@/lib/media";
@@ -31,12 +32,15 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {latest ? (
-          <Link className="header-cta" href={getTitleHref(latest)}>
-            آخرین انتشار
-            <ArrowLeftIcon aria-hidden="true" />
-          </Link>
-        ) : null}
+        <div className="site-header__actions">
+          {latest ? (
+            <Link className="header-cta header-cta--latest" href={getTitleHref(latest)}>
+              آخرین انتشار
+              <ArrowLeftIcon aria-hidden="true" />
+            </Link>
+          ) : null}
+          <AccountMenu />
+        </div>
       </div>
 
       <nav className="site-header__mobile container" aria-label="ناوبری موبایل">

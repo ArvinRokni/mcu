@@ -10,6 +10,8 @@ import {
   TvIcon,
 } from "@/components/icons";
 import { Poster } from "@/components/poster";
+import { SeriesWatch } from "@/components/series-watch";
+import { WatchToggle } from "@/components/watch-toggle";
 import type { Title } from "@/data/types";
 import { getTitlePosition, titles, getAdjacentTitles } from "@/data/titles";
 import { getPhaseByNumber, getSagaById } from "@/data/phases";
@@ -203,6 +205,7 @@ export function TitleDetail({ item }: { item: Title }) {
               <p className="detail-lead">{item.synopsis}</p>
 
               <div className="detail-actions">
+                <WatchToggle slug={item.slug} kind={item.kind} />
                 <Link className="btn btn--primary" href="/#timeline">
                   بازگشت به تایم‌لاین
                   <ArrowLeftIcon aria-hidden="true" />
@@ -241,6 +244,15 @@ export function TitleDetail({ item }: { item: Title }) {
             </div>
           </div>
         </header>
+
+        {item.kind === "series" ? (
+          <SeriesWatch
+            slug={item.slug}
+            seasonNumber={item.seasonNumber}
+            episodes={item.episodes}
+            upcoming={isUpcoming}
+          />
+        ) : null}
 
         <section className="detail-section" aria-labelledby="cast-title">
           <div className="detail-section__head">

@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Oswald, Vazirmatn } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { WatchProvider } from "@/components/watch-provider";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./timeline.css";
 import "./pages.css";
+import "./watch.css";
 
 const vazirmatn = Vazirmatn({
   variable: "--font-vazirmatn",
@@ -78,11 +80,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="cosmos__glow cosmos__glow--violet" />
           <div className="cosmos__glow cosmos__glow--teal" />
         </div>
-        <SiteHeader />
-        <main id="main-content" className="site-main">
-          {children}
-        </main>
-        <SiteFooter />
+        <WatchProvider>
+          <SiteHeader />
+          <main id="main-content" className="site-main">
+            {children}
+          </main>
+          <SiteFooter />
+        </WatchProvider>
       </body>
     </html>
   );
