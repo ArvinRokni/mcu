@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { ArrowLeftIcon, LogoIcon } from "@/components/icons";
+import { releasedFilms } from "@/data/films";
+
+const navItems = [
+  { href: "/#timeline", label: "تایم‌لاین" },
+  { href: "/#sagas", label: "ساگاها" },
+  { href: "/#about", label: "درباره" },
+];
+
+export function SiteHeader() {
+  const latest = releasedFilms[releasedFilms.length - 1];
+
+  return (
+    <header className="site-header">
+      <div className="container site-header__inner">
+        <Link href="/" className="brand" aria-label="MCU Timeline — صفحه اصلی">
+          <LogoIcon className="brand__mark" />
+          <span className="brand__text">
+            MCU
+            <small>تایم‌لاین</small>
+          </span>
+        </Link>
+
+        <nav className="site-nav" aria-label="ناوبری اصلی">
+          {navItems.map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        {latest ? (
+          <Link className="header-cta" href={`/movies/${latest.slug}`}>
+            آخرین اکران
+            <ArrowLeftIcon aria-hidden="true" />
+          </Link>
+        ) : null}
+      </div>
+
+      <nav className="site-header__mobile container" aria-label="ناوبری موبایل">
+        {navItems.map((item) => (
+          <Link key={item.href} href={item.href}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}
