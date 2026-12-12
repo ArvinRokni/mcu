@@ -1,43 +1,51 @@
 import Link from "next/link";
-import { ArrowLeftIcon, CalendarIcon, FilmIcon, LayersIcon, SparkleIcon } from "@/components/icons";
+import { ArrowLeftIcon, CalendarIcon, FilmIcon, LayersIcon, SparkleIcon, TvIcon } from "@/components/icons";
 import { Poster } from "@/components/poster";
-import { films, getFilmBySlug, releasedFilms, upcomingFilms } from "@/data/films";
-import { phases, sagas } from "@/data/phases";
+import {
+  titles,
+  getTitleBySlug,
+  movies,
+  releasedTitles,
+  seriesTitles,
+  upcomingTitles,
+} from "@/data/titles";
+import { phases } from "@/data/phases";
 import { formatFaDate, formatFaNumber, formatFaYear } from "@/lib/format";
+import { getTitleHref } from "@/lib/media";
 
 export function Hero() {
-  const firstFilm = films[0];
-  const latestReleased = releasedFilms[releasedFilms.length - 1];
-  const centerFilm = getFilmBySlug("the-avengers") ?? latestReleased;
-  const closingFilm = getFilmBySlug("avengers-endgame") ?? films[films.length - 1];
-  const nextUpcoming = upcomingFilms[0];
-  const lastFilm = films[films.length - 1];
+  const firstTitle = titles[0];
+  const latestReleased = releasedTitles[releasedTitles.length - 1];
+  const centerTitle = getTitleBySlug("the-avengers") ?? latestReleased;
+  const closingTitle = getTitleBySlug("avengers-endgame") ?? titles[titles.length - 1];
+  const nextUpcoming = upcomingTitles[0];
+  const lastTitle = titles[titles.length - 1];
   const spanYears =
-    firstFilm && lastFilm ? `${formatFaYear(firstFilm.releaseDate)}–${formatFaYear(lastFilm.releaseDate)}` : "";
+    firstTitle && lastTitle ? `${formatFaYear(firstTitle.releaseDate)}–${formatFaYear(lastTitle.releaseDate)}` : "";
 
   const stats = [
-    { value: formatFaNumber(films.length), label: "فیلم در تایم‌لاین" },
+    { value: formatFaNumber(titles.length), label: "اثر در تایم‌لاین" },
+    { value: formatFaNumber(movies.length), label: "فیلم سینمایی" },
+    { value: formatFaNumber(seriesTitles.length), label: "سریال تلویزیونی" },
     { value: formatFaNumber(phases.length), label: "فاز داستانی" },
-    { value: formatFaNumber(sagas.length), label: "ساگا" },
-    { value: formatFaNumber(Number(lastFilm.releaseDate.slice(0, 4)) - Number(firstFilm.releaseDate.slice(0, 4)) + 1), label: "سال سینما" },
   ];
 
   const posterCards = [
-    { film: firstFilm, className: "hero-stack__card--one" },
-    { film: centerFilm, className: "hero-stack__card--two" },
-    { film: closingFilm, className: "hero-stack__card--three" },
-  ].filter((card): card is { film: NonNullable<typeof card.film>; className: string } => Boolean(card.film));
+    { title: firstTitle, className: "hero-stack__card--one" },
+    { title: centerTitle, className: "hero-stack__card--two" },
+    { title: closingTitle, className: "hero-stack__card--three" },
+  ].filter((card): card is { title: NonNullable<typeof card.title>; className: string } => Boolean(card.title));
 
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
         <div className="hero__content">
           {nextUpcoming ? (
-            <Link className="hero__badge" href={`/movies/${nextUpcoming.slug}`}>
-              فیلم بعدی: {nextUpcoming.titleFa} — {formatFaDate(nextUpcoming.releaseDate)}
+            <Link className="hero__badge" href={getTitleHref(nextUpcoming)}>
+              بعدی: {nextUpcoming.titleFa} — {formatFaDate(nextUpcoming.releaseDate)}
             </Link>
           ) : (
-            <span className="hero__badge">همه فیلم‌ها اکران شده‌اند</span>
+            <span className="hero__badge">همه آثار منتشر شده‌اند</span>
           )}
 
           <h1 className="hero__title" id="hero-title">
@@ -46,9 +54,9 @@ export function Hero() {
           </h1>
 
           <p className="hero__lead">
-            {formatFaNumber(films.length)} فیلم، {formatFaNumber(phases.length)} فاز و دو ساگا؛ از نخستین پرواز
-            آیرون‌من تا نبرد نهایی جهان‌های موازی. هر فیلم را انتخاب کنید تا کارگردان، تاریخ
-            اکران، خلاصه داستان و بازیگرانش را ببینید.
+            {formatFaNumber(titles.length)} فیلم و سریال، {formatFaNumber(phases.length)} فاز و دو ساگا؛ از نخستین
+            پرواز آیرون‌من تا نبرد نهایی جهان‌های موازی. هر اثر را انتخاب کنید تا سازنده، تاریخ
+            انتشار، خلاصه داستان و بازیگرانش را ببینید.
           </p>
 
           <div className="hero__actions">
@@ -57,9 +65,9 @@ export function Hero() {
               <ArrowLeftIcon aria-hidden="true" />
             </Link>
             {latestReleased ? (
-              <Link className="btn btn--ghost" href={`/movies/${latestReleased.slug}`}>
+              <Link className="btn btn--ghost" href={getTitleHref(latestReleased)}>
                 <SparkleIcon aria-hidden="true" />
-                آخرین اکران: {latestReleased.titleFa}
+                آخرین انتشار: {latestReleased.titleFa}
               </Link>
             ) : null}
           </div>
@@ -83,17 +91,21 @@ export function Hero() {
               از ساگای بی‌نهایت تا چندجهانی
             </span>
             <span>
-              <CalendarIcon aria-hidden="true" />
-              {formatFaNumber(releasedFilms.length)} اکران‌شده
+              {latestReleased && latestReleased.kind === "series" ? (
+                <TvIcon aria-hidden="true" />
+              ) : (
+                <CalendarIcon aria-hidden="true" />
+              )}
+              {formatFaNumber(releasedTitles.length)} منتشرشده
             </span>
           </p>
         </div>
 
         <div className="hero__visual" aria-hidden="true">
           <div className="hero-stack">
-            {posterCards.map(({ film, className }) => (
-              <div key={film.slug} className={`hero-stack__card ${className}`}>
-                <Poster film={film} priority />
+            {posterCards.map(({ title, className }) => (
+              <div key={title.slug} className={`hero-stack__card ${className}`}>
+                <Poster title={title} priority />
               </div>
             ))}
           </div>

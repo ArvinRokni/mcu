@@ -2,7 +2,9 @@ export type PhaseNumber = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type SagaId = "infinity" | "multiverse";
 
-export type FilmStatus = "released" | "upcoming";
+export type TitleStatus = "released" | "upcoming";
+
+export type MediaKind = "movie" | "series";
 
 export interface CastMember {
   name: string;
@@ -10,21 +12,36 @@ export interface CastMember {
   photo?: string;
 }
 
-export interface Film {
+interface TitleBase {
   slug: string;
-  number: number;
   title: string;
   titleFa: string;
   releaseDate: string;
   phase: PhaseNumber;
-  status: FilmStatus;
-  director: string;
-  runtime?: number;
+  status: TitleStatus;
   synopsis: string;
   cast: CastMember[];
   poster?: string;
   backdrop?: string;
 }
+
+export interface Movie extends TitleBase {
+  kind: "movie";
+  number: number;
+  director: string;
+  runtime?: number;
+}
+
+export interface Series extends TitleBase {
+  kind: "series";
+  creator: string;
+  seasonNumber: number;
+  episodes?: number;
+  network: string;
+  endDate?: string;
+}
+
+export type Title = Movie | Series;
 
 export interface PhaseInfo {
   number: PhaseNumber;

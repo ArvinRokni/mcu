@@ -42,6 +42,10 @@ export function formatRuntime(minutes: number): string {
   return `${formatFaNumber(minutes)} دقیقه`;
 }
 
+export function formatEpisodes(count: number): string {
+  return `${formatFaNumber(count)} قسمت`;
+}
+
 export function getInitials(name: string): string {
   const parts = name
     .replace(/[^\p{L}\s.'-]/gu, " ")

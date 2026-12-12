@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import type { Film } from "@/data/types";
+import type { Title } from "@/data/types";
 import { formatYear, hashString } from "@/lib/format";
 
 const phaseHues: Record<number, number> = {
@@ -26,18 +26,19 @@ function titleClass(title: string): string {
 }
 
 export function Poster({
-  film,
+  title,
   className,
   priority = false,
 }: {
-  film: Film;
+  title: Title;
   className?: string;
   priority?: boolean;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
-  const hue = (phaseHues[film.phase] + (hashString(film.slug) % 28) - 14 + 360) % 360;
-  const monogram = film.title.replace(/^(the|a|an)\s+/i, "").slice(0, 1).toUpperCase();
-  const hasImage = Boolean(film.poster) && !imageFailed;
+  const hue = (phaseHues[title.phase] + (hashString(title.slug) % 28) - 14 + 360) % 360;
+  const monogram = title.title.replace(/^(the|a|an)\s+/i, "").slice(0, 1).toUpperCase();
+  const hasImage = Boolean(title.poster) && !imageFailed;
+  const isSeriesTitle = title.kind === "series";
   const style = { "--hue": String(hue) } as CSSProperties;
 
   return (
@@ -46,8 +47,8 @@ export function Poster({
         // eslint-disable-next-line @next/next/no-img-element -- poster URLs are optional external assets with a graceful fallback.
         <img
           className="poster__img"
-          src={film.poster}
-          alt={`پوستر فیلم ${film.titleFa}`}
+          src={title.poster}
+          alt={`پوستر ${isSeriesTitle ? "سریال" : "فیلم"} ${title.titleFa}`}
           loading={priority ? "eager" : "lazy"}
           onError={() => setImageFailed(true)}
         />
@@ -62,17 +63,19 @@ export function Poster({
           <div className="poster__content">
             <div className="poster__top">
               <span>MCU</span>
-              <span className="poster__phase">PHASE {film.phase}</span>
+              <span className="poster__phase">PHASE {title.phase}</span>
             </div>
             <div className="poster__middle">
-              <span className={titleClass(film.title)} dir="ltr">
-                {film.title}
+              <span className={titleClass(title.title)} dir="ltr">
+                {title.title}
               </span>
               <span className="poster__rule" />
             </div>
             <div className="poster__bottom">
-              <span className="poster__year">{formatYear(film.releaseDate)}</span>
-              <span className="poster__label">Marvel Studios</span>
+              <span className="poster__year">{formatYear(title.releaseDate)}</span>
+              <span className="poster__label">
+                {isSeriesTitle ? `Season ${title.seasonNumber}` : "Marvel Studios"}
+              </span>
             </div>
           </div>
         </>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowLeftIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
-import { films } from "@/data/films";
+import { titles } from "@/data/titles";
 import { phases, sagas } from "@/data/phases";
 import { formatFaNumber } from "@/lib/format";
 
@@ -22,7 +22,7 @@ export function SagaOverview() {
           </h2>
           <p className="section-lead">
             دنیای سینمایی مارول در قالب ساگاها روایت می‌شود؛ هر ساگا چند فاز را در بر
-            می‌گیرد و فیلم‌ها به ترتیب اکران، داستان را پیش می‌برند.
+            می‌گیرد و فیلم‌ها و سریال‌ها به ترتیب انتشار، داستان را پیش می‌برند.
           </p>
         </div>
 
@@ -31,7 +31,9 @@ export function SagaOverview() {
             {sagas.map((saga) => {
               const style = sagaStyles[saga.id] ?? sagaStyles.infinity;
               const sagaPhases = phases.filter((phase) => saga.phases.includes(phase.number));
-              const count = films.filter((film) => saga.phases.includes(film.phase)).length;
+              const sagaTitles = titles.filter((item) => saga.phases.includes(item.phase));
+              const sagaMovies = sagaTitles.filter((item) => item.kind === "movie").length;
+              const sagaSeries = sagaTitles.length - sagaMovies;
 
               return (
                 <article
@@ -69,7 +71,13 @@ export function SagaOverview() {
                   </div>
                   <div className="saga-card__footer">
                     <span className="saga-card__count">
-                      <strong>{formatFaNumber(count)}</strong> فیلم
+                      <strong>{formatFaNumber(sagaMovies)}</strong> فیلم
+                      {sagaSeries > 0 ? (
+                        <>
+                          {" · "}
+                          <strong>{formatFaNumber(sagaSeries)}</strong> سریال
+                        </>
+                      ) : null}
                     </span>
                     <Link className="saga-card__cta" href="#timeline">
                       دیدن تایم‌لاین
@@ -100,7 +108,7 @@ export function SagaOverview() {
                   مارول می‌شوند؛ فصلی تازه که هنوز فیلم‌هایش رسماً اعلام نشده است.
                 </p>
               </div>
-              <span className="saga-card__badge">{formatFaNumber(0)} فیلم اعلام‌شده</span>
+              <span className="saga-card__badge">{formatFaNumber(0)} اثر اعلام‌شده</span>
             </article>
           </div>
         </Reveal>

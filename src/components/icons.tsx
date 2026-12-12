@@ -165,3 +165,12 @@ export function ClockIcon(props: IconProps) {
     </IconBase>
   );
 }
+
+export function TvIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="2.5" y="7" width="19" height="13.5" rx="2.5" />
+      <path d="m8 3 4 4 4-4" />
+    </IconBase>
+  );
+}

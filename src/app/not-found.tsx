@@ -8,7 +8,7 @@ export default function NotFound() {
         <span className="not-found__code">404</span>
         <h1 className="not-found__title">این صحنه در فیلم‌نامه نیست</h1>
         <p className="not-found__text">
-          صفحه‌ای که دنبالش بودید پیدا نشد. ممکن است نشانی تغییر کرده باشد یا این فیلم هنوز
+          صفحه‌ای که دنبالش بودید پیدا نشد. ممکن است نشانی تغییر کرده باشد یا این اثر هنوز
           به تایم‌لاین اضافه نشده باشد.
         </p>
         <div className="not-found__actions">
@@ -18,7 +18,7 @@ export default function NotFound() {
           </Link>
           <Link className="btn btn--ghost" href="/#timeline">
             <FilmIcon aria-hidden="true" />
-            دیدن تایم‌لاین فیلم‌ها
+            دیدن تایم‌لاین آثار
           </Link>
         </div>
       </div>

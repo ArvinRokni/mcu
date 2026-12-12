@@ -1,8 +1,9 @@
-import type { Film } from "../types";
+import type { Title } from "../types";
 
-export const phaseOneFilms: Film[] = [
+export const phaseOneTitles: Title[] = [
   {
     slug: "iron-man",
+    kind: "movie",
     number: 1,
     title: "Iron Man",
     titleFa: "آیرون‌من",
@@ -23,6 +24,7 @@ export const phaseOneFilms: Film[] = [
   },
   {
     slug: "the-incredible-hulk",
+    kind: "movie",
     number: 2,
     title: "The Incredible Hulk",
     titleFa: "هالک باورنکردنی",
@@ -43,6 +45,7 @@ export const phaseOneFilms: Film[] = [
   },
   {
     slug: "iron-man-2",
+    kind: "movie",
     number: 3,
     title: "Iron Man 2",
     titleFa: "آیرون‌من ۲",
@@ -64,6 +67,7 @@ export const phaseOneFilms: Film[] = [
   },
   {
     slug: "thor",
+    kind: "movie",
     number: 4,
     title: "Thor",
     titleFa: "ثور",
@@ -85,6 +89,7 @@ export const phaseOneFilms: Film[] = [
   },
   {
     slug: "captain-america-the-first-avenger",
+    kind: "movie",
     number: 5,
     title: "Captain America: The First Avenger",
     titleFa: "کاپیتان آمریکا: نخستین انتقام‌جو",
@@ -106,6 +111,7 @@ export const phaseOneFilms: Film[] = [
   },
   {
     slug: "the-avengers",
+    kind: "movie",
     number: 6,
     title: "The Avengers",
     titleFa: "انتقام‌جویان",

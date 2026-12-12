@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeftIcon, LogoIcon } from "@/components/icons";
-import { releasedFilms } from "@/data/films";
+import { releasedTitles } from "@/data/titles";
+import { getTitleHref } from "@/lib/media";
 
 const navItems = [
   { href: "/#timeline", label: "تایم‌لاین" },
@@ -9,7 +10,7 @@ const navItems = [
 ];
 
 export function SiteHeader() {
-  const latest = releasedFilms[releasedFilms.length - 1];
+  const latest = releasedTitles[releasedTitles.length - 1];
 
   return (
     <header className="site-header">
@@ -31,8 +32,8 @@ export function SiteHeader() {
         </nav>
 
         {latest ? (
-          <Link className="header-cta" href={`/movies/${latest.slug}`}>
-            آخرین اکران
+          <Link className="header-cta" href={getTitleHref(latest)}>
+            آخرین انتشار
             <ArrowLeftIcon aria-hidden="true" />
           </Link>
         ) : null}

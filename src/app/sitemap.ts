@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
-import { films } from "@/data/films";
+import { movies, seriesTitles, titles } from "@/data/titles";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastFilm = films[films.length - 1];
-  const lastModified = new Date(`${lastFilm.releaseDate}T00:00:00Z`);
+  const lastTitle = titles[titles.length - 1];
+  const lastModified = lastTitle
+    ? new Date(`${lastTitle.releaseDate}T00:00:00Z`)
+    : new Date();
 
   return [
     {
@@ -13,8 +15,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    ...films.map((film) => ({
-      url: `${siteUrl}/movies/${film.slug}`,
+    ...movies.map((item) => ({
+      url: `${siteUrl}/movies/${item.slug}`,
+      lastModified,
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
+    ...seriesTitles.map((item) => ({
+      url: `${siteUrl}/series/${item.slug}`,
       lastModified,
       changeFrequency: "yearly" as const,
       priority: 0.7,

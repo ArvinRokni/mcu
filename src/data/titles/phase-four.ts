@@ -1,8 +1,9 @@
-import type { Film } from "../types";
+import type { Title } from "../types";
 
-export const phaseFourFilms: Film[] = [
+export const phaseFourTitles: Title[] = [
   {
     slug: "black-widow",
+    kind: "movie",
     number: 24,
     title: "Black Widow",
     titleFa: "بیوه سیاه",
@@ -25,6 +26,7 @@ export const phaseFourFilms: Film[] = [
   },
   {
     slug: "shang-chi-and-the-legend-of-the-ten-rings",
+    kind: "movie",
     number: 25,
     title: "Shang-Chi and the Legend of the Ten Rings",
     titleFa: "شانگ‌چی و افسانه ده حلقه",
@@ -47,6 +49,7 @@ export const phaseFourFilms: Film[] = [
   },
   {
     slug: "eternals",
+    kind: "movie",
     number: 26,
     title: "Eternals",
     titleFa: "جاودانگان",
@@ -73,6 +76,7 @@ export const phaseFourFilms: Film[] = [
   },
   {
     slug: "spider-man-no-way-home",
+    kind: "movie",
     number: 27,
     title: "Spider-Man: No Way Home",
     titleFa: "اسپایدرمن: راهی به خانه نیست",
@@ -98,6 +102,7 @@ export const phaseFourFilms: Film[] = [
   },
   {
     slug: "doctor-strange-in-the-multiverse-of-madness",
+    kind: "movie",
     number: 28,
     title: "Doctor Strange in the Multiverse of Madness",
     titleFa: "دکتر استرنج در چندجهانی دیوانگی",
@@ -120,6 +125,7 @@ export const phaseFourFilms: Film[] = [
   },
   {
     slug: "thor-love-and-thunder",
+    kind: "movie",
     number: 29,
     title: "Thor: Love and Thunder",
     titleFa: "ثور: عشق و تندر",
@@ -141,6 +147,7 @@ export const phaseFourFilms: Film[] = [
   },
   {
     slug: "black-panther-wakanda-forever",
+    kind: "movie",
     number: 30,
     title: "Black Panther: Wakanda Forever",
     titleFa: "پلنگ سیاه: واکاندا برای همیشه",

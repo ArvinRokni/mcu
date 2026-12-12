@@ -1,8 +1,9 @@
-import type { Film } from "../types";
+import type { Title } from "../types";
 
-export const phaseSixFilms: Film[] = [
+export const phaseSixTitles: Title[] = [
   {
     slug: "the-fantastic-four-first-steps",
+    kind: "movie",
     number: 37,
     title: "The Fantastic Four: First Steps",
     titleFa: "چهار شگفت‌انگیز: نخستین گام‌ها",
@@ -24,6 +25,7 @@ export const phaseSixFilms: Film[] = [
   },
   {
     slug: "spider-man-brand-new-day",
+    kind: "movie",
     number: 38,
     title: "Spider-Man: Brand New Day",
     titleFa: "اسپایدرمن: روزی نو",
@@ -46,6 +48,7 @@ export const phaseSixFilms: Film[] = [
   },
   {
     slug: "avengers-doomsday",
+    kind: "movie",
     number: 39,
     title: "Avengers: Doomsday",
     titleFa: "انتقام‌جویان: روز داوری",
@@ -79,6 +82,7 @@ export const phaseSixFilms: Film[] = [
   },
   {
     slug: "avengers-secret-wars",
+    kind: "movie",
     number: 40,
     title: "Avengers: Secret Wars",
     titleFa: "انتقام‌جویان: جنگ‌های سری",

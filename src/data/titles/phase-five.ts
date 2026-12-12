@@ -1,8 +1,9 @@
-import type { Film } from "../types";
+import type { Title } from "../types";
 
-export const phaseFiveFilms: Film[] = [
+export const phaseFiveTitles: Title[] = [
   {
     slug: "ant-man-and-the-wasp-quantumania",
+    kind: "movie",
     number: 31,
     title: "Ant-Man and the Wasp: Quantumania",
     titleFa: "مرد مورچه‌ای و زنبور: کوانتومانیا",
@@ -26,6 +27,7 @@ export const phaseFiveFilms: Film[] = [
   },
   {
     slug: "guardians-of-the-galaxy-vol-3",
+    kind: "movie",
     number: 32,
     title: "Guardians of the Galaxy Vol. 3",
     titleFa: "نگهبانان کهکشان جلد ۳",
@@ -52,6 +54,7 @@ export const phaseFiveFilms: Film[] = [
   },
   {
     slug: "the-marvels",
+    kind: "movie",
     number: 33,
     title: "The Marvels",
     titleFa: "مارول‌ها",
@@ -73,6 +76,7 @@ export const phaseFiveFilms: Film[] = [
   },
   {
     slug: "deadpool-and-wolverine",
+    kind: "movie",
     number: 34,
     title: "Deadpool & Wolverine",
     titleFa: "ددپول و ولورین",
@@ -94,6 +98,7 @@ export const phaseFiveFilms: Film[] = [
   },
   {
     slug: "captain-america-brave-new-world",
+    kind: "movie",
     number: 35,
     title: "Captain America: Brave New World",
     titleFa: "کاپیتان آمریکا: دنیای شجاع جدید",
@@ -116,6 +121,7 @@ export const phaseFiveFilms: Film[] = [
   },
   {
     slug: "thunderbolts",
+    kind: "movie",
     number: 36,
     title: "Thunderbolts*",
     titleFa: "تاندربولتز*",

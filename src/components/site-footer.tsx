@@ -16,15 +16,16 @@ export function SiteFooter() {
               </span>
             </Link>
             <p>
-              گاه‌شمار کامل فیلم‌های دنیای سینمایی مارول، از آیرون‌من در سال ۲۰۰۸ تا
-              نبردهای چندجهانی؛ همراه با اطلاعات کارگردان، تاریخ اکران و بازیگران هر فیلم.
+              گاه‌شمار کامل فیلم‌ها و سریال‌های دنیای سینمایی مارول، از آیرون‌من در سال ۲۰۰۸
+              تا نبردهای چندجهانی؛ همراه با اطلاعات کارگردان یا سازنده، تاریخ انتشار و
+              بازیگران هر اثر.
             </p>
           </div>
 
           <div>
             <h2 className="site-footer__title">بخش‌ها</h2>
             <div className="site-footer__links">
-              <Link href="/#timeline">تایم‌لاین فیلم‌ها</Link>
+              <Link href="/#timeline">تایم‌لاین فیلم‌ها و سریال‌ها</Link>
               <Link href="/#sagas">ساگاها و فازها</Link>
               <Link href="/#about">درباره پروژه</Link>
             </div>
@@ -35,7 +36,7 @@ export function SiteFooter() {
             <div className="site-footer__links">
               <Link href="/#phase-1">ساگای بی‌نهایت</Link>
               <Link href="/#phase-4">ساگای چندجهانی</Link>
-              <Link href="/#timeline">همه فیلم‌ها</Link>
+              <Link href="/#timeline">همه آثار</Link>
             </div>
           </div>
         </div>

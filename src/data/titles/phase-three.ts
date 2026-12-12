@@ -1,8 +1,9 @@
-import type { Film } from "../types";
+import type { Title } from "../types";
 
-export const phaseThreeFilms: Film[] = [
+export const phaseThreeTitles: Title[] = [
   {
     slug: "captain-america-civil-war",
+    kind: "movie",
     number: 13,
     title: "Captain America: Civil War",
     titleFa: "کاپیتان آمریکا: جنگ داخلی",
@@ -30,6 +31,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "doctor-strange",
+    kind: "movie",
     number: 14,
     title: "Doctor Strange",
     titleFa: "دکتر استرنج",
@@ -51,6 +53,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "guardians-of-the-galaxy-vol-2",
+    kind: "movie",
     number: 15,
     title: "Guardians of the Galaxy Vol. 2",
     titleFa: "نگهبانان کهکشان جلد ۲",
@@ -75,6 +78,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "spider-man-homecoming",
+    kind: "movie",
     number: 16,
     title: "Spider-Man: Homecoming",
     titleFa: "اسپایدرمن: بازگشت به خانه",
@@ -97,6 +101,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "thor-ragnarok",
+    kind: "movie",
     number: 17,
     title: "Thor: Ragnarok",
     titleFa: "ثور: راگناروک",
@@ -119,6 +124,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "black-panther",
+    kind: "movie",
     number: 18,
     title: "Black Panther",
     titleFa: "پلنگ سیاه",
@@ -141,6 +147,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "avengers-infinity-war",
+    kind: "movie",
     number: 19,
     title: "Avengers: Infinity War",
     titleFa: "انتقام‌جویان: جنگ ابدیت",
@@ -173,6 +180,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "ant-man-and-the-wasp",
+    kind: "movie",
     number: 20,
     title: "Ant-Man and the Wasp",
     titleFa: "مرد مورچه‌ای و زنبور",
@@ -195,6 +203,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "captain-marvel",
+    kind: "movie",
     number: 21,
     title: "Captain Marvel",
     titleFa: "کاپیتان مارول",
@@ -216,6 +225,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "avengers-endgame",
+    kind: "movie",
     number: 22,
     title: "Avengers: Endgame",
     titleFa: "انتقام‌جویان: پایان بازی",
@@ -250,6 +260,7 @@ export const phaseThreeFilms: Film[] = [
   },
   {
     slug: "spider-man-far-from-home",
+    kind: "movie",
     number: 23,
     title: "Spider-Man: Far From Home",
     titleFa: "اسپایدرمن: دور از خانه",

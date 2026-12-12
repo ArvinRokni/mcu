@@ -20,7 +20,7 @@ const oswald = Oswald({
   display: "swap",
 });
 
-const defaultTitle = "MCU Timeline | گاه‌شمار کامل فیلم‌های مارول";
+const defaultTitle = "MCU Timeline | گاه‌شمار کامل فیلم‌ها و سریال‌های مارول";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     "مارول",
     "تایم‌لاین مارول",
     "فیلم‌های مارول",
+    "سریال‌های مارول",
     "Marvel Cinematic Universe",
     "MCU timeline",
   ],
