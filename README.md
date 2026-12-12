@@ -86,13 +86,15 @@ NEXT_PUBLIC_SITE_URL=https://example.com
 ```bash
 APP_ORIGIN=https://mcu.ctrlspace.ir
 AUTH_SECRET=...                       # حداقل ۳۲ کاراکتر تصادفی
-POD_SSO_PUBLIC_URL=
-POD_SSO_INTERNAL_URL=
+POD_SSO_PUBLIC_URL=https://accounts.pod.ir
+POD_SSO_INTERNAL_URL=https://accounts.pod.ir
 POD_SSO_CLIENT_ID=
 POD_SSO_CLIENT_SECRET=
-POD_SSO_SCOPE=
+POD_SSO_SCOPE=profile_picture profile_nickname profile
 POD_SSO_PKCE=0                        # در صورت الزام کلاینت به PKCE
 ```
+
+برای تست روی محیط آزمایشی پاد، همین دو آدرس را به `https://web-sso-sandbox.sandpod.ir` (صفحه ورود) و `https://sso-sandbox.sandpod.ir` (توکن و API کاربران) تغییر دهید.
 
 `<APP_ORIGIN>/auth/callback` باید به‌عنوان redirect URI در کلاینت پاد ثبت شده باشد. بدون `AUTH_SECRET` یا تنظیمات پاد، دکمه ورود نمایش داده نمی‌شود و سایت مثل قبل کار می‌کند.
 
@@ -108,7 +110,11 @@ POD_SSO_PKCE=0                        # در صورت الزام کلاینت ب
 
 فهرست تماشا زیر کلید `mcuWatch` در `client_metadata` قرار می‌گیرد و بقیه کلیدها دست‌نخورده می‌مانند. چون پاد کل مقدار `client_metadata` را جایگزین می‌کند، هر ذخیره یک چرخه خواندن-تغییر-نوشتن است؛ درخواست‌ها برای هر کاربر در همان پروسه سریال می‌شوند و اگر نسخه‌ای که مرورگر فرستاده قدیمی باشد، تغییرات دو طرف ادغام می‌شود. این قفل در حافظه است؛ برای اجرای چندنمونه‌ای به یک قفل مشترک (مثلاً Redis) نیاز است.
 
-نکته: پاد پارامتر `client_metadata` را در query می‌گیرد؛ فهرست تماشا فشرده نگهداری می‌شود تا از محدودیت طول URL فاصله بگیرد.
+نکته‌ها درباره پاد:
+
+- پارامتر `client_metadata` هم در query و هم در بدنه form فرستاده می‌شود، چون ساختار پارامترهای نسخه عملیاتی پاد با محیط آزمایشی یکی نیست؛ فهرست تماشا فشرده نگهداری می‌شود تا از محدودیت طول URL فاصله بگیرد.
+- درخواست توکن باید `content-type: application/x-www-form-urlencoded` و پارامترها در بدنه داشته باشد؛ نسخه عملیاتی (`accounts.pod.ir`) درخواست با پارامترهای query را با `invalid_param` رد می‌کند.
+- احراز هویت کلاینت هم با `Authorization: Basic` و هم با `client_id`/`client_secret` در بدنه پذیرفته می‌شود؛ این پروژه از Basic استفاده می‌کند.
 
 ## حقوق
 

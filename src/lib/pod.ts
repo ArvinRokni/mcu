@@ -174,22 +174,27 @@ export async function exchangeCode(options: {
     throw new PodError("Pod SSO is not configured", 503);
   }
 
-  const url = new URL(current.token);
-  url.searchParams.set("grant_type", "authorization_code");
-  url.searchParams.set("code", options.code);
-  url.searchParams.set("redirect_uri", options.redirectUri);
+  const form = new URLSearchParams({
+    grant_type: "authorization_code",
+    code: options.code,
+    redirect_uri: options.redirectUri,
+  });
 
   if (options.codeVerifier) {
-    url.searchParams.set("code_verifier", options.codeVerifier);
+    form.set("code_verifier", options.codeVerifier);
   }
 
-  const response = await request(url, {
+  // Production Pod (accounts.pod.ir) rejects query-only token requests with
+  // invalid_param; the parameters must be form-encoded in the body.
+  const response = await request(current.token, {
     method: "POST",
     headers: {
       authorization: basicHeader(current),
       accept: "application/json",
       "accept-language": "fa-IR",
+      "content-type": "application/x-www-form-urlencoded",
     },
+    body: form.toString(),
   });
 
   if (!response.ok) {
@@ -347,8 +352,10 @@ export async function readClientMetadata(identity: PodIdentity): Promise<Record<
 
 /**
  * Pod replaces the whole `client_metadata` value, so callers must merge before
- * writing. The field travels as a query parameter (verified against the Pod
- * sandbox); the watchlist stays well below URL limits.
+ * writing. The field is sent both as a query parameter and form-encoded in the
+ * body: the sandbox build reads it from the query, while the production token
+ * endpoint already requires form parameters, so both transports are covered
+ * and the watchlist stays well below URL limits.
  */
 export async function writeClientMetadata(
   identity: PodIdentity,
@@ -360,8 +367,9 @@ export async function writeClientMetadata(
     throw new PodError("Pod SSO is not configured", 503);
   }
 
+  const document = JSON.stringify(metadata);
   const url = userUrl(current, identity);
-  url.searchParams.set("client_metadata", JSON.stringify(metadata));
+  url.searchParams.set("client_metadata", document);
 
   const response = await request(url, {
     method: "POST",
@@ -371,7 +379,7 @@ export async function writeClientMetadata(
       "accept-language": "fa-IR",
       "content-type": "application/x-www-form-urlencoded",
     },
-    body: "",
+    body: new URLSearchParams({ client_metadata: document }).toString(),
   });
 
   if (!response.ok) {
