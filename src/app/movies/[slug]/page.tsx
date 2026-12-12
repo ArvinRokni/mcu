@@ -31,6 +31,8 @@ type MoviePageProps = {
 };
 
 export const ensureStatic = "navigation";
+// Unknown slugs wait for a static result (404), so navigation is not instant for them.
+export const instant = false;
 
 export function generateStaticParams() {
   return films.map((film) => ({ slug: film.slug }));
