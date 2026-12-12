@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated report from scripts/fetch-cast-photos.mjs
+scripts/cast-photos-report.json

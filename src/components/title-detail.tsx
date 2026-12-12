@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CastAvatar } from "@/components/cast-avatar";
+import { castPhotos } from "@/data/cast-photos";
 import {
   ArrowLeftIcon,
   CalendarIcon,
@@ -45,6 +46,10 @@ export function TitleDetail({ item }: { item: Title }) {
   const position = getTitlePosition(item.slug) + 1;
   const isUpcoming = item.status === "upcoming";
   const series = isSeries(item);
+  const creditedPhotos = item.cast.flatMap((member) => {
+    const photo = castPhotos[member.name];
+    return photo ? [{ member, photo }] : [];
+  });
   const kindLabel = series ? "سریال" : "فیلم";
   const jsonLd = getTitleJsonLd(item);
 
@@ -278,6 +283,33 @@ export function TitleDetail({ item }: { item: Title }) {
               </article>
             ))}
           </div>
+
+          {creditedPhotos.length > 0 ? (
+            <details className="cast-credits">
+              <summary>منبع و مجوز عکس‌ها</summary>
+              <ul>
+                {creditedPhotos.map(({ member, photo }) => (
+                  <li key={member.name}>
+                    <a href={photo.source} target="_blank" rel="noreferrer noopener">
+                      {member.name}
+                    </a>
+                    {` — ${photo.author}، `}
+                    {photo.licenseUrl ? (
+                      <a href={photo.licenseUrl} target="_blank" rel="noreferrer noopener">
+                        {photo.license}
+                      </a>
+                    ) : (
+                      photo.license
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                عکس‌ها از ویکی‌مدیا کامانز و با مجوز آزاد هستند و اندازه‌شان برای نمایش در این صفحه
+                تغییر کرده است.
+              </p>
+            </details>
+          ) : null}
         </section>
 
         <section className="detail-section" aria-labelledby="title-nav-title">

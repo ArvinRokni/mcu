@@ -427,6 +427,57 @@
   object-fit: cover;
 }
 
+.cast-credits {
+  margin-block-start: 0.9rem;
+  color: var(--muted);
+  font-size: 0.73rem;
+  line-height: 1.9;
+}
+
+.cast-credits summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  color: var(--muted);
+  list-style: none;
+}
+
+.cast-credits summary::-webkit-details-marker {
+  display: none;
+}
+
+.cast-credits summary::before {
+  content: "ⓘ";
+  font-size: 0.85rem;
+}
+
+.cast-credits[open] summary {
+  color: #e6e6ef;
+}
+
+.cast-credits ul {
+  display: grid;
+  gap: 0.15rem;
+  margin-block: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cast-credits a {
+  color: #cfcfdc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cast-credits a:hover {
+  color: #fff;
+}
+
+.cast-credits p {
+  margin-block-start: 0.35rem;
+}
+
 .cast-card__body {
   min-width: 0;
 }
