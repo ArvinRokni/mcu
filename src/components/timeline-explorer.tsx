@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowLeftIcon,
+  FilterIcon,
   SearchIcon,
   SparkleIcon,
   TvIcon,
@@ -182,6 +183,57 @@ export function TimelineExplorer() {
   const [importanceFilter, setImportanceFilter] = useState<ImportanceFilter>("all");
   const [mediumFilter, setMediumFilter] = useState<MediumFilter>("all");
   const [watchFilter, setWatchFilter] = useState<WatchFilter>("all");
+  const [collapsed, setCollapsed] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+
+  // The toolbar sticks under the header on wide screens. Once it is pinned,
+  // swap its filter rows for a compact bar and keep the search field in reach.
+  useEffect(() => {
+    const node = toolbarRef.current;
+
+    if (!node) {
+      return;
+    }
+
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const header = Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--header-h"),
+      );
+      const pinned = (Number.isFinite(header) ? header : 64) + 32;
+      const isPinned = node.getBoundingClientRect().top <= pinned;
+
+      setCollapsed(isPinned);
+
+      if (!isPinned) {
+        setFiltersOpen(false);
+      }
+    };
+
+    const onScroll = () => {
+      if (frame) {
+        return;
+      }
+
+      frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
+
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   const normalizedQuery = normalize(query);
 
@@ -238,6 +290,15 @@ export function TimelineExplorer() {
     mediumFilter !== "all" ||
     watchFilter !== "all";
 
+  const activeFilterCount = [
+    phaseFilter !== "all",
+    statusFilter !== "all",
+    kindFilter !== "all",
+    importanceFilter !== "all",
+    mediumFilter !== "all",
+    watchFilter !== "all",
+  ].filter(Boolean).length;
+
   const resetFilters = () => {
     setQuery("");
     setPhaseFilter("all");
@@ -281,8 +342,11 @@ export function TimelineExplorer() {
         </div>
 
         <div className="timeline-explorer">
-          <div className="timeline-toolbar">
-            <div className="timeline-toolbar__row">
+          <div
+            ref={toolbarRef}
+            className={`timeline-toolbar${collapsed ? " is-compact" : ""}${filtersOpen ? " is-open" : ""}`}
+          >
+            <div className="timeline-toolbar__main">
               <label className="timeline-search">
                 <SearchIcon aria-hidden="true" />
                 <span className="sr-only">جست‌وجوی فیلم یا سریال</span>
@@ -305,7 +369,30 @@ export function TimelineExplorer() {
                 ) : null}
               </label>
 
-              <div className="filter-group" role="group" aria-label="فیلتر وضعیت انتشار">
+              <span className="timeline-toolbar__count" aria-hidden="true">
+                {formatFaNumber(filteredTitles.length)} اثر
+              </span>
+
+              <button
+                type="button"
+                className="timeline-filters-toggle"
+                onClick={() => setFiltersOpen((open) => !open)}
+                aria-expanded={filtersOpen}
+                aria-controls="timeline-filters"
+              >
+                <FilterIcon aria-hidden="true" />
+                فیلترها
+                {activeFilterCount > 0 ? (
+                  <span className="timeline-filters-toggle__count">
+                    {formatFaNumber(activeFilterCount)}
+                  </span>
+                ) : null}
+              </button>
+            </div>
+
+            <div className="timeline-toolbar__filters" id="timeline-filters">
+              <div className="timeline-toolbar__row">
+                <div className="filter-group" role="group" aria-label="فیلتر وضعیت انتشار">
                 {[
                   { value: "all" as const, label: "همه" },
                   { value: "released" as const, label: "منتشرشده" },
@@ -500,6 +587,7 @@ export function TimelineExplorer() {
                 </div>
               </div>
             ) : null}
+            </div>
           </div>
 
           {visiblePhases.length === 0 ? (

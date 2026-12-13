@@ -242,6 +242,70 @@
   justify-content: space-between;
 }
 
+.timeline-toolbar__main {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.timeline-toolbar__filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.timeline-toolbar__count {
+  display: none;
+  color: var(--muted);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.timeline-filters-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #dcdce6;
+  font-size: 0.78rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.timeline-filters-toggle:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.timeline-filters-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.timeline-filters-toggle__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mcu-gold) 22%, transparent);
+  color: #f6dfae;
+  font-size: 0.62rem;
+}
+
+.timeline-toolbar.is-open .timeline-filters-toggle {
+  border-color: color-mix(in srgb, var(--mcu-gold) 50%, transparent);
+  background: color-mix(in srgb, var(--mcu-gold) 12%, transparent);
+  color: #fff;
+}
+
 .timeline-search {
   position: relative;
   flex: 1 1 240px;
@@ -398,11 +462,44 @@
   text-decoration: underline;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .timeline-toolbar {
     position: sticky;
     inset-block-start: calc(var(--header-h) + 1rem);
     z-index: 40;
+  }
+
+  .timeline-toolbar.is-compact {
+    gap: 0.55rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 16px;
+  }
+
+  .timeline-toolbar.is-compact .timeline-toolbar__main {
+    flex-wrap: nowrap;
+  }
+
+  .timeline-toolbar.is-compact .timeline-search input {
+    padding-block: 0.45rem;
+    font-size: 0.8rem;
+  }
+
+  .timeline-toolbar.is-compact .timeline-toolbar__count {
+    display: inline;
+  }
+
+  .timeline-toolbar.is-compact .timeline-filters-toggle {
+    display: inline-flex;
+  }
+
+  .timeline-toolbar.is-compact:not(.is-open) .timeline-toolbar__filters {
+    display: none;
+  }
+
+  .timeline-toolbar.is-compact.is-open .timeline-toolbar__filters {
+    max-height: min(68vh, 30rem);
+    overflow-y: auto;
+    padding-block-end: 0.15rem;
   }
 }
 
