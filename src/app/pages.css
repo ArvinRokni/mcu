@@ -1560,6 +1560,25 @@
   text-align: center;
 }
 
+.scene-credit {
+  margin-block: -1.05rem 1.3rem;
+  color: color-mix(in srgb, var(--muted) 82%, transparent);
+  font-size: 0.62rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.scene-credit a {
+  color: color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 70%, #fff);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.16em;
+}
+
+.scene-credit a:hover {
+  color: #fff;
+}
+
 .scene-fallback {
   max-width: 30rem;
   padding: 1rem;

@@ -6,6 +6,7 @@ import { LayersIcon } from "@/components/icons";
 import type { EntityKind, EntityPart } from "@/data/codex/types";
 import { formatFaNumber } from "@/lib/format";
 import { buildFigure, buildProp, buildSpecimen } from "@/lib/three/figure";
+import { getModelAsset, type ModelAsset } from "@/lib/three/models";
 import { getFigureStyle, type FigureStyle } from "@/lib/three/styles";
 
 type CodexSceneProps = {
@@ -26,6 +27,7 @@ type SceneOptions = {
   style: FigureStyle;
   kind: EntityKind;
   parts: EntityPart[];
+  asset?: ModelAsset;
   targetRef: { current: number };
   labelRefs: { current: (HTMLSpanElement | null)[] };
   controlsRef: { current: SceneControls | null };
@@ -40,6 +42,7 @@ function createScene({
   style,
   kind,
   parts,
+  asset,
   targetRef,
   labelRefs,
   controlsRef,
@@ -71,7 +74,8 @@ function createScene({
 
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(34, 1, 0.1, 100);
-  const target = new T.Vector3(0, isCharacter ? 0.96 : 0.78, 0);
+  const targetY = asset ? asset.height * 0.53 : isCharacter ? 0.96 : 0.78;
+  const target = new T.Vector3(0, targetY, 0);
 
   const pmrem = new T.PMREMGenerator(renderer);
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -155,6 +159,107 @@ function createScene({
   const model = isCharacter ? buildFigure(T, style) : buildProp(T, kind, style);
   scene.add(model);
 
+  // Real glTF asset (when the manifest has one) replaces the procedural stand-in.
+  const assetGroup = new T.Group();
+  assetGroup.rotation.y = asset?.rotationY ?? 0;
+  scene.add(assetGroup);
+  let disposed = false;
+  let assetRequested = false;
+  let assetBox: ThreeNS.Vector3 | null = null;
+
+  const disposeObject = (root: ThreeNS.Object3D) => {
+    root.traverse((object) => {
+      if (!(object instanceof T.Mesh || object instanceof T.LineSegments)) {
+        return;
+      }
+
+      object.geometry.dispose();
+      const list = Array.isArray(object.material) ? object.material : [object.material];
+
+      for (const material of list) {
+        for (const value of Object.values(material)) {
+          if (value instanceof T.Texture) {
+            value.dispose();
+          }
+        }
+
+        material.dispose();
+      }
+    });
+  };
+
+  if (asset) {
+    assetRequested = true;
+
+    import("three/examples/jsm/loaders/GLTFLoader.js")
+      .then(({ GLTFLoader }) => {
+        if (disposed) {
+          return;
+        }
+
+        const loader = new GLTFLoader();
+        loader.load(
+          asset.file,
+          (gltf) => {
+            if (disposed) {
+              disposeObject(gltf.scene);
+              return;
+            }
+
+            const root = gltf.scene;
+            const box = new T.Box3().setFromObject(root);
+            const raw = box.getSize(new T.Vector3());
+            const scale = asset.height / Math.max(raw.y, 1e-4);
+
+            root.scale.setScalar(scale);
+            root.updateMatrixWorld(true);
+            box.setFromObject(root);
+            const size = box.getSize(new T.Vector3());
+            const center = box.getCenter(new T.Vector3());
+            root.position.set(-center.x, -box.min.y, -center.z);
+            assetBox = size.clone();
+
+            root.traverse((object) => {
+              if (!(object instanceof T.Mesh)) {
+                return;
+              }
+
+              object.castShadow = true;
+              object.receiveShadow = true;
+              const list = Array.isArray(object.material) ? object.material : [object.material];
+
+              for (const material of list) {
+                if ("envMapIntensity" in material) {
+                  (material as ThreeNS.MeshStandardMaterial).envMapIntensity = 1.2;
+                }
+
+                if ("map" in material && material.map instanceof T.Texture) {
+                  material.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+                }
+
+                material.needsUpdate = true;
+              }
+            });
+
+            assetGroup.add(root);
+            model.visible = false;
+            onReady();
+          },
+          undefined,
+          () => {
+            if (!disposed) {
+              onReady();
+            }
+          },
+        );
+      })
+      .catch(() => {
+        if (!disposed) {
+          onReady();
+        }
+      });
+  }
+
   const nodes: { group: ThreeNS.Group; index: number }[] = [];
   const count = Math.max(parts.length, 1);
   const specimenScale = isCharacter ? 2 : 1.4;
@@ -203,7 +308,10 @@ function createScene({
 
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    fit = Math.max(3.7, 2.55 / Math.max(0.62, camera.aspect));
+    const objectHeight = asset ? asset.height : 1.78;
+    fit = asset
+      ? Math.max(objectHeight * 2.2, objectHeight * 1.85 / Math.max(0.62, camera.aspect))
+      : Math.max(3.7, 2.55 / Math.max(0.62, camera.aspect));
     camera.updateProjectionMatrix();
   };
 
@@ -293,7 +401,19 @@ function createScene({
       explode += (targetRef.current - explode) * Math.min(1, delta * 5.5);
     }
 
-    const distance = fit * zoom * (1 + 0.55 * explode);
+    let frameDistance = fit;
+
+    if (assetBox) {
+      const halfV = (camera.fov * Math.PI) / 360;
+      const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
+      frameDistance =
+        Math.max(
+          assetBox.x / (2 * Math.tan(halfH)) + assetBox.z / 2,
+          assetBox.y / (2 * Math.tan(halfV)) + assetBox.z / 2,
+        ) * 1.08;
+    }
+
+    const distance = frameDistance * zoom * (1 + 0.55 * explode);
     const horizontal = Math.sin(rotation.phi) * distance;
     camera.position.set(
       target.x + horizontal * Math.sin(rotation.theta),
@@ -340,9 +460,12 @@ function createScene({
   };
 
   render();
-  onReady();
+  if (!assetRequested) {
+    onReady();
+  }
 
   return () => {
+    disposed = true;
     cancelAnimationFrame(frame);
     observer.disconnect();
     visibilityObserver.disconnect();
@@ -384,6 +507,7 @@ export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: Codex
   const [exploded, setExploded] = useState(false);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const style = getFigureStyle(slug, kind);
+  const asset = getModelAsset(slug);
   const accent = kind === "hero" || kind === "villain" ? style.accent : accents[kind];
 
   useEffect(() => {
@@ -415,6 +539,7 @@ export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: Codex
         style,
         kind,
         parts,
+        asset: getModelAsset(slug),
         targetRef,
         labelRefs,
         controlsRef,
@@ -492,7 +617,9 @@ export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: Codex
         <div className="scene-stage__glow" aria-hidden="true" />
         <div className="scene-canvas-host" ref={hostRef} />
 
-        {status === "loading" ? <p className="scene-loading">در حال ساخت مدل سه‌بعدی…</p> : null}
+        {status === "loading" ? (
+          <p className="scene-loading">{asset ? "در حال بارگذاری مدل سه‌بعدی…" : "در حال ساخت مدل سه‌بعدی…"}</p>
+        ) : null}
 
         {status === "failed" ? (
           <p className="scene-fallback">
@@ -519,6 +646,24 @@ export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: Codex
       <p className="scene-hint">
         {kindLabel} · با کشیدن یا کلیدهای جهت‌دار بچرخانید، با چرخ ماوس نزدیک شوید و با دکمهٔ بالا اجزا را از هم جدا کنید.
       </p>
+
+      {asset ? (
+        <p className="scene-credit">
+          مدل سه‌بعدی:{" "}
+          <a href={asset.credit.source} target="_blank" rel="noreferrer noopener">
+            {asset.credit.title}
+          </a>{" "}
+          اثر{" "}
+          <a href={asset.credit.authorUrl} target="_blank" rel="noreferrer noopener">
+            {asset.credit.author}
+          </a>
+          {" · "}
+          <a href={asset.credit.licenseUrl} target="_blank" rel="noreferrer noopener" dir="ltr">
+            {asset.credit.license}
+          </a>
+          {asset.credit.nonCommercial ? " · برای استفادهٔ غیرتجاری" : null}
+        </p>
+      ) : null}
 
       <ol className="exploded-legend">
         {parts.map((part, index) => (
