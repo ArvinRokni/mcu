@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { entities } from "@/data/codex";
 import { movies, seriesTitles, titles } from "@/data/titles";
 import { getCastNames } from "@/lib/filmography";
 import { getPersonSlug } from "@/lib/people";
@@ -37,6 +38,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...getCastNames().map((name) => ({
       url: `${siteUrl}/people/${getPersonSlug(name)}`,
+      lastModified,
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
+    {
+      url: `${siteUrl}/codex`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
+    ...entities.map((entity) => ({
+      url: `${siteUrl}/codex/${entity.slug}`,
       lastModified,
       changeFrequency: "yearly" as const,
       priority: 0.5,

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CastAvatar } from "@/components/cast-avatar";
 import { castPhotos } from "@/data/cast-photos";
+import { getEntitiesForTitle, kindLabels } from "@/data/codex";
 import {
   ArrowLeftIcon,
   CalendarIcon,
@@ -58,6 +59,7 @@ export function TitleDetail({ item }: { item: Title }) {
     return photo ? [{ member, photo }] : [];
   });
   const kindLabel = series ? "سریال" : "فیلم";
+  const codexEntities = getEntitiesForTitle(item.slug);
   const jsonLd = getTitleJsonLd(item);
 
   const infoItems: InfoItem[] = series
@@ -354,6 +356,35 @@ export function TitleDetail({ item }: { item: Title }) {
             </details>
           ) : null}
         </section>
+
+        {codexEntities.length > 0 ? (
+          <section className="detail-section" aria-labelledby="codex-title">
+            <div className="detail-section__head">
+              <div>
+                <span className="eyebrow">CODEX</span>
+                <h2 className="detail-section__title" id="codex-title">
+                  در دانشنامه
+                </h2>
+              </div>
+              <span className="detail-section__count">
+                {formatFaNumber(codexEntities.length)} مدخل
+              </span>
+            </div>
+
+            <div className="codex-related">
+              {codexEntities.map((entity) => (
+                <Link
+                  className="codex-related__chip"
+                  href={`/codex/${entity.slug}`}
+                  key={entity.slug}
+                >
+                  <span>{kindLabels[entity.kind]}</span>
+                  {entity.name}
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="detail-section" aria-labelledby="title-nav-title">
           <div className="detail-section__head">
