@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExplodedView } from "@/components/exploded-view";
+import { CodexScene } from "@/components/codex-scene";
 import { getEntitiesForTitle, getEntityBySlug, getEntityTitles, getRelated, entities, kindLabels } from "@/data/codex";
 import { getPhaseByNumber } from "@/data/phases";
 import { getPerson } from "@/lib/filmography";
@@ -129,7 +129,14 @@ export default async function CodexEntityPage({ params }: CodexPageProps) {
           </div>
         </header>
 
-        <ExplodedView name={entity.name} nameEn={entity.nameEn} kindLabel={kind} parts={entity.parts} />
+        <CodexScene
+          slug={entity.slug}
+          name={entity.name}
+          nameEn={entity.nameEn}
+          kind={entity.kind}
+          kindLabel={kind}
+          parts={entity.parts}
+        />
 
         <section className="detail-section" aria-labelledby="codex-facts">
           <div className="detail-section__head">

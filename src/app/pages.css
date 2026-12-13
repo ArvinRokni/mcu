@@ -1390,15 +1390,15 @@
   font-size: 0.82rem;
   line-height: 1.9;
 }
+/* ---------- 3D scene ---------- */
 
-/* ---------- Exploded view ---------- */
-
-.exploded-section {
+.scene-section {
+  position: relative;
   padding-block: clamp(2rem, 4vw, 3rem);
   border-block-start: 1px solid var(--border);
 }
 
-.exploded-section__head {
+.scene-section__head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -1433,189 +1433,140 @@
   color: #fff1cc;
 }
 
-.exploded {
-  --rx: clamp(8.5rem, 21vw, 14rem);
-  --ry: clamp(7rem, 16vw, 10rem);
-  --line: clamp(3.5rem, 10vw, 7rem);
+.scene-stage {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 31rem;
-  margin-block: 0.5rem 1.4rem;
+  height: clamp(22rem, 58vw, 34rem);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 9%, transparent), transparent 58%),
+    radial-gradient(circle at 50% 110%, rgba(120, 140, 190, 0.09), transparent 60%),
+    linear-gradient(180deg, #0a0a11, #050509 74%);
+  box-shadow: inset 0 -40px 70px -34px rgba(0, 0, 0, 0.9);
+  cursor: grab;
+  outline: none;
+  touch-action: none;
   isolation: isolate;
 }
 
-.exploded__glow {
+.scene-stage:active {
+  cursor: grabbing;
+}
+
+.scene-stage:focus-visible {
+  border-color: color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 55%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 18%, transparent);
+}
+
+.scene-stage__glow {
   position: absolute;
-  inset: 12% 18%;
+  inset: 12% 20% 8%;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--mcu-gold) 16%, transparent),
-    transparent 68%
+    color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 15%, transparent),
+    transparent 66%
   );
-  filter: blur(18px);
+  filter: blur(26px);
   pointer-events: none;
 }
 
-.exploded__core {
-  position: relative;
-  z-index: 2;
+.scene-canvas-host {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-labels {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.scene-stage[data-state="exploded"] .scene-labels {
+  opacity: 1;
+}
+
+.scene-loading {
+  position: absolute;
+  inset: 0;
   display: grid;
-  gap: 0.15rem;
   place-items: center;
-  width: min(13rem, 60%);
-  padding: 1.35rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--mcu-gold) 38%, transparent);
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12), transparent 62%),
-    linear-gradient(160deg, #191924, #0b0b12 70%);
-  box-shadow:
-    0 26px 60px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  animation: scene-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes scene-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-loading {
+    animation: none;
+  }
+
+  .scene-labels {
+    transition: none;
+  }
+}
+
+.scene-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 45%, transparent);
+  border-radius: 999px;
+  background: rgba(6, 6, 11, 0.82);
+  color: #f4f4fa;
+  font-size: 0.62rem;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.scene-label b {
+  color: var(--scene-accent, var(--mcu-gold));
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.scene-hint {
+  margin-block: 0.55rem 1.3rem;
+  color: var(--muted);
+  font-size: 0.7rem;
   text-align: center;
 }
 
-.exploded__core-kind {
-  color: var(--mcu-gold);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-}
-
-.exploded__core-name {
-  color: #fff;
-  font-size: 1.05rem;
-  font-weight: 800;
-  line-height: 1.6;
-}
-
-.exploded__core-en {
+.scene-fallback {
+  max-width: 30rem;
+  padding: 1rem;
   color: var(--muted);
-  font-family: var(--font-oswald), sans-serif;
-  font-size: 0.64rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.exploded__core-count {
-  margin-block-start: 0.4rem;
-  padding: 0.1rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.6rem;
-}
-
-.exploded__parts {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.exploded__part {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  gap: 0.12rem;
-  width: min(9.5rem, 44vw);
-  padding: 0.5rem 0.6rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 13px;
-  background: linear-gradient(160deg, rgba(23, 23, 34, 0.96), rgba(10, 10, 17, 0.96));
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
-  transform: translate(-50%, -50%)
-    translate(calc(var(--cx) * var(--rx)), calc(var(--cy) * var(--ry)));
-  transition:
-    transform 0.55s var(--ease-out),
-    opacity 0.3s ease;
-  transition-delay: var(--delay, 0ms);
-}
-
-.exploded__part::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: -1;
-  width: var(--line);
-  height: 1px;
-  background: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--mcu-gold) 45%, transparent) 0 4px,
-    transparent 4px 9px
-  );
-  transform: rotate(calc(var(--angle) + 180deg));
-  transform-origin: 0 50%;
-  transition: opacity 0.25s ease;
-}
-
-.exploded__dot {
-  display: grid;
-  place-items: center;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-block-end: 0.15rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--mcu-gold) 18%, transparent);
-  color: var(--mcu-gold);
-  font-size: 0.58rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.exploded__part-name {
-  color: #f2f2f8;
-  font-size: 0.76rem;
-  font-weight: 700;
-  line-height: 1.6;
-}
-
-.exploded__part-en {
-  color: color-mix(in srgb, var(--muted) 85%, transparent);
-  font-family: var(--font-oswald), sans-serif;
-  font-size: 0.56rem;
-  letter-spacing: 0.04em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.exploded__part-tag {
-  justify-self: start;
-  margin-block-start: 0.1rem;
-  color: var(--muted);
-  font-size: 0.58rem;
-}
-
-.exploded[data-state="assembled"] .exploded__part {
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.55);
-}
-
-.exploded[data-state="assembled"] .exploded__part::after {
-  opacity: 0;
-}
-
-.exploded[data-state="assembled"] .exploded__core {
-  animation: exploded-pulse 0.6s var(--ease-out);
-}
-
-@keyframes exploded-pulse {
-  0% {
-    transform: scale(1);
-  }
-  45% {
-    transform: scale(1.03);
-  }
-  100% {
-    transform: scale(1);
-  }
+  font-size: 0.8rem;
+  line-height: 1.9;
+  text-align: center;
 }
 
 .exploded-legend {
@@ -1641,9 +1592,9 @@
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  border: 1px solid color-mix(in srgb, var(--mcu-gold) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 42%, transparent);
   border-radius: 50%;
-  color: var(--mcu-gold);
+  color: var(--scene-accent, var(--mcu-gold));
   font-size: 0.66rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1681,6 +1632,16 @@
   color: #bdbdcb;
   font-size: 0.76rem;
   line-height: 1.85;
+}
+
+@media (max-width: 720px) {
+  .scene-label {
+    display: none;
+  }
+
+  .scene-stage {
+    height: clamp(19rem, 78vw, 24rem);
+  }
 }
 
 /* ---------- Codex facts, appearances and links ---------- */
@@ -1795,41 +1756,6 @@
 }
 
 @media (max-width: 880px) {
-  .exploded {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    gap: 1rem;
-    padding-block: 0.5rem;
-  }
-
-  .exploded__core {
-    width: 100%;
-  }
-
-  .exploded__parts {
-    position: static;
-    display: grid;
-    gap: 0.45rem;
-    width: 100%;
-  }
-
-  .exploded__part {
-    position: static;
-    top: auto;
-    left: auto;
-    width: 100%;
-    transform: none;
-  }
-
-  .exploded__part::after {
-    display: none;
-  }
-
-  .exploded[data-state="assembled"] .exploded__part {
-    display: none;
-  }
-
   .codex-facts__row {
     grid-template-columns: 1fr;
     gap: 0.15rem;
