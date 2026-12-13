@@ -26,6 +26,7 @@ import {
 } from "@/lib/format";
 import {
   getImportanceLabel,
+  getMediumLabel,
   getTitleHref,
   importanceNotes,
   isSeries,
@@ -105,6 +106,10 @@ export function TitleDetail({ item }: { item: Title }) {
           value: `${getImportanceLabel(item)} — ${importanceNotes[item.importance]}`,
         },
         {
+          label: "نوع ساخت",
+          value: getMediumLabel(item),
+        },
+        {
           label: "ساگا",
           value: saga ? saga.name : "—",
         },
@@ -135,6 +140,10 @@ export function TitleDetail({ item }: { item: Title }) {
         {
           label: "ضرورت تماشا",
           value: `${getImportanceLabel(item)} — ${importanceNotes[item.importance]}`,
+        },
+        {
+          label: "نوع ساخت",
+          value: getMediumLabel(item),
         },
         {
           label: "ساگا",
@@ -205,6 +214,11 @@ export function TitleDetail({ item }: { item: Title }) {
                 <span className={`detail-pill detail-pill--${item.importance}`}>
                   {getImportanceLabel(item)}
                 </span>
+                {item.medium === "animation" ? (
+                  <span className="detail-pill detail-pill--animation">
+                    {getMediumLabel(item)}
+                  </span>
+                ) : null}
                 {isUpcoming ? (
                   <span className="detail-pill detail-pill--upcoming">
                     {series ? "انتشار آینده" : "اکران آینده"}

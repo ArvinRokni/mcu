@@ -1,4 +1,4 @@
-import type { TitleImportance } from "@/data/types";
+import type { TitleImportance, TitleMedium } from "@/data/types";
 import type { Movie, Series, Title } from "@/data/types";
 
 export function isMovie(item: Title): item is Movie {
@@ -32,4 +32,13 @@ export const importanceNotes: Record<TitleImportance, string> = {
 
 export function getImportanceLabel(item: Title): string {
   return importanceLabels[item.importance];
+}
+
+export const mediumLabels: Record<TitleMedium, string> = {
+  "live-action": "لایواکشن",
+  animation: "انیمیشن",
+};
+
+export function getMediumLabel(item: Title): string {
+  return mediumLabels[item.medium];
 }

@@ -723,13 +723,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
-  margin-inline-start: auto;
   padding: 0.16rem 0.5rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   color: #9b9bad;
   font-size: 0.62rem;
   white-space: nowrap;
+}
+
+.film-card__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-inline-start: auto;
 }
 
 .film-card__importance::before {
@@ -754,6 +761,18 @@
 
 .film-card__importance--optional {
   color: #9b9bad;
+}
+
+.film-card__medium {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  border-radius: 999px;
+  background: rgba(167, 139, 250, 0.1);
+  color: #c4b5fd;
+  font-size: 0.62rem;
+  white-space: nowrap;
 }
 
 .film-card__title {

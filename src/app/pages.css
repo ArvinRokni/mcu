@@ -293,6 +293,12 @@
   color: #9b9bad;
 }
 
+.detail-pill--animation {
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(167, 139, 250, 0.1);
+  color: #c4b5fd;
+}
+
 .detail-title-en {
   margin-block-start: 0.9rem;
   direction: ltr;

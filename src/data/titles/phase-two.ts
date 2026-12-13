@@ -11,6 +11,7 @@ export const phaseTwoTitles: Title[] = [
     phase: 2,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Shane Black",
     runtime: 130,
     synopsis:
@@ -35,6 +36,7 @@ export const phaseTwoTitles: Title[] = [
     phase: 2,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Alan Taylor",
     runtime: 112,
     synopsis:
@@ -59,6 +61,7 @@ export const phaseTwoTitles: Title[] = [
     phase: 2,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Anthony & Joe Russo",
     runtime: 136,
     synopsis:
@@ -84,6 +87,7 @@ export const phaseTwoTitles: Title[] = [
     phase: 2,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "James Gunn",
     runtime: 121,
     synopsis:
@@ -109,6 +113,7 @@ export const phaseTwoTitles: Title[] = [
     phase: 2,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Joss Whedon",
     runtime: 141,
     synopsis:
@@ -136,6 +141,7 @@ export const phaseTwoTitles: Title[] = [
     phase: 2,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Peyton Reed",
     runtime: 117,
     synopsis:

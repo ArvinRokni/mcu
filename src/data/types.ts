@@ -6,6 +6,8 @@ export type TitleStatus = "released" | "upcoming";
 
 export type TitleImportance = "essential" | "important" | "optional";
 
+export type TitleMedium = "live-action" | "animation";
+
 export type MediaKind = "movie" | "series";
 
 export interface CastMember {
@@ -22,6 +24,7 @@ interface TitleBase {
   phase: PhaseNumber;
   status: TitleStatus;
   importance: TitleImportance;
+  medium: TitleMedium;
   synopsis: string;
   cast: CastMember[];
   poster?: string;

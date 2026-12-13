@@ -11,6 +11,7 @@ export const phaseFiveTitles: Title[] = [
     phase: 5,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Peyton Reed",
     runtime: 124,
     synopsis:
@@ -36,6 +37,7 @@ export const phaseFiveTitles: Title[] = [
     phase: 5,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "James Gunn",
     runtime: 150,
     synopsis:
@@ -64,6 +66,7 @@ export const phaseFiveTitles: Title[] = [
     phase: 5,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Nia DaCosta",
     runtime: 105,
     synopsis:
@@ -87,6 +90,7 @@ export const phaseFiveTitles: Title[] = [
     phase: 5,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Shawn Levy",
     runtime: 128,
     synopsis:
@@ -110,6 +114,7 @@ export const phaseFiveTitles: Title[] = [
     phase: 5,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Julius Onah",
     runtime: 118,
     synopsis:
@@ -134,6 +139,7 @@ export const phaseFiveTitles: Title[] = [
     phase: 5,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Jake Schreier",
     runtime: 126,
     synopsis:

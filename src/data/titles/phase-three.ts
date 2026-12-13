@@ -11,6 +11,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Anthony & Joe Russo",
     runtime: 147,
     synopsis:
@@ -40,6 +41,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Scott Derrickson",
     runtime: 115,
     synopsis:
@@ -63,6 +65,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "James Gunn",
     runtime: 136,
     synopsis:
@@ -89,6 +92,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Jon Watts",
     runtime: 133,
     synopsis:
@@ -113,6 +117,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Taika Waititi",
     runtime: 130,
     synopsis:
@@ -137,6 +142,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Ryan Coogler",
     runtime: 134,
     synopsis:
@@ -161,6 +167,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Anthony & Joe Russo",
     runtime: 149,
     synopsis:
@@ -195,6 +202,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Peyton Reed",
     runtime: 118,
     synopsis:
@@ -219,6 +227,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Anna Boden & Ryan Fleck",
     runtime: 123,
     synopsis:
@@ -242,6 +251,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Anthony & Joe Russo",
     runtime: 181,
     synopsis:
@@ -278,6 +288,7 @@ export const phaseThreeTitles: Title[] = [
     phase: 3,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Jon Watts",
     runtime: 129,
     synopsis:

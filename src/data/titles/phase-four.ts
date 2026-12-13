@@ -11,6 +11,7 @@ export const phaseFourTitles: Title[] = [
     phase: 4,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Cate Shortland",
     runtime: 134,
     synopsis:
@@ -35,6 +36,7 @@ export const phaseFourTitles: Title[] = [
     phase: 4,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Destin Daniel Cretton",
     runtime: 132,
     synopsis:
@@ -59,6 +61,7 @@ export const phaseFourTitles: Title[] = [
     phase: 4,
     status: "released",
     importance: "optional",
+    medium: "live-action",
     director: "Chloé Zhao",
     runtime: 156,
     synopsis:
@@ -87,6 +90,7 @@ export const phaseFourTitles: Title[] = [
     phase: 4,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Jon Watts",
     runtime: 148,
     synopsis:
@@ -114,6 +118,7 @@ export const phaseFourTitles: Title[] = [
     phase: 4,
     status: "released",
     importance: "essential",
+    medium: "live-action",
     director: "Sam Raimi",
     runtime: 126,
     synopsis:
@@ -138,6 +143,7 @@ export const phaseFourTitles: Title[] = [
     phase: 4,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Taika Waititi",
     runtime: 119,
     synopsis:
@@ -161,6 +167,7 @@ export const phaseFourTitles: Title[] = [
     phase: 4,
     status: "released",
     importance: "important",
+    medium: "live-action",
     director: "Ryan Coogler",
     runtime: 161,
     synopsis:

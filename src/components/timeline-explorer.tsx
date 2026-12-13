@@ -18,6 +18,7 @@ import type {
   PhaseNumber,
   Title,
   TitleImportance,
+  TitleMedium,
   TitleStatus,
 } from "@/data/types";
 import { movies, seriesTitles, titles } from "@/data/titles";
@@ -28,13 +29,14 @@ import {
   formatFaYear,
   formatRuntime,
 } from "@/lib/format";
-import { getTitleHref, importanceLabels, isSeries } from "@/lib/media";
+import { getTitleHref, importanceLabels, isSeries, mediumLabels } from "@/lib/media";
 
 type PhaseFilter = "all" | PhaseNumber;
 type StatusFilter = "all" | TitleStatus;
 type KindFilter = "all" | MediaKind;
 type WatchFilter = "all" | "watched" | "unwatched";
 type ImportanceFilter = "all" | TitleImportance;
+type MediumFilter = "all" | TitleMedium;
 
 function normalize(value: string): string {
   return value
@@ -131,10 +133,15 @@ function TitleCard({ item, phase }: { item: Title; phase: PhaseInfo }) {
                 <span className="film-card__status">به‌زودی</span>
               </>
             ) : null}
-            <span
-              className={`film-card__importance film-card__importance--${item.importance}`}
-            >
-              {importanceLabels[item.importance]}
+            <span className="film-card__tags">
+              {item.medium === "animation" ? (
+                <span className="film-card__medium">{mediumLabels.animation}</span>
+              ) : null}
+              <span
+                className={`film-card__importance film-card__importance--${item.importance}`}
+              >
+                {importanceLabels[item.importance]}
+              </span>
             </span>
           </div>
 
@@ -173,6 +180,7 @@ export function TimelineExplorer() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
   const [importanceFilter, setImportanceFilter] = useState<ImportanceFilter>("all");
+  const [mediumFilter, setMediumFilter] = useState<MediumFilter>("all");
   const [watchFilter, setWatchFilter] = useState<WatchFilter>("all");
 
   const normalizedQuery = normalize(query);
@@ -196,6 +204,10 @@ export function TimelineExplorer() {
           return false;
         }
 
+        if (mediumFilter !== "all" && item.medium !== mediumFilter) {
+          return false;
+        }
+
         if (watchFilter !== "all") {
           const watched = isWatched(item.slug);
 
@@ -206,7 +218,7 @@ export function TimelineExplorer() {
 
         return matchesQuery(item, normalizedQuery);
       }),
-    [kindFilter, phaseFilter, statusFilter, importanceFilter, watchFilter, normalizedQuery, isWatched],
+    [kindFilter, phaseFilter, statusFilter, importanceFilter, mediumFilter, watchFilter, normalizedQuery, isWatched],
   );
 
   const visiblePhases = phases.filter((phase) => {
@@ -223,6 +235,7 @@ export function TimelineExplorer() {
     statusFilter !== "all" ||
     kindFilter !== "all" ||
     importanceFilter !== "all" ||
+    mediumFilter !== "all" ||
     watchFilter !== "all";
 
   const resetFilters = () => {
@@ -231,6 +244,7 @@ export function TimelineExplorer() {
     setStatusFilter("all");
     setKindFilter("all");
     setImportanceFilter("all");
+    setMediumFilter("all");
     setWatchFilter("all");
   };
 
@@ -242,6 +256,13 @@ export function TimelineExplorer() {
       return counts;
     },
     { essential: 0, important: 0, optional: 0 },
+  );
+  const mediumCounts = titles.reduce(
+    (counts, item) => {
+      counts[item.medium] += 1;
+      return counts;
+    },
+    { "live-action": 0, animation: 0 },
   );
 
   return (
@@ -255,7 +276,7 @@ export function TimelineExplorer() {
           <p className="section-lead">
             همه {formatFaNumber(titles.length)} اثر دنیای سینمایی مارول، از {formatFaNumber(movies.length)} فیلم
             سینمایی تا {formatFaNumber(seriesTitles.length)} سریال تلویزیونی. با جست‌وجو یا فیلتر
-            فاز، نوع اثر، اهمیت و وضعیت انتشار، عنوان مورد نظرتان را سریع‌تر پیدا کنید.
+            فاز، نوع اثر، نوع ساخت، اهمیت و وضعیت انتشار، عنوان مورد نظرتان را سریع‌تر پیدا کنید.
           </p>
         </div>
 
@@ -352,6 +373,31 @@ export function TimelineExplorer() {
                   </button>
                 ))}
               </div>
+            </div>
+
+            <div className="timeline-toolbar__row">
+              <div className="filter-group" role="group" aria-label="فیلتر نوع ساخت">
+                {[
+                  { value: "all" as const, label: "همه" },
+                  { value: "live-action" as const, label: mediumLabels["live-action"] },
+                  { value: "animation" as const, label: mediumLabels.animation },
+                ].map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={`filter-chip${mediumFilter === option.value ? " is-active" : ""}`}
+                    onClick={() => setMediumFilter(option.value)}
+                    aria-pressed={mediumFilter === option.value}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+
+              <span className="timeline-status">
+                {formatFaNumber(mediumCounts["live-action"])} لایواکشن ·{" "}
+                {formatFaNumber(mediumCounts.animation)} انیمیشن
+              </span>
             </div>
 
             <div className="timeline-toolbar__row">
