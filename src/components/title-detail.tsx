@@ -288,25 +288,35 @@ export function TitleDetail({ item }: { item: Title }) {
             <details className="cast-credits">
               <summary>منبع و مجوز عکس‌ها</summary>
               <ul>
-                {creditedPhotos.map(({ member, photo }) => (
-                  <li key={member.name}>
-                    <a href={photo.source} target="_blank" rel="noreferrer noopener">
-                      {member.name}
+                {creditedPhotos.map(({ member, photo }) => {
+                  const unknown = photo.author === photo.license;
+                  const license = photo.licenseUrl ? (
+                    <a href={photo.licenseUrl} target="_blank" rel="noreferrer noopener">
+                      {photo.license}
                     </a>
-                    {` — ${photo.author}، `}
-                    {photo.licenseUrl ? (
-                      <a href={photo.licenseUrl} target="_blank" rel="noreferrer noopener">
-                        {photo.license}
-                      </a>
-                    ) : (
-                      photo.license
-                    )}
-                  </li>
-                ))}
+                  ) : (
+                    photo.license
+                  );
+
+                  return (
+                    <li key={member.name}>
+                      {photo.source ? (
+                        <a href={photo.source} target="_blank" rel="noreferrer noopener">
+                          {member.name}
+                        </a>
+                      ) : (
+                        member.name
+                      )}
+                      {` — ${photo.author}`}
+                      {unknown ? null : "، "}
+                      {unknown ? null : license}
+                    </li>
+                  );
+                })}
               </ul>
               <p>
-                عکس‌ها از ویکی‌مدیا کامانز و با مجوز آزاد هستند و اندازه‌شان برای نمایش در این صفحه
-                تغییر کرده است.
+                عکس‌های ویکی‌مدیا کامانز با مجوز آزاد منتشر شده‌اند و اندازه‌شان برای نمایش در این
+                صفحه تغییر کرده است.
               </p>
             </details>
           ) : null}
