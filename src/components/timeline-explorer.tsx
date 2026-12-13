@@ -175,7 +175,7 @@ function TitleCard({ item, phase }: { item: Title; phase: PhaseInfo }) {
 }
 
 export function TimelineExplorer() {
-  const { ready, isWatched, authenticated, loginEnabled, saving } = useWatch();
+  const { ready, isWatched, authenticated, saving } = useWatch();
   const [query, setQuery] = useState("");
   const [phaseFilter, setPhaseFilter] = useState<PhaseFilter>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -514,7 +514,7 @@ export function TimelineExplorer() {
               </span>
             </div>
 
-            {ready ? (
+            {ready && authenticated ? (
               <div className="timeline-toolbar__row">
                 <div className="filter-group" role="group" aria-label="فیلتر وضعیت تماشا">
                   {[
@@ -552,7 +552,7 @@ export function TimelineExplorer() {
               ) : null}
             </div>
 
-            {ready ? (
+            {ready && authenticated ? (
               <div className="watch-progress">
                 <div className="watch-progress__head">
                   <span>
@@ -560,19 +560,7 @@ export function TimelineExplorer() {
                     {formatFaNumber(titles.length)} اثر را دیده‌اید
                   </span>
                   <span className="watch-progress__state">
-                    {authenticated ? (
-                      saving ? (
-                        "در حال ذخیره در حساب پاد…"
-                      ) : (
-                        "ذخیره‌شده در حساب پاد"
-                      )
-                    ) : loginEnabled ? (
-                      <a href={`/api/auth/login?redirect=${encodeURIComponent("/#timeline")}`}>
-                        ورود با پاد برای ذخیره روی حساب
-                      </a>
-                    ) : (
-                      "ذخیره در همین مرورگر"
-                    )}
+                    {saving ? "در حال ذخیره در حساب پاد…" : "ذخیره‌شده در حساب پاد"}
                   </span>
                 </div>
                 <div
