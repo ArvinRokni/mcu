@@ -4,6 +4,8 @@ export type SagaId = "infinity" | "multiverse";
 
 export type TitleStatus = "released" | "upcoming";
 
+export type TitleImportance = "essential" | "important" | "optional";
+
 export type MediaKind = "movie" | "series";
 
 export interface CastMember {
@@ -19,6 +21,7 @@ interface TitleBase {
   releaseDate: string;
   phase: PhaseNumber;
   status: TitleStatus;
+  importance: TitleImportance;
   synopsis: string;
   cast: CastMember[];
   poster?: string;

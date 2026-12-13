@@ -10,6 +10,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2016-05-06",
     phase: 3,
     status: "released",
+    importance: "essential",
     director: "Anthony & Joe Russo",
     runtime: 147,
     synopsis:
@@ -38,6 +39,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2016-11-04",
     phase: 3,
     status: "released",
+    importance: "essential",
     director: "Scott Derrickson",
     runtime: 115,
     synopsis:
@@ -60,6 +62,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2017-05-05",
     phase: 3,
     status: "released",
+    importance: "important",
     director: "James Gunn",
     runtime: 136,
     synopsis:
@@ -85,6 +88,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2017-07-07",
     phase: 3,
     status: "released",
+    importance: "important",
     director: "Jon Watts",
     runtime: 133,
     synopsis:
@@ -108,6 +112,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2017-11-03",
     phase: 3,
     status: "released",
+    importance: "essential",
     director: "Taika Waititi",
     runtime: 130,
     synopsis:
@@ -131,6 +136,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2018-02-16",
     phase: 3,
     status: "released",
+    importance: "essential",
     director: "Ryan Coogler",
     runtime: 134,
     synopsis:
@@ -154,6 +160,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2018-04-27",
     phase: 3,
     status: "released",
+    importance: "essential",
     director: "Anthony & Joe Russo",
     runtime: 149,
     synopsis:
@@ -187,6 +194,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2018-07-06",
     phase: 3,
     status: "released",
+    importance: "important",
     director: "Peyton Reed",
     runtime: 118,
     synopsis:
@@ -210,6 +218,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2019-03-08",
     phase: 3,
     status: "released",
+    importance: "important",
     director: "Anna Boden & Ryan Fleck",
     runtime: 123,
     synopsis:
@@ -232,6 +241,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2019-04-26",
     phase: 3,
     status: "released",
+    importance: "essential",
     director: "Anthony & Joe Russo",
     runtime: 181,
     synopsis:
@@ -267,6 +277,7 @@ export const phaseThreeTitles: Title[] = [
     releaseDate: "2019-07-02",
     phase: 3,
     status: "released",
+    importance: "important",
     director: "Jon Watts",
     runtime: 129,
     synopsis:

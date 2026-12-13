@@ -10,6 +10,7 @@ export const phaseTwoTitles: Title[] = [
     releaseDate: "2013-05-03",
     phase: 2,
     status: "released",
+    importance: "important",
     director: "Shane Black",
     runtime: 130,
     synopsis:
@@ -33,6 +34,7 @@ export const phaseTwoTitles: Title[] = [
     releaseDate: "2013-11-08",
     phase: 2,
     status: "released",
+    importance: "important",
     director: "Alan Taylor",
     runtime: 112,
     synopsis:
@@ -56,6 +58,7 @@ export const phaseTwoTitles: Title[] = [
     releaseDate: "2014-04-04",
     phase: 2,
     status: "released",
+    importance: "essential",
     director: "Anthony & Joe Russo",
     runtime: 136,
     synopsis:
@@ -80,6 +83,7 @@ export const phaseTwoTitles: Title[] = [
     releaseDate: "2014-08-01",
     phase: 2,
     status: "released",
+    importance: "essential",
     director: "James Gunn",
     runtime: 121,
     synopsis:
@@ -104,6 +108,7 @@ export const phaseTwoTitles: Title[] = [
     releaseDate: "2015-05-01",
     phase: 2,
     status: "released",
+    importance: "essential",
     director: "Joss Whedon",
     runtime: 141,
     synopsis:
@@ -130,6 +135,7 @@ export const phaseTwoTitles: Title[] = [
     releaseDate: "2015-07-17",
     phase: 2,
     status: "released",
+    importance: "important",
     director: "Peyton Reed",
     runtime: 117,
     synopsis:

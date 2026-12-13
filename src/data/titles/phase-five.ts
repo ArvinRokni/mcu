@@ -10,6 +10,7 @@ export const phaseFiveTitles: Title[] = [
     releaseDate: "2023-02-17",
     phase: 5,
     status: "released",
+    importance: "important",
     director: "Peyton Reed",
     runtime: 124,
     synopsis:
@@ -34,6 +35,7 @@ export const phaseFiveTitles: Title[] = [
     releaseDate: "2023-05-05",
     phase: 5,
     status: "released",
+    importance: "important",
     director: "James Gunn",
     runtime: 150,
     synopsis:
@@ -61,6 +63,7 @@ export const phaseFiveTitles: Title[] = [
     releaseDate: "2023-11-10",
     phase: 5,
     status: "released",
+    importance: "important",
     director: "Nia DaCosta",
     runtime: 105,
     synopsis:
@@ -83,6 +86,7 @@ export const phaseFiveTitles: Title[] = [
     releaseDate: "2024-07-26",
     phase: 5,
     status: "released",
+    importance: "important",
     director: "Shawn Levy",
     runtime: 128,
     synopsis:
@@ -105,6 +109,7 @@ export const phaseFiveTitles: Title[] = [
     releaseDate: "2025-02-14",
     phase: 5,
     status: "released",
+    importance: "important",
     director: "Julius Onah",
     runtime: 118,
     synopsis:
@@ -128,6 +133,7 @@ export const phaseFiveTitles: Title[] = [
     releaseDate: "2025-05-02",
     phase: 5,
     status: "released",
+    importance: "essential",
     director: "Jake Schreier",
     runtime: 126,
     synopsis:

@@ -265,6 +265,34 @@
   box-shadow: 0 0 8px var(--mcu-gold);
 }
 
+.detail-pill--essential::before,
+.detail-pill--important::before,
+.detail-pill--optional::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.detail-pill--essential {
+  border-color: rgba(245, 196, 81, 0.45);
+  background: rgba(245, 196, 81, 0.12);
+  color: #f5d489;
+}
+
+.detail-pill--important {
+  border-color: rgba(110, 176, 255, 0.35);
+  background: rgba(110, 176, 255, 0.1);
+  color: #a9cdfb;
+}
+
+.detail-pill--optional {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.045);
+  color: #9b9bad;
+}
+
 .detail-title-en {
   margin-block-start: 0.9rem;
   direction: ltr;

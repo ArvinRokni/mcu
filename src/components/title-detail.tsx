@@ -24,7 +24,12 @@ import {
   formatFaYear,
   formatRuntime,
 } from "@/lib/format";
-import { getTitleHref, isSeries } from "@/lib/media";
+import {
+  getImportanceLabel,
+  getTitleHref,
+  importanceNotes,
+  isSeries,
+} from "@/lib/media";
 import { getTitleJsonLd } from "@/lib/seo";
 
 type InfoItem = {
@@ -96,6 +101,10 @@ export function TitleDetail({ item }: { item: Title }) {
           value: `${kindLabel} ${formatFaNumber(position)} از ${formatFaNumber(titles.length)}`,
         },
         {
+          label: "ضرورت تماشا",
+          value: `${getImportanceLabel(item)} — ${importanceNotes[item.importance]}`,
+        },
+        {
           label: "ساگا",
           value: saga ? saga.name : "—",
         },
@@ -122,6 +131,10 @@ export function TitleDetail({ item }: { item: Title }) {
         {
           label: "جایگاه در تایم‌لاین",
           value: `${kindLabel} ${formatFaNumber(position)} از ${formatFaNumber(titles.length)}`,
+        },
+        {
+          label: "ضرورت تماشا",
+          value: `${getImportanceLabel(item)} — ${importanceNotes[item.importance]}`,
         },
         {
           label: "ساگا",
@@ -189,6 +202,9 @@ export function TitleDetail({ item }: { item: Title }) {
                   <span className="detail-pill">{formatFaYear(item.releaseDate)}</span>
                 ) : null}
                 {metaPills}
+                <span className={`detail-pill detail-pill--${item.importance}`}>
+                  {getImportanceLabel(item)}
+                </span>
                 {isUpcoming ? (
                   <span className="detail-pill detail-pill--upcoming">
                     {series ? "انتشار آینده" : "اکران آینده"}

@@ -10,6 +10,7 @@ export const phaseSixTitles: Title[] = [
     releaseDate: "2025-07-25",
     phase: 6,
     status: "released",
+    importance: "essential",
     director: "Matt Shakman",
     runtime: 115,
     synopsis:
@@ -32,6 +33,7 @@ export const phaseSixTitles: Title[] = [
     releaseDate: "2026-07-31",
     phase: 6,
     status: "released",
+    importance: "important",
     director: "Destin Daniel Cretton",
     synopsis:
       "پیتر پارکر در دنیایی که همه او را فراموش کرده‌اند، تنها و خستگی‌ناپذیر از نیویورک محافظت می‌کند؛ فشار زندگی و کار زیاد، قدرت‌هایش را دگرگون می‌کند و او را با تهدیدی تله‌پاتیک روبه‌رو می‌سازد.",
@@ -55,6 +57,7 @@ export const phaseSixTitles: Title[] = [
     releaseDate: "2026-12-18",
     phase: 6,
     status: "upcoming",
+    importance: "essential",
     director: "Anthony & Joe Russo",
     synopsis:
       "با فروپاشی چندجهانی، انتقام‌جویان، واکاندایی‌ها، انتقام‌جویان جدید، چهار شگفت‌انگیز و ایکس‌من از جهان‌های گوناگون گرد هم می‌آیند تا با دکتر دووم روبه‌رو شوند.",
@@ -89,6 +92,7 @@ export const phaseSixTitles: Title[] = [
     releaseDate: "2027-12-17",
     phase: 6,
     status: "upcoming",
+    importance: "essential",
     director: "Anthony & Joe Russo",
     synopsis:
       "ادامه مستقیم روز داوری؛ قهرمانان چندجهانی در نبردی نهایی برای شکل‌دادن به جهانی واحد و تازه به هم می‌رسند.",

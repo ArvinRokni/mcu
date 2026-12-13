@@ -10,6 +10,7 @@ export const phaseFourTitles: Title[] = [
     releaseDate: "2021-07-09",
     phase: 4,
     status: "released",
+    importance: "important",
     director: "Cate Shortland",
     runtime: 134,
     synopsis:
@@ -33,6 +34,7 @@ export const phaseFourTitles: Title[] = [
     releaseDate: "2021-09-03",
     phase: 4,
     status: "released",
+    importance: "important",
     director: "Destin Daniel Cretton",
     runtime: 132,
     synopsis:
@@ -56,6 +58,7 @@ export const phaseFourTitles: Title[] = [
     releaseDate: "2021-11-05",
     phase: 4,
     status: "released",
+    importance: "optional",
     director: "Chloé Zhao",
     runtime: 156,
     synopsis:
@@ -83,6 +86,7 @@ export const phaseFourTitles: Title[] = [
     releaseDate: "2021-12-17",
     phase: 4,
     status: "released",
+    importance: "essential",
     director: "Jon Watts",
     runtime: 148,
     synopsis:
@@ -109,6 +113,7 @@ export const phaseFourTitles: Title[] = [
     releaseDate: "2022-05-06",
     phase: 4,
     status: "released",
+    importance: "essential",
     director: "Sam Raimi",
     runtime: 126,
     synopsis:
@@ -132,6 +137,7 @@ export const phaseFourTitles: Title[] = [
     releaseDate: "2022-07-08",
     phase: 4,
     status: "released",
+    importance: "important",
     director: "Taika Waititi",
     runtime: 119,
     synopsis:
@@ -154,6 +160,7 @@ export const phaseFourTitles: Title[] = [
     releaseDate: "2022-11-11",
     phase: 4,
     status: "released",
+    importance: "important",
     director: "Ryan Coogler",
     runtime: 161,
     synopsis:

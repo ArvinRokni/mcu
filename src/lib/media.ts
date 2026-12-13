@@ -1,3 +1,4 @@
+import type { TitleImportance } from "@/data/types";
 import type { Movie, Series, Title } from "@/data/types";
 
 export function isMovie(item: Title): item is Movie {
@@ -14,4 +15,21 @@ export function getTitleHref(item: Title): string {
 
 export function getKindLabel(item: Title): string {
   return isSeries(item) ? "سریال" : "فیلم";
+}
+
+export const importanceLabels: Record<TitleImportance, string> = {
+  essential: "ضروری",
+  important: "مهم",
+  optional: "اختیاری",
+};
+
+export const importanceNotes: Record<TitleImportance, string> = {
+  essential: "بدون این اثر، خط اصلی داستان یا اثر بعدی را کامل نمی‌فهمید.",
+  important:
+    "خط اصلی داستان را نمی‌سازد، اما شخصیت‌ها و رخدادهایش در ادامه برمی‌گردند و ارزش دیدن دارد.",
+  optional: "در حاشیهٔ کانن یا مستقل از آن است و برای دنبال‌کردن داستان اصلی لازم نیست.",
+};
+
+export function getImportanceLabel(item: Title): string {
+  return importanceLabels[item.importance];
 }

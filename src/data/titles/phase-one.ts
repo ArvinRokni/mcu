@@ -10,6 +10,7 @@ export const phaseOneTitles: Title[] = [
     releaseDate: "2008-05-02",
     phase: 1,
     status: "released",
+    importance: "essential",
     director: "Jon Favreau",
     runtime: 126,
     synopsis:
@@ -31,6 +32,7 @@ export const phaseOneTitles: Title[] = [
     releaseDate: "2008-06-13",
     phase: 1,
     status: "released",
+    importance: "important",
     director: "Louis Leterrier",
     runtime: 112,
     synopsis:
@@ -52,6 +54,7 @@ export const phaseOneTitles: Title[] = [
     releaseDate: "2010-05-07",
     phase: 1,
     status: "released",
+    importance: "important",
     director: "Jon Favreau",
     runtime: 124,
     synopsis:
@@ -74,6 +77,7 @@ export const phaseOneTitles: Title[] = [
     releaseDate: "2011-05-06",
     phase: 1,
     status: "released",
+    importance: "essential",
     director: "Kenneth Branagh",
     runtime: 115,
     synopsis:
@@ -96,6 +100,7 @@ export const phaseOneTitles: Title[] = [
     releaseDate: "2011-07-22",
     phase: 1,
     status: "released",
+    importance: "essential",
     director: "Joe Johnston",
     runtime: 124,
     synopsis:
@@ -118,6 +123,7 @@ export const phaseOneTitles: Title[] = [
     releaseDate: "2012-05-04",
     phase: 1,
     status: "released",
+    importance: "essential",
     director: "Joss Whedon",
     runtime: 143,
     synopsis:

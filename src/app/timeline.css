@@ -719,6 +719,43 @@
   background: var(--mcu-gold);
 }
 
+.film-card__importance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin-inline-start: auto;
+  padding: 0.16rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: #9b9bad;
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+.film-card__importance::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.film-card__importance--essential {
+  border-color: rgba(245, 196, 81, 0.45);
+  background: rgba(245, 196, 81, 0.12);
+  color: #f5d489;
+}
+
+.film-card__importance--important {
+  border-color: rgba(110, 176, 255, 0.32);
+  background: rgba(110, 176, 255, 0.1);
+  color: #a9cdfb;
+}
+
+.film-card__importance--optional {
+  color: #9b9bad;
+}
+
 .film-card__title {
   margin-block-start: 0.35rem;
   font-size: 1rem;
