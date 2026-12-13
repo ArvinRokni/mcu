@@ -1,0 +1,651 @@
+/*
+ * MCU Timeline — custom skin for the Pod SSO login page
+ * -----------------------------------------------------
+ * Pod loads this file last, as:
+ *   https://accounts.pod.ir/oauth2/clients/style.css?v=...&client_id=...
+ *
+ * It repaints the whole login flow (account picker, password form, 2FA
+ * dialogs) in the MCU theme: near-black canvas, red and gold accents,
+ * Vazirmatn for Persian and Oswald for the wordmark.
+ *
+ * The file is self-contained: the logo is an inline SVG, the background is
+ * CSS gradients, and the two fonts come from jsDelivr. Nothing depends on
+ * the mcu.ctrlspace.ir deployment.
+ *
+ * Pod ships a few `!important` rules of its own (white card on small
+ * screens), so the overrides below use `!important` as well. Tweak the
+ * custom properties in `:root` to adjust the palette.
+ */
+
+@font-face {
+  font-family: "Vazirmatn MCU";
+  src: url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald MCU";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/oswald@5/files/oswald-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --mcu-ink: #06060b;
+  --mcu-card: #101019;
+  --mcu-panel: #12121d;
+  --mcu-text: #f2f2f7;
+  --mcu-muted: #9b9bad;
+  --mcu-faint: #8a8a9e;
+  --mcu-red: #e62429;
+  --mcu-gold: #f5c451;
+  --mcu-line: rgba(255, 255, 255, 0.09);
+  --mcu-line-soft: rgba(255, 255, 255, 0.06);
+  --mcu-font:
+    "Vazirmatn MCU", "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, sans-serif;
+  --mcu-display: "Oswald MCU", "Oswald", "Arial Narrow", sans-serif;
+}
+
+/* Canvas --------------------------------------------------------- */
+
+html {
+  background: var(--mcu-ink) !important;
+}
+
+html body {
+  background-color: var(--mcu-ink) !important;
+  color: var(--mcu-text) !important;
+  font-family: var(--mcu-font) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html body button,
+html body input,
+html body select,
+html body textarea {
+  font-family: var(--mcu-font) !important;
+}
+
+/* Glows and the faint diamond lattice behind the card. The container is the
+   Angular root, so the layers survive language and state changes. */
+
+body > .container.fa-lang,
+body > .container.en-lang {
+  position: relative;
+  z-index: 1;
+}
+
+body > .container.fa-lang::before,
+body > .container.en-lang::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      58rem 40rem at 82% -12%,
+      rgba(230, 36, 41, 0.3),
+      transparent 62%
+    ),
+    radial-gradient(
+      46rem 34rem at 4% 110%,
+      rgba(245, 196, 81, 0.14),
+      transparent 66%
+    ),
+    radial-gradient(
+      40rem 32rem at 50% 118%,
+      rgba(94, 58, 150, 0.26),
+      transparent 72%
+    ),
+    var(--mcu-ink);
+}
+
+body > .container.fa-lang::after,
+body > .container.en-lang::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 0 48 24 24 48 0 24Z' fill='none' stroke='%23ffffff' stroke-opacity='.045'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(
+    90% 80% at 50% 38%,
+    #000 15%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(90% 80% at 50% 38%, #000 15%, transparent 82%);
+}
+
+/* The card ------------------------------------------------------- */
+
+section.login-form {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 470px !important;
+  margin: 0 auto !important;
+  padding: 118px 34px 22px !important;
+  border: 1px solid var(--mcu-line) !important;
+  border-radius: 22px !important;
+  background:
+    linear-gradient(180deg, rgba(24, 24, 37, 0.94), rgba(9, 9, 15, 0.98)) !important;
+  box-shadow:
+    0 40px 90px -42px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(245, 196, 81, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: var(--mcu-text) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Brand lockup: the site's hexagon mark plus the timeline wordmark. The Pod
+   icon (a low-opacity watermark) is hidden so the card reads as MCU. */
+
+section.login-form::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6.5 55 19.7v24.6L32 57.5 9 44.3V19.7L32 6.5Z' fill='none' stroke='%23e62429' stroke-width='2.4'/%3E%3Cpath d='M20 44V21.5L32 34l12-12.5V44' fill='none' stroke='%23f5f5f7' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  filter: drop-shadow(0 0 14px rgba(230, 36, 41, 0.45));
+  opacity: 0.95;
+}
+
+section.login-form::after {
+  content: "MCU TIMELINE";
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mcu-display) !important;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--mcu-gold);
+  opacity: 0.9;
+}
+
+section.login-form .form-header .logo,
+section.login-form img.logo {
+  display: none !important;
+}
+
+section.login-form .form-header,
+section.login-form .support {
+  color: var(--mcu-muted) !important;
+}
+
+section.login-form .form-header-right,
+section.login-form .form-header-left {
+  top: 26px !important;
+}
+
+section.login-form .form-header-left > a,
+section.login-form .form-header-right > a {
+  color: var(--mcu-faint) !important;
+  opacity: 0.8;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+section.login-form .form-header-left > a:hover,
+section.login-form .form-header-right > a:hover,
+section.login-form .form-header-left > a:focus,
+section.login-form .form-header-right > a:focus {
+  color: var(--mcu-gold) !important;
+  opacity: 1;
+}
+
+/* Account picker ------------------------------------------------- */
+
+#account-section {
+  background: transparent !important;
+  color: var(--mcu-muted) !important;
+  font-size: 12.5px !important;
+  line-height: 1.9 !important;
+}
+
+#account-section strong {
+  color: var(--mcu-text) !important;
+}
+
+#account-section .client-name,
+#login-section .client-name,
+.client-name {
+  color: var(--mcu-gold) !important;
+  font-weight: 700 !important;
+  font-size: 1em !important;
+  border-bottom: 0 !important;
+}
+
+#account-section ul {
+  margin-top: 14px !important;
+}
+
+#account-section ul > li {
+  margin: 7px 0 !important;
+  padding: 0 !important;
+}
+
+#account-section ul > li:not(.ul-li-btn):not(.show-more) > a.btn {
+  width: 100%;
+  height: auto !important;
+  padding: 9px 12px !important;
+  border: 1px solid var(--mcu-line-soft) !important;
+  border-radius: 13px !important;
+  background: rgba(255, 255, 255, 0.035) none !important;
+  color: var(--mcu-text) !important;
+  text-align: start !important;
+  white-space: normal !important;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#account-section ul > li:not(.ul-li-btn):not(.show-more) > a.btn:hover,
+#account-section ul > li:not(.ul-li-btn):not(.show-more) > a.btn:focus {
+  border-color: rgba(245, 196, 81, 0.42) !important;
+  background-color: rgba(245, 196, 81, 0.07) !important;
+  box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.07) !important;
+}
+
+#account-section ul > li.show-more > a.btn {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--mcu-faint) !important;
+  font-size: 12px !important;
+  padding: 6px 8px !important;
+}
+
+#account-section ul > li.show-more > a.btn:hover {
+  color: var(--mcu-gold) !important;
+}
+
+#account-section .user-profile-image {
+  border: 1px solid rgba(245, 196, 81, 0.38) !important;
+  background: #1a1a26 !important;
+  box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.06);
+}
+
+#account-section .user-accounts-list-name {
+  color: var(--mcu-text) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+#account-section .user-accounts-list-name small .la {
+  color: rgba(245, 196, 81, 0.65);
+}
+
+#account-section .user-full-name-family {
+  color: var(--mcu-muted) !important;
+  font-size: 12px !important;
+}
+
+#account-section .accounts-list-icon .la {
+  color: #ff7a7e !important;
+}
+
+/* Login form ----------------------------------------------------- */
+
+#login-section .inline-info,
+section.login-form .inline-info,
+section.login-form .inline-info.smaller {
+  background: transparent !important;
+  color: var(--mcu-muted) !important;
+  font-size: 12.5px !important;
+  line-height: 1.9 !important;
+}
+
+#login-section .form-control {
+  background-color: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  color: var(--mcu-text) !important;
+  font-family: var(--mcu-font) !important;
+  font-size: 15px !important;
+  box-shadow: none !important;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#login-section .form-control:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+#login-section .form-control:focus,
+#login-section .form-control:active {
+  background-color: rgba(255, 255, 255, 0.065) !important;
+  border-color: rgba(245, 196, 81, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.13) !important;
+  outline: 0 !important;
+}
+
+#login-section .form-control::placeholder {
+  color: #6f6f85 !important;
+  opacity: 1;
+}
+
+#login-section .form-control-label {
+  color: var(--mcu-faint) !important;
+  font-family: var(--mcu-font) !important;
+}
+
+#login-section .form-control-feedback {
+  color: var(--mcu-faint) !important;
+}
+
+#login-section .form-control-feedback:hover,
+#login-section .form-control-feedback:focus {
+  color: var(--mcu-gold) !important;
+}
+
+#login-section .form-control-feedback.text-warning,
+#login-section .feedback-capslock {
+  color: #ffb94a !important;
+}
+
+#login-section input:-webkit-autofill,
+#login-section input:-webkit-autofill:hover,
+#login-section input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--mcu-text) !important;
+  caret-color: var(--mcu-text);
+  -webkit-box-shadow:
+    0 0 0 1000px #16161f inset,
+    0 0 0 3px rgba(245, 196, 81, 0.12) !important;
+  transition: background-color 9999s ease-out;
+}
+
+section.login-form a:not(.btn) {
+  color: var(--mcu-gold) !important;
+  transition: color 0.2s ease;
+}
+
+section.login-form a:not(.btn):hover {
+  color: #fff !important;
+}
+
+section.login-form a:not(.btn):focus-visible {
+  outline: 2px solid rgba(245, 196, 81, 0.55);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Buttons -------------------------------------------------------- */
+
+section.login-form .btn {
+  font-family: var(--mcu-font) !important;
+  border-radius: 11px !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+section.login-form .btn p {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 !important;
+}
+
+section.login-form .btn .la {
+  line-height: 1;
+}
+
+section.login-form .btn-primary {
+  background-color: var(--mcu-red) !important;
+  background-image: linear-gradient(
+    120deg,
+    #ff4b4f 0%,
+    #d81f25 50%,
+    #a5121a 100%
+  ) !important;
+  background-size: 180% auto !important;
+  border: 1px solid rgba(255, 122, 126, 0.32) !important;
+  color: #fff !important;
+  box-shadow: 0 14px 30px -16px rgba(230, 36, 41, 0.9) !important;
+  transition:
+    background-position 0.4s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+section.login-form .btn-primary:hover:not(:disabled),
+section.login-form .btn-primary:focus:not(:disabled) {
+  background-position: right center !important;
+  color: #fff !important;
+  box-shadow: 0 18px 38px -16px rgba(230, 36, 41, 1) !important;
+}
+
+section.login-form .btn-primary:disabled,
+section.login-form .btn-primary.disabled {
+  opacity: 0.45 !important;
+  box-shadow: none !important;
+  filter: saturate(0.5);
+  cursor: not-allowed;
+}
+
+section.login-form .btn-default,
+section.login-form .btn-default-outline,
+section.login-form .btn-secondary {
+  background: rgba(255, 255, 255, 0.05) none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #dedee8 !important;
+}
+
+section.login-form .btn-default:hover:not(:disabled),
+section.login-form .btn-default-outline:hover:not(:disabled),
+section.login-form .btn-secondary:hover:not(:disabled),
+section.login-form .btn-default:focus:not(:disabled) {
+  background: rgba(230, 36, 41, 0.12) none !important;
+  border-color: rgba(230, 36, 41, 0.48) !important;
+  color: #fff !important;
+}
+
+section.login-form .btn-warning {
+  background: linear-gradient(120deg, #ffd77a, #e3ac36) !important;
+  border: 1px solid rgba(245, 196, 81, 0.55) !important;
+  color: #241a08 !important;
+  box-shadow: 0 14px 30px -18px rgba(245, 196, 81, 0.8) !important;
+}
+
+section.login-form .btn-success {
+  background: linear-gradient(120deg, #45d492, #1f9c62) !important;
+  border: 1px solid rgba(69, 212, 146, 0.4) !important;
+  color: #062015 !important;
+}
+
+section.login-form .btn-danger {
+  background: linear-gradient(120deg, #ff5b5f, #b8141a) !important;
+  border: 1px solid rgba(255, 91, 95, 0.4) !important;
+  color: #fff !important;
+}
+
+section.login-form .btn-link {
+  color: var(--mcu-faint) !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+section.login-form .btn-link:hover,
+section.login-form .btn-link:focus {
+  color: var(--mcu-gold) !important;
+}
+
+/* Menus, dialogs, tooltips --------------------------------------- */
+
+section.login-form .dropdown-menu,
+.modal .dropdown-menu {
+  background: var(--mcu-panel) !important;
+  border: 1px solid var(--mcu-line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.9) !important;
+  padding: 8px !important;
+}
+
+section.login-form .dropdown-menu li a,
+.modal .dropdown-menu li a {
+  color: #d8d8e4 !important;
+  border-radius: 8px !important;
+  font-family: var(--mcu-font) !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+section.login-form .dropdown-menu li a:hover,
+section.login-form .dropdown-menu li a:focus,
+.modal .dropdown-menu li a:hover,
+.modal .dropdown-menu li a:focus {
+  background: rgba(245, 196, 81, 0.1) !important;
+  color: #fff !important;
+}
+
+section.login-form .dropdown-menu .la,
+.modal .dropdown-menu .la {
+  color: var(--mcu-gold) !important;
+}
+
+.modal-content {
+  background: var(--mcu-card) !important;
+  border: 1px solid var(--mcu-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.95) !important;
+  color: var(--mcu-text) !important;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--mcu-line-soft) !important;
+}
+
+.modal-title,
+.modal-body {
+  color: var(--mcu-text) !important;
+}
+
+.modal-backdrop.in {
+  opacity: 0.75;
+}
+
+.tooltip-inner {
+  background: #1a1a26 !important;
+  border: 1px solid var(--mcu-line);
+  color: var(--mcu-text) !important;
+  border-radius: 8px;
+  font-family: var(--mcu-font) !important;
+}
+
+.tooltip.top .tooltip-arrow,
+.tooltip.bottom .tooltip-arrow,
+.tooltip.left .tooltip-arrow,
+.tooltip.right .tooltip-arrow {
+  border-top-color: #1a1a26 !important;
+  border-bottom-color: #1a1a26 !important;
+  border-left-color: #1a1a26 !important;
+  border-right-color: #1a1a26 !important;
+}
+
+/* Footer --------------------------------------------------------- */
+
+section.login-form .support.footer {
+  margin-top: 16px !important;
+  padding-top: 11px !important;
+  border-top: 1px solid var(--mcu-line-soft) !important;
+  color: var(--mcu-faint) !important;
+  font-size: 11px !important;
+}
+
+section.login-form .support.footer #form-footer {
+  color: var(--mcu-faint) !important;
+}
+
+section.login-form .support.footer .btn-link {
+  font-size: 11px !important;
+}
+
+/* Small screens: Pod forces a white, full-height card, so re-assert the
+   dark theme with the same specificity plus `!important`. */
+
+@media screen and (max-width: 768px) {
+  html body {
+    background-color: var(--mcu-ink) !important;
+    padding-top: 0 !important;
+  }
+
+  body > .container.fa-lang::after,
+  body > .container.en-lang::after {
+    background-size: 40px 40px;
+  }
+
+  /* Pod stretches the card to the full screen height on phones; a floating,
+     vertically centred card reads better on the dark canvas. */
+  #pwd-container.row {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 !important;
+    padding: 12px 0;
+  }
+
+  #pwd-container > .col-md-6 {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 470px;
+  }
+
+  section.login-form {
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 112px 20px 20px !important;
+    border: 1px solid var(--mcu-line) !important;
+    border-radius: 20px !important;
+    background:
+      linear-gradient(180deg, rgba(24, 24, 37, 0.96), rgba(9, 9, 15, 1)) !important;
+    box-shadow: 0 24px 60px -40px rgba(0, 0, 0, 0.95) !important;
+  }
+
+  #account-section ul > li > a.btn {
+    padding: 8px 10px !important;
+  }
+}
+
+@media screen and (max-width: 460px) {
+  section.login-form {
+    padding: 106px 15px 18px !important;
+  }
+
+  section.login-form .support.footer {
+    font-size: 10.5px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.login-form *,
+  section.login-form *::before,
+  section.login-form *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
