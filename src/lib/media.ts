@@ -27,7 +27,8 @@ export const importanceNotes: Record<TitleImportance, string> = {
   essential: "بدون این اثر، خط اصلی داستان یا اثر بعدی را کامل نمی‌فهمید.",
   important:
     "خط اصلی داستان را نمی‌سازد، اما شخصیت‌ها و رخدادهایش در ادامه برمی‌گردند و ارزش دیدن دارد.",
-  optional: "در حاشیهٔ کانن یا مستقل از آن است و برای دنبال‌کردن داستان اصلی لازم نیست.",
+  optional:
+    "داستان اصلی را جلو نمی‌برد و می‌شود بی‌آن ادامه داد؛ بیشتر برای علاقه‌مندان و کامل‌کردن فهرست است.",
 };
 
 export function getImportanceLabel(item: Title): string {
