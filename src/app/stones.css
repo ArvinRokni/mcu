@@ -1,0 +1,51 @@
+/* Infinity stones: the tiny gem icons and the chips on a title page. */
+
+.stone-icon {
+  flex: none;
+  vertical-align: -0.15em;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--stone, #ffffff) 45%, transparent));
+}
+
+.detail-stones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  margin-block: 0.9rem 1.15rem;
+}
+
+.detail-stones__label {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.detail-stones__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-stones__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.62rem;
+  border: 1px solid color-mix(in srgb, var(--stone, var(--mcu-gold)) 42%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--stone, var(--mcu-gold)) 12%, transparent);
+  color: #e6e6f0;
+  font-size: 0.72rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.detail-stones__chip:hover {
+  border-color: color-mix(in srgb, var(--stone, var(--mcu-gold)) 70%, transparent);
+  background: color-mix(in srgb, var(--stone, var(--mcu-gold)) 22%, transparent);
+  color: #fff;
+}

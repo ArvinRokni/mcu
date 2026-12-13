@@ -13,8 +13,10 @@ import {
 } from "@/components/icons";
 import { Poster } from "@/components/poster";
 import { SeriesWatch } from "@/components/series-watch";
+import { StoneIcon } from "@/components/stone-icon";
 import { WatchToggle } from "@/components/watch-toggle";
 import type { Title } from "@/data/types";
+import { getStonesForTitle } from "@/data/stones";
 import { getTitlePosition, titles, getAdjacentTitles } from "@/data/titles";
 import { getPhaseByNumber, getSagaById } from "@/data/phases";
 import {
@@ -60,6 +62,7 @@ export function TitleDetail({ item }: { item: Title }) {
   });
   const kindLabel = series ? "سریال" : "فیلم";
   const codexEntities = getEntitiesForTitle(item.slug);
+  const itemStones = getStonesForTitle(item.slug);
   const jsonLd = getTitleJsonLd(item);
 
   const infoItems: InfoItem[] = series
@@ -241,6 +244,27 @@ export function TitleDetail({ item }: { item: Title }) {
                 {series ? ` — فصل ${formatFaNumber(item.seasonNumber)}` : ""}
               </p>
               <p className="detail-lead">{item.synopsis}</p>
+
+              {itemStones.length > 0 ? (
+                <div className="detail-stones">
+                  <span className="detail-stones__label">سنگ‌های بی‌نهایت در این اثر</span>
+                  <ul className="detail-stones__list">
+                    {itemStones.map((stone) => (
+                      <li key={stone.id}>
+                        <Link
+                          className="detail-stones__chip"
+                          href="/codex/infinity-stones"
+                          title={`${stone.name} — ${stone.form}`}
+                          style={{ "--stone": stone.color } as CSSProperties}
+                        >
+                          <StoneIcon id={stone.id} size={16} decorative />
+                          <span>{stone.name}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
               <div className="detail-actions">
                 <WatchToggle slug={item.slug} kind={item.kind} />

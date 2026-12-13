@@ -1,0 +1,86 @@
+export type StoneId = "space" | "mind" | "reality" | "power" | "time" | "soul";
+
+export interface StoneInfo {
+  id: StoneId;
+  /** Persian name used in labels and tooltips. */
+  name: string;
+  nameEn: string;
+  /** The shape it was found in, for the detail page. */
+  form: string;
+  color: string;
+}
+
+export const stones: StoneInfo[] = [
+  {
+    id: "space",
+    name: "سنگ فضا",
+    nameEn: "Space Stone",
+    form: "تسراکت",
+    color: "#3d7ff0",
+  },
+  {
+    id: "mind",
+    name: "سنگ ذهن",
+    nameEn: "Mind Stone",
+    form: "عصای لوکی و پیشانی ویژن",
+    color: "#f2c53d",
+  },
+  {
+    id: "reality",
+    name: "سنگ واقعیت",
+    nameEn: "Reality Stone",
+    form: "اتر",
+    color: "#d63b4a",
+  },
+  {
+    id: "power",
+    name: "سنگ قدرت",
+    nameEn: "Power Stone",
+    form: "گوی",
+    color: "#8f43d6",
+  },
+  {
+    id: "time",
+    name: "سنگ زمان",
+    nameEn: "Time Stone",
+    form: "چشم آگاموتو",
+    color: "#2fae73",
+  },
+  {
+    id: "soul",
+    name: "سنگ روح",
+    nameEn: "Soul Stone",
+    form: "وورمیر",
+    color: "#f0872e",
+  },
+];
+
+export const stoneById: Record<StoneId, StoneInfo> = Object.fromEntries(
+  stones.map((stone) => [stone.id, stone]),
+) as Record<StoneId, StoneInfo>;
+
+/**
+ * Stones that are visible in each title, keyed by title slug. Only tangible
+ * appearances count: the Eye of Agamotto in No Way Home holds no stone any
+ * more, so it is not listed there.
+ */
+export const stoneAppearances: Record<string, StoneId[]> = {
+  "captain-america-the-first-avenger": ["space"],
+  thor: ["space"],
+  "the-avengers": ["space", "mind"],
+  "captain-america-the-winter-soldier": ["mind"],
+  "thor-the-dark-world": ["reality"],
+  "guardians-of-the-galaxy": ["power"],
+  "avengers-age-of-ultron": ["mind"],
+  "captain-america-civil-war": ["mind"],
+  "doctor-strange": ["time"],
+  "thor-ragnarok": ["space", "time"],
+  "avengers-infinity-war": ["space", "mind", "reality", "power", "time", "soul"],
+  "captain-marvel": ["space"],
+  "avengers-endgame": ["space", "mind", "reality", "power", "time", "soul"],
+  "loki-season-1": ["space"],
+};
+
+export function getStonesForTitle(slug: string): StoneInfo[] {
+  return (stoneAppearances[slug] ?? []).map((id) => stoneById[id]);
+}

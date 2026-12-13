@@ -912,6 +912,20 @@
   -webkit-line-clamp: 2;
 }
 
+.film-card__stones {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin-block-start: 0.35rem;
+  color: #85859a;
+  font-size: 0.66rem;
+  line-height: 1;
+}
+
+.film-card__stones-label {
+  margin-inline-end: 0.1rem;
+}
+
 .film-card__cast {
   overflow: hidden;
   margin-block-start: 0.45rem;

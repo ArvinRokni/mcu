@@ -11,6 +11,7 @@ import {
   XIcon,
 } from "@/components/icons";
 import { Poster } from "@/components/poster";
+import { StoneIcon } from "@/components/stone-icon";
 import { WatchToggle } from "@/components/watch-toggle";
 import { useWatch } from "@/components/watch-provider";
 import type {
@@ -24,6 +25,7 @@ import type {
 } from "@/data/types";
 import { movies, seriesTitles, titles } from "@/data/titles";
 import { phases } from "@/data/phases";
+import { getStonesForTitle } from "@/data/stones";
 import {
   formatEpisodes,
   formatFaNumber,
@@ -73,6 +75,7 @@ function matchesQuery(item: Title, query: string): boolean {
 function TitleCard({ item, phase }: { item: Title; phase: PhaseInfo }) {
   const href = getTitleHref(item);
   const series = isSeries(item);
+  const itemStones = getStonesForTitle(item.slug);
 
   return (
     <div className="timeline-item">
@@ -154,6 +157,15 @@ function TitleCard({ item, phase }: { item: Title; phase: PhaseInfo }) {
               </span>
             </Link>
           </h4>
+
+          {itemStones.length > 0 ? (
+            <p className="film-card__stones">
+              <span className="film-card__stones-label">سنگ‌های بی‌نهایت</span>
+              {itemStones.map((stone) => (
+                <StoneIcon key={stone.id} id={stone.id} size={15} />
+              ))}
+            </p>
+          ) : null}
 
           <p className="film-card__synopsis">{item.synopsis}</p>
 

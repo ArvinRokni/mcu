@@ -7,6 +7,7 @@ import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./timeline.css";
 import "./pages.css";
+import "./stones.css";
 import "./watch.css";
 
 const vazirmatn = Vazirmatn({
