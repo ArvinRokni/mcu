@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "predev": "node scripts/posters.mjs",
-    "dev": "next dev",
+    "dev": "next dev --hostname 0.0.0.0",
     "prebuild": "node scripts/posters.mjs",
     "build": "next build",
     "start": "next start",

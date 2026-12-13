@@ -6,6 +6,7 @@ import { getTitleHref } from "@/lib/media";
 
 const navItems = [
   { href: "/#timeline", label: "تایم‌لاین" },
+  { href: "/people", label: "بازیگران" },
   { href: "/#sagas", label: "ساگاها" },
   { href: "/#about", label: "درباره" },
 ];

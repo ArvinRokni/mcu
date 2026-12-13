@@ -855,3 +855,274 @@
     flex: 1 1 auto;
   }
 }
+
+/* Person pages: an actor's roles on the site plus their full filmography. */
+
+.cast-card a.cast-card__name {
+  display: block;
+  transition: color 0.2s ease;
+}
+
+.cast-card a.cast-card__name:hover {
+  color: var(--accent, var(--mcu-gold));
+}
+
+.person-hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-block: 0.5rem clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.person-hero__bg {
+  position: absolute;
+  inset: -50% -15% auto;
+  height: 130%;
+  background: radial-gradient(ellipse at 30% 15%, var(--accent-soft, rgba(214, 179, 106, 0.12)), transparent 62%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.person-hero__photo {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(6rem, 18vw, 9.5rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.35);
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 2.4rem;
+}
+
+.person-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-hero__body {
+  position: relative;
+  min-width: 0;
+  flex: 1 1 18rem;
+}
+
+.person-title {
+  margin-block-start: 0.55rem;
+  direction: ltr;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(1.9rem, 5vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.person-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.person-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.person-links a:hover {
+  border-color: color-mix(in srgb, var(--accent, var(--mcu-gold)) 45%, transparent);
+  color: #fff;
+}
+
+.person-photo-credit {
+  margin-block-start: 0.7rem;
+  color: var(--muted);
+  font-size: 0.66rem;
+  line-height: 1.7;
+}
+
+.person-photo-credit a {
+  color: #c9c9d6;
+}
+
+.person-photo-credit a:hover {
+  color: #fff;
+}
+
+.credit-explorer {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.credit-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.credit-search input {
+  width: 100%;
+  min-width: 12rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #f2f2f7;
+  font-family: inherit;
+  font-size: 0.78rem;
+}
+
+.credit-search input::placeholder {
+  color: var(--muted);
+}
+
+.credit-search input:focus-visible {
+  border-color: color-mix(in srgb, var(--accent, var(--mcu-gold)) 55%, transparent);
+  outline: none;
+}
+
+.filter-chip__count {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.68rem;
+}
+
+.credit-note {
+  margin-block-end: 1.1rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.9;
+}
+
+.credit-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--border);
+}
+
+.credit-row {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "year title kind"
+    "year links links";
+  align-items: center;
+  gap: 0.15rem 0.75rem;
+  padding-block: 0.6rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.credit-row__year {
+  grid-area: year;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.credit-row__title {
+  grid-area: title;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  color: #e9e9f1;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.credit-row__title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 0.2em;
+}
+
+.credit-row__title a:hover {
+  color: var(--accent, var(--mcu-gold));
+}
+
+.credit-row__badge {
+  flex: none;
+  padding: 0.1rem 0.42rem;
+  border: 1px solid color-mix(in srgb, var(--mcu-gold) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mcu-gold) 12%, transparent);
+  color: var(--mcu-gold);
+  font-size: 0.6rem;
+}
+
+.credit-row__kind {
+  grid-area: kind;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.credit-row__links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-size: 0.7rem;
+}
+
+.credit-row__links a {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.credit-row__links a:hover {
+  color: #fff;
+}
+
+.credit-row__links .credit-row__site {
+  color: color-mix(in srgb, var(--mcu-gold) 85%, white);
+}
+
+.credit-empty {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.9;
+}
+
+.credit-empty__links a {
+  color: #dcdce6;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 680px) {
+  .credit-row {
+    grid-template-columns: 3.6rem minmax(0, 1fr) auto auto;
+    grid-template-areas: "year title kind links";
+    gap: 0.75rem;
+  }
+
+  .credit-search input {
+    width: 15rem;
+  }
+}

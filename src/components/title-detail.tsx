@@ -31,6 +31,7 @@ import {
   importanceNotes,
   isSeries,
 } from "@/lib/media";
+import { getPersonHref } from "@/lib/people";
 import { getTitleJsonLd } from "@/lib/seo";
 
 type InfoItem = {
@@ -307,7 +308,9 @@ export function TitleDetail({ item }: { item: Title }) {
               <article className="cast-card" key={`${member.name}-${member.character}`}>
                 <CastAvatar member={member} />
                 <div className="cast-card__body">
-                  <p className="cast-card__name">{member.name}</p>
+                  <Link className="cast-card__name" href={getPersonHref(member.name)}>
+                    {member.name}
+                  </Link>
                   <p className="cast-card__character">{member.character}</p>
                 </div>
               </article>

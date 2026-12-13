@@ -44,6 +44,9 @@ next-env.d.ts
 # generated report from scripts/fetch-cast-photos.mjs
 scripts/cast-photos-report.json
 
+# generated report from scripts/fetch-filmography.mjs
+scripts/filmography-report.json
+
 # python bytecode from scripts/*.py
 __pycache__/
 *.pyc
