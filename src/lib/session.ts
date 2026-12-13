@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import type { PodProfile } from "@/lib/pod";
+import { configuredOrigin, type PodProfile } from "@/lib/pod";
 
 export const SESSION_COOKIE = "mcu_session";
 export const SSO_COOKIE = "mcu_sso";
@@ -168,7 +168,7 @@ export function sameOrigin(request: Request): boolean {
     return false;
   }
 
-  const configured = process.env.APP_ORIGIN?.trim().replace(/\/+$/, "");
+  const configured = configuredOrigin();
 
   if (configured) {
     return origin.replace(/\/+$/, "") === configured;

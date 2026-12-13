@@ -101,10 +101,18 @@ export function podPkce(): boolean {
 
 /** Public origin of this app, used to build the OAuth redirect URI. */
 export function appOrigin(request: Request): string {
-  const configured = text(process.env.APP_ORIGIN)?.replace(/\/+$/, "");
+  const configured = configuredOrigin();
 
   if (configured) {
     return configured;
+  }
+
+  if (process.env.APP_ORIGIN?.trim()) {
+    // A quote or a typo in APP_ORIGIN silently produced an OAuth redirect URI
+    // that Pod rejects, so say it out loud and fall back to this request.
+    console.warn(
+      `APP_ORIGIN is not a valid origin (${JSON.stringify(process.env.APP_ORIGIN)}); falling back to the request origin.`,
+    );
   }
 
   const forwardedHost = text(request.headers.get("x-forwarded-host"));
@@ -115,6 +123,33 @@ export function appOrigin(request: Request): string {
   }
 
   return new URL(request.url).origin;
+}
+
+/**
+ * APP_ORIGIN as a bare origin, or null when it is unset or malformed. Stray
+ * wrapping quotes and trailing slashes are tolerated; anything that is not a
+ * plain http(s) origin is rejected so it cannot end up in a redirect URI.
+ */
+export function configuredOrigin(): string | null {
+  const raw = process.env.APP_ORIGIN?.trim();
+
+  if (!raw) {
+    return null;
+  }
+
+  const candidate = raw.replace(/^["']+|["']+$/g, "").replace(/\/+$/, "");
+
+  try {
+    const url = new URL(candidate);
+
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      return null;
+    }
+
+    return url.origin;
+  } catch {
+    return null;
+  }
 }
 
 function basicHeader(current: PodConfig): string {
