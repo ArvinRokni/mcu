@@ -23,16 +23,15 @@ jobs:
                       
       - name: Create .env from Gitea variables and secrets
         env:
-          # secrets
-          AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
-          APP_ORIGIN: ${{ secrets.APP_ORIGIN }}
-          POD_SSO_PUBLIC_URL: ${{ secrets.POD_SSO_PUBLIC_URL }}
-          POD_SSO_INTERNAL_URL: ${{ secrets.POD_SSO_INTERNAL_URL }}
-          # variables
+          APP_ORIGIN: ${{ vars.APP_ORIGIN }}
+          POD_SSO_PUBLIC_URL: ${{ vars.POD_SSO_PUBLIC_URL }}
+          POD_SSO_INTERNAL_URL: ${{ vars.POD_SSO_INTERNAL_URL }}
           POD_SSO_CLIENT_ID: ${{ vars.POD_SSO_CLIENT_ID }}
-          POD_SSO_CLIENT_SECRET: ${{ vars.POD_SSO_CLIENT_SECRET }}
           POD_SSO_SCOPE: ${{ vars.POD_SSO_SCOPE }}
           POD_SSO_PKCE: ${{ vars.POD_SSO_PKCE }}
+          # secrets
+          AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+          POD_SSO_CLIENT_SECRET: ${{ secrets.POD_SSO_CLIENT_SECRET }}
 
         run: |
           ENV_FILE="/srv/devops/${{ gitea.event.repository.name }}/.env"
