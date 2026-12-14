@@ -1,23 +1,85 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { formatFaNumber } from "@/lib/format";
 
 type CalendarSnapshot = {
   year: string;
   phase: string;
   title: string;
+  accent: string;
   position: number;
   total: number;
 };
 
-/** Distance from the viewport top that still counts as "the card we are on". */
-const activeLine = 178;
+type FlipState = {
+  current: string;
+  previous: string | null;
+  flip: number;
+};
+
+/** Phase accents never change at runtime, so measuring each block once is enough. */
+const accentCache = new WeakMap<Element, string>();
+
+function readAccent(node: HTMLElement): string {
+  const block = node.closest(".phase-block");
+
+  if (!block) {
+    return "var(--mcu-red)";
+  }
+
+  const cached = accentCache.get(block);
+
+  if (cached) {
+    return cached;
+  }
+
+  const accent = getComputedStyle(block).getPropertyValue("--accent").trim();
+  const resolved = accent || "var(--mcu-red)";
+  accentCache.set(block, resolved);
+
+  return resolved;
+}
 
 /**
- * A flip-calendar tile that follows the timeline: as you scroll the list the
- * year flips digit by digit, and the strip and caption show the active phase and
- * title. Decorative only — every value is already on the page.
+ * One digit of the year. The outgoing glyph flips away while the incoming one
+ * flips in, so a changed digit reads as a split-flap rather than a swap.
+ */
+function FlipDigit({ digit }: { digit: string }) {
+  const [state, setState] = useState<FlipState>({
+    current: digit,
+    previous: null,
+    flip: 0,
+  });
+
+  // Adjusting state during render keeps the outgoing glyph mounted for the
+  // length of the flip; an effect would have already painted the new digit.
+  if (state.current !== digit) {
+    setState({
+      current: digit,
+      previous: state.current,
+      flip: state.flip + 1,
+    });
+  }
+
+  return (
+    <span className="flip-digit">
+      {state.previous === null ? null : (
+        <span className="flip-digit__card flip-digit__card--out" key={`out-${state.flip}`}>
+          {state.previous}
+        </span>
+      )}
+      <span className="flip-digit__card flip-digit__card--in" key={`in-${state.flip}`}>
+        {state.current}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * A split-flap year marker pinned to the middle of the viewport beside the
+ * timeline: as you scroll the list, the year flips digit by digit and the phase,
+ * title and progress follow. Decorative only — every value is already on the page.
  */
 export function TimelineCalendar() {
   const [snapshot, setSnapshot] = useState<CalendarSnapshot | null>(null);
@@ -50,11 +112,13 @@ export function TimelineCalendar() {
         return;
       }
 
-      // The card we are reading is the first one still visible below the line.
+      // The marker sits at the middle of the viewport, so it follows the card
+      // that is crossing that line: the first one whose bottom is still below it.
+      const readingLine = window.innerHeight / 2;
       let active = items.length - 1;
 
       for (let index = 0; index < items.length; index += 1) {
-        if (items[index].getBoundingClientRect().bottom > activeLine) {
+        if (items[index].getBoundingClientRect().bottom > readingLine) {
           active = index;
           break;
         }
@@ -65,6 +129,7 @@ export function TimelineCalendar() {
         year: node.dataset.calendarYear ?? "",
         phase: node.dataset.calendarPhase ?? "",
         title: node.dataset.calendarTitle ?? "",
+        accent: readAccent(node),
         position: active + 1,
         total: items.length,
       };
@@ -74,6 +139,7 @@ export function TimelineCalendar() {
         current.year === next.year &&
         current.phase === next.phase &&
         current.title === next.title &&
+        current.accent === next.accent &&
         current.position === next.position &&
         current.total === next.total
           ? current
@@ -144,31 +210,30 @@ export function TimelineCalendar() {
     : 0;
 
   return (
-    <div className={`timeline-calendar${visible ? " is-visible" : ""}`} aria-hidden="true">
+    <div
+      className={`timeline-calendar${visible ? " is-visible" : ""}`}
+      style={{ "--cal-accent": snapshot?.accent ?? "var(--mcu-red)" } as CSSProperties}
+      aria-hidden="true"
+    >
       {snapshot ? (
         <>
-          <span className="timeline-calendar__strip" key={snapshot.phase}>
+          <span className="timeline-calendar__phase" key={snapshot.phase}>
+            <span className="timeline-calendar__dot" />
             {snapshot.phase}
           </span>
           <span className="timeline-calendar__digits" dir="ltr">
             {Array.from(snapshot.year).map((digit, index) => (
-              <span className="flip-digit" key={index}>
-                <span className="flip-digit__card" key={digit}>
-                  {digit}
-                </span>
-              </span>
+              <FlipDigit key={index} digit={digit} />
             ))}
           </span>
           <span className="timeline-calendar__title" key={snapshot.title}>
             {snapshot.title}
           </span>
-          <span className="timeline-calendar__foot">
-            <span className="timeline-calendar__bar">
-              <span style={{ width: `${progress}%` }} />
-            </span>
-            <span className="timeline-calendar__pos">
-              {formatFaNumber(snapshot.position)}/{formatFaNumber(snapshot.total)}
-            </span>
+          <span className="timeline-calendar__bar">
+            <span style={{ width: `${progress}%` }} />
+          </span>
+          <span className="timeline-calendar__pos">
+            {formatFaNumber(snapshot.position)} از {formatFaNumber(snapshot.total)}
           </span>
         </>
       ) : null}
