@@ -57,7 +57,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 58cqw;
   font-weight: 700;
   line-height: 1;
@@ -81,7 +81,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.4em;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 3.3cqw;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -101,7 +101,7 @@
 
 .poster__title {
   max-width: 100%;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 10.5cqw;
   font-weight: 600;
   line-height: 1.06;
@@ -130,7 +130,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1.4cqw;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -303,7 +303,7 @@
   margin-block-start: 0.9rem;
   direction: ltr;
   text-align: right;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: clamp(1.95rem, 4.6vw, 3.7rem);
   font-weight: 600;
   line-height: 1.04;
@@ -363,7 +363,7 @@
 .detail-info__value--en {
   direction: ltr;
   text-align: right;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   letter-spacing: 0.02em;
 }
 
@@ -371,7 +371,7 @@
   display: block;
   margin-block-start: 0.12rem;
   color: #808094;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 0.66rem;
   letter-spacing: 0.02em;
 }
@@ -449,7 +449,7 @@
     hsl(calc(var(--hue) + 46) 68% 27%)
   );
   color: #fff;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -627,7 +627,7 @@
   direction: ltr;
   text-align: right;
   color: #ececf3;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 0.78rem;
   line-height: 1.45;
   white-space: nowrap;
@@ -816,7 +816,7 @@
 }
 
 .not-found__code {
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: clamp(5rem, 16vw, 10rem);
   font-weight: 700;
   line-height: 1;
@@ -897,7 +897,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.045);
   color: rgba(255, 255, 255, 0.35);
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 2.4rem;
 }
 
@@ -918,7 +918,7 @@
   direction: ltr;
   text-align: right;
   overflow-wrap: anywhere;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: clamp(1.9rem, 5vw, 3.1rem);
   font-weight: 700;
   line-height: 1.1;
@@ -1139,7 +1139,7 @@
 .codex-hero__en {
   margin-block-start: 0.35rem;
   color: var(--muted);
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 0.95rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1358,7 +1358,7 @@
 
 .codex-card__en {
   color: var(--muted);
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 0.66rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1701,7 +1701,7 @@
 
 .scene-callout__en {
   color: var(--muted);
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 0.58rem;
   font-weight: 400;
   letter-spacing: 0.04em;
@@ -1831,7 +1831,7 @@
 
 .scene-parts__en {
   color: var(--muted);
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 0.62rem;
   font-weight: 400;
   letter-spacing: 0.04em;
@@ -1897,7 +1897,7 @@
 }
 
 .codex-facts__row dd.codex-facts__en {
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   letter-spacing: 0.03em;
   text-align: start;
 }

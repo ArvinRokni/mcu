@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { formatFaNumber } from "@/lib/format";
+import { formatFaDigits, formatFaNumber } from "@/lib/format";
 import { googleTitleUrl, imdbTitleUrl } from "@/lib/people";
 
 export interface CreditSiteMatch {
@@ -119,7 +119,7 @@ export function CreditExplorer({ credits }: { credits: CreditRow[] }) {
       <ul className="credit-list">
         {visible.map((credit) => (
           <li className="credit-row" key={`${credit.title}-${credit.year}-${credit.kind}`}>
-            <span className="credit-row__year">{credit.year}</span>
+            <span className="credit-row__year">{formatFaDigits(credit.year)}</span>
             <span className="credit-row__title">
               {credit.site.length > 0 ? (
                 <Link href={credit.site[0].href}>{credit.title}</Link>

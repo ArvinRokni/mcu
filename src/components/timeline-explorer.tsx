@@ -11,6 +11,8 @@ import {
   XIcon,
 } from "@/components/icons";
 import { Poster } from "@/components/poster";
+import { TimelineCalendar } from "@/components/timeline-calendar";
+import { TimelineSpotlight } from "@/components/timeline-spotlight";
 import { StoneIcon } from "@/components/stone-icon";
 import { WatchToggle } from "@/components/watch-toggle";
 import { useWatch } from "@/components/watch-provider";
@@ -78,7 +80,12 @@ function TitleCard({ item, phase }: { item: Title; phase: PhaseInfo }) {
   const itemStones = getStonesForTitle(item.slug);
 
   return (
-    <div className="timeline-item">
+    <div
+      className="timeline-item"
+      data-calendar-year={formatFaYear(item.releaseDate)}
+      data-calendar-phase={phase.name}
+      data-calendar-title={item.titleFa}
+    >
       <span className="timeline-item__node" aria-hidden="true">
         {series ? (
           <span dir="ltr">S{formatFaNumber(item.seasonNumber)}</span>
@@ -362,6 +369,8 @@ export function TimelineExplorer() {
         </div>
 
         <div className="timeline-explorer">
+          <TimelineSpotlight />
+
           <div
             ref={toolbarRef}
             className={`timeline-toolbar${collapsed ? " is-compact" : ""}${filtersOpen ? " is-open" : ""}`}
@@ -656,6 +665,8 @@ export function TimelineExplorer() {
             })
           )}
         </div>
+
+        <TimelineCalendar />
       </div>
     </section>
   );

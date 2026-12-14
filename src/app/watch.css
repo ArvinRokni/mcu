@@ -267,7 +267,7 @@
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
   color: #cfcfdc;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 0.85rem;
   cursor: pointer;
   transition:

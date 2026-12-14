@@ -10,7 +10,7 @@
   --color-line: rgba(255, 255, 255, 0.09);
   --color-muted: #9b9bad;
   --font-sans: var(--font-vazirmatn);
-  --font-display: var(--font-oswald);
+  --font-display: var(--font-latin);
 }
 
 :root {
@@ -24,6 +24,12 @@
   --mcu-gold: #f5c451;
   --container: 1200px;
   --header-h: 72px;
+  /* Effective header height for anchor offsets; the mobile nav adds a row. */
+  --header-offset: var(--header-h);
+  /* Oswald has no Persian digits. Its metric-adjusted fallback (Arial) does,
+     and would be inserted between the two families, so name Oswald directly and
+     let every missing glyph fall through to Vazirmatn. */
+  --font-latin: "Oswald", var(--font-vazirmatn), system-ui, sans-serif;
   --ease-out: cubic-bezier(0.22, 0.78, 0.2, 1);
 }
 
@@ -45,7 +51,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-vazirmatn), system-ui, sans-serif;
-  overflow-x: hidden;
+  /* `clip` (not `hidden`) keeps the sticky header working: `hidden` would turn
+     the body into the scroll container. */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -251,7 +259,7 @@ svg {
   display: inline-flex;
   align-items: baseline;
   gap: 0.45rem;
-  font-family: var(--font-oswald), var(--font-vazirmatn), sans-serif;
+  font-family: var(--font-latin);
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -322,6 +330,11 @@ svg {
 }
 
 @media (max-width: 860px) {
+  :root {
+    /* The mobile nav row sits under the main bar and is part of the sticky header. */
+    --header-offset: calc(var(--header-h) + 2.6rem);
+  }
+
   .site-nav {
     display: none;
   }
@@ -509,7 +522,7 @@ svg {
 }
 
 .hero-stat__value {
-  font-family: var(--font-oswald), var(--font-vazirmatn), sans-serif;
+  font-family: var(--font-latin);
   font-size: clamp(1.5rem, 2.4vw, 1.95rem);
   font-weight: 600;
   line-height: 1;
@@ -659,6 +672,7 @@ svg {
 .section {
   position: relative;
   padding-block: clamp(3.5rem, 7vw, 6rem);
+  scroll-margin-block-start: calc(var(--header-offset) + 1rem);
 }
 
 .section-head {
@@ -675,7 +689,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-latin);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.22em;

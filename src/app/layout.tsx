@@ -21,6 +21,9 @@ const oswald = Oswald({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  // Without the metric-adjusted fallback family, every glyph Oswald lacks
+  // (Persian digits, for one) falls through to Vazirmatn instead of Arial.
+  adjustFontFallback: false,
 });
 
 const defaultTitle = "MCU Timeline | گاه‌شمار کامل فیلم‌ها و سریال‌های مارول";
