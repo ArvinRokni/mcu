@@ -1,5 +1,5 @@
 import type * as ThreeNS from "three";
-import type { EntityKind, EntityPart } from "@/data/codex/types";
+import type { EntityKind } from "@/data/codex/types";
 import type { FigureStyle } from "./styles";
 
 type Three = typeof ThreeNS;
@@ -487,6 +487,17 @@ export function buildFigure(T: Three, style: FigureStyle): Group {
     add(head, new T.SphereGeometry(0.106, 32, 24), mats.secondary, [0, -0.006, 0.016], undefined, [0.84, 0.95, 0.56]);
     add(head, new T.BoxGeometry(0.128, 0.016, 0.018), mats.glow, [0, 0.026, 0.1]);
     add(head, new T.BoxGeometry(0.086, 0.01, 0.014), mats.secondary, [0, -0.052, 0.1]);
+  } else if (headgear === "ant") {
+    // Red shell, dark visor, twin antennae: Scott Lang's helmet.
+    add(head, new T.SphereGeometry(0.112, 32, 24), mats.secondary, [0, 0, 0], undefined, [1.03, 1.15, 1.05]);
+    add(head, new T.SphereGeometry(0.106, 32, 24), mats.suit, [0, -0.002, 0.018], undefined, [0.87, 0.98, 0.62]);
+    add(head, new T.BoxGeometry(0.082, 0.013, 0.02), mats.metal, [0, -0.058, 0.096]);
+
+    for (const side of [-1, 1]) {
+      add(head, new T.SphereGeometry(0.031, 18, 12), mats.lens, [side * 0.039, 0.02, 0.092], undefined, [1.32, 0.8, 0.5]);
+      add(head, new T.CylinderGeometry(0.0034, 0.005, 0.1, 10), mats.metal, [side * 0.06, 0.126, -0.006], [0, 0, side * 0.42]);
+      add(head, new T.SphereGeometry(0.0085, 12, 10), mats.glow, [side * 0.082, 0.171, -0.006]);
+    }
   } else if (headgear === "half") {
     add(head, new T.SphereGeometry(0.112, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.58), mats.suit);
 
@@ -839,203 +850,4 @@ export function buildProp(T: Three, kind: EntityKind, style: FigureStyle): Group
   add(new T.CylinderGeometry(0.04, 0.1, 0.4, 20), trim, [0, 0.45, 0]);
   add(new T.SphereGeometry(0.07, 20, 16), glow, [0, 0.68, 0]);
   return root;
-}
-
-type SpecimenKind =
-  | "head"
-  | "reactor"
-  | "cloth"
-  | "shield"
-  | "blade"
-  | "rings"
-  | "stone"
-  | "bow"
-  | "wing"
-  | "thruster"
-  | "blaster"
-  | "belt"
-  | "web"
-  | "plate";
-
-function specimenKind(part: EntityPart): SpecimenKind {
-  const key = `${part.name} ${part.nameEn ?? ""} ${part.tag}`.toLowerCase();
-
-  if (/(helmet|head|mask|face|visor|cowl|کلاه|ماسک|صورت|خد|چهره)/.test(key)) return "head";
-  if (/(reactor|heart|core|قلب|راکتور|هسته)/.test(key)) return "reactor";
-  if (/(cape|cloak|robe|coat|شنل|عبا|ردا)/.test(key)) return "cloth";
-  if (/(shield|سپر)/.test(key)) return "shield";
-  if (/(claw|blade|sword|knife|dagger|katana|spear|چنگال|شمشیر|تیغ|چاقو|نیزه)/.test(key)) return "blade";
-  if (/(ring|band|حلقه|انگشتر)/.test(key)) return "rings";
-  if (/(stone|gem|crystal|سنگ|جواهر|کریستال)/.test(key)) return "stone";
-  if (/(bow|arrow|کمان|تیر)/.test(key)) return "bow";
-  if (/(wing|بال)/.test(key)) return "wing";
-  if (/(boot|thruster|jet|piston|پیشران|پا|موتور)/.test(key)) return "thruster";
-  if (/(gun|blaster|pistol|rifle|تفنگ|سلاح|شلیک)/.test(key)) return "blaster";
-  if (/(belt|necklace|buckle|کمربند|گردن|قلاب)/.test(key)) return "belt";
-  if (/(web|silk|تار|شبکه)/.test(key)) return "web";
-  return "plate";
-}
-
-/**
- * A single costume part shown when the figure is exploded: a small, believable
- * object instead of an abstract box.
- */
-export function buildSpecimen(T: Three, part: EntityPart, style: FigureStyle, index: number): Group {
-  const group = new T.Group();
-  const metalness = Math.max(0.4, style.metalness);
-  const base = new T.MeshPhysicalMaterial({
-    color: new T.Color(style.suit),
-    metalness,
-    roughness: style.roughness,
-    clearcoat: 0.25,
-    envMapIntensity: 1.1,
-  });
-  const trim = new T.MeshPhysicalMaterial({
-    color: new T.Color(style.secondary),
-    metalness: Math.min(1, metalness + 0.2),
-    roughness: Math.max(0.16, style.roughness - 0.14),
-  });
-  const glow = new T.MeshStandardMaterial({
-    color: new T.Color(style.accent),
-    emissive: new T.Color(style.accent),
-    emissiveIntensity: 1.9,
-    toneMapped: false,
-  });
-  const dark = new T.MeshStandardMaterial({ color: new T.Color("#14161c"), roughness: 0.4, metalness: 0.5 });
-
-  const add = (
-    geometry: ThreeNS.BufferGeometry,
-    material: Material,
-    position: Vec3 = [0, 0, 0],
-    rotation?: Vec3,
-    scale?: Vec3,
-  ) => {
-    const mesh = new T.Mesh(geometry, material);
-    mesh.position.set(...position);
-
-    if (rotation) {
-      mesh.rotation.set(...rotation);
-    }
-
-    if (scale) {
-      mesh.scale.set(...scale);
-    }
-
-    mesh.castShadow = true;
-    group.add(mesh);
-    return mesh;
-  };
-
-  const kind = specimenKind(part);
-  const tilt = index * 0.16;
-
-  switch (kind) {
-    case "head": {
-      add(new T.SphereGeometry(0.12, 26, 20), base, [0, 0.02, 0], undefined, [1, 1.1, 1.02]);
-      add(new T.SphereGeometry(0.1, 24, 18), trim, [0, -0.005, 0.05], undefined, [0.85, 0.9, 0.5]);
-      add(new T.BoxGeometry(0.14, 0.02, 0.02), glow, [0, 0.03, 0.115]);
-      break;
-    }
-    case "reactor": {
-      const ring = add(new T.TorusGeometry(0.1, 0.018, 12, 36), trim);
-      ring.rotation.x = 1.2;
-      add(new T.CylinderGeometry(0.06, 0.06, 0.03, 28), glow, [0, 0, 0], [Math.PI / 2, 0, 0]);
-      break;
-    }
-    case "cloth": {
-      const geometry = new T.PlaneGeometry(0.26, 0.34, 8, 12);
-      const position = geometry.attributes.position as ThreeNS.BufferAttribute;
-
-      for (let i = 0; i < position.count; i += 1) {
-        const x = position.getX(i);
-        const t = 1 - (position.getY(i) + 0.17) / 0.34;
-        position.setZ(i, Math.sin(t * Math.PI * 3 + x * 8) * 0.03 + t * t * 0.1);
-        position.setY(i, -t * 0.34);
-      }
-
-      geometry.computeVertexNormals();
-      const cloth = add(geometry, new T.MeshPhysicalMaterial({
-        color: new T.Color(style.cape ?? style.suit),
-        roughness: 0.85,
-        metalness: 0.05,
-        side: T.DoubleSide,
-      }));
-      cloth.rotation.y = 0.4;
-      break;
-    }
-    case "shield": {
-      add(new T.CylinderGeometry(0.15, 0.15, 0.018, 40), trim, [0, 0, 0], [Math.PI / 2, 0, 0]);
-      add(new T.TorusGeometry(0.15, 0.008, 8, 40), new T.MeshStandardMaterial({ color: 0xeef1f7, roughness: 0.3, metalness: 0.5 }), [0, 0, 0.012], [0, 0, 0]);
-      add(new T.ExtrudeGeometry(starShape(T, 0.055, 0.024), { depth: 0.006, bevelEnabled: false }), new T.MeshStandardMaterial({ color: 0xeef1f7, roughness: 0.3, metalness: 0.5 }), [0, 0, 0.014]);
-      break;
-    }
-    case "blade": {
-      add(new T.BoxGeometry(0.032, 0.4, 0.01), trim, [0, 0.02, 0], [0, 0, 0.05]);
-      add(new T.ConeGeometry(0.018, 0.08, 8), trim, [0.012, 0.25, 0], [0, 0, 0.05]);
-      add(new T.BoxGeometry(0.035, 0.03, 0.04), glow, [0, -0.19, 0]);
-      add(new T.CylinderGeometry(0.014, 0.016, 0.1, 12), dark, [0, -0.24, 0]);
-      break;
-    }
-    case "rings": {
-      for (let i = 0; i < 3; i += 1) {
-        const ring = add(new T.TorusGeometry(0.09 - i * 0.014, 0.016, 12, 36), trim, [0, i * 0.028 - 0.028, 0]);
-        ring.rotation.x = 1.35;
-      }
-      break;
-    }
-    case "stone": {
-      add(new T.IcosahedronGeometry(0.1, 0), glow, [0, 0.02, 0], [0.4, 0.6, 0.2]);
-      const ring = add(new T.TorusGeometry(0.15, 0.006, 8, 40), trim);
-      ring.rotation.x = 1.25;
-      break;
-    }
-    case "bow": {
-      const bow = add(new T.TorusGeometry(0.18, 0.012, 10, 40, Math.PI * 1.2), trim, [0, 0, 0], [0, 0, -0.6]);
-      bow.rotation.y = 0.3;
-      add(new T.CylinderGeometry(0.0025, 0.0025, 0.32, 6), glow, [-0.05, 0, 0], [0, 0, 0.05]);
-      break;
-    }
-    case "wing": {
-      for (const side of [-1, 1]) {
-        add(plateGeometry(T, 0.3, 0.06, 0.01), trim, [side * 0.09, 0, 0], [0, 0, side * 0.3]);
-      }
-      break;
-    }
-    case "thruster": {
-      add(new T.CylinderGeometry(0.045, 0.055, 0.14, 20), trim, [0, 0.02, 0]);
-      add(new T.ConeGeometry(0.042, 0.1, 18), glow, [0, -0.1, 0], [Math.PI, 0, 0]);
-      add(new T.TorusGeometry(0.05, 0.008, 8, 24), base, [0, 0.09, 0], [Math.PI / 2, 0, 0]);
-      break;
-    }
-    case "blaster": {
-      add(new T.BoxGeometry(0.07, 0.1, 0.2), dark, [0, 0, 0]);
-      add(new T.CylinderGeometry(0.022, 0.022, 0.12, 16), trim, [0, 0.01, 0.15], [Math.PI / 2, 0, 0]);
-      add(new T.BoxGeometry(0.04, 0.1, 0.05), base, [0, -0.09, -0.03], [0.25, 0, 0]);
-      add(new T.SphereGeometry(0.014, 12, 10), glow, [0, 0.02, 0.215]);
-      break;
-    }
-    case "belt": {
-      const belt = add(new T.TorusGeometry(0.13, 0.018, 10, 36), trim);
-      belt.rotation.x = Math.PI / 2;
-      add(new T.BoxGeometry(0.06, 0.05, 0.02), glow, [0, 0, 0.13]);
-      break;
-    }
-    case "web": {
-      add(new T.TorusGeometry(0.12, 0.004, 6, 32), trim, [0, 0, 0], [0.2, 0.1, 0.4]);
-      add(new T.TorusGeometry(0.07, 0.003, 6, 28), trim, [0, 0, 0], [0.2, 0.1, 0.4]);
-
-      for (let i = 0; i < 6; i += 1) {
-        add(new T.BoxGeometry(0.004, 0.24, 0.004), trim, [0, 0, 0], [0.2, 0.1, (i / 6) * Math.PI]);
-      }
-      break;
-    }
-    default: {
-      add(plateGeometry(T, 0.24, 0.3, 0.03), base, [0, 0, 0], [0, 0, tilt * 0.4]);
-      add(plateGeometry(T, 0.1, 0.03, 0.012), glow, [0.02, -0.02, 0.036], [0, 0, tilt * 0.4]);
-      break;
-    }
-  }
-
-  group.rotation.set(0.12 + tilt * 0.2, tilt, 0.06);
-  return group;
 }

@@ -4,9 +4,9 @@ import { artifacts } from "./artifacts";
 import { heroes } from "./heroes";
 import { locations } from "./locations";
 import { villains } from "./villains";
-import type { CodexEntity, EntityKind } from "./types";
+import type { CodexEntity, CodexPersonLink, EntityKind, EntityPart } from "./types";
 
-export type { CodexEntity, EntityFact, EntityKind, EntityPart } from "./types";
+export type { CodexEntity, CodexPersonLink, EntityFact, EntityKind, EntityPart } from "./types";
 export { kindLabels, kindOrder, kindPlural } from "./labels";
 
 export const entities: CodexEntity[] = [...heroes, ...villains, ...artifacts, ...locations];
@@ -53,4 +53,31 @@ export function getRelated(entity: CodexEntity): CodexEntity[] {
   return (entity.related ?? [])
     .map((slug) => getEntityBySlug(slug))
     .filter((item): item is CodexEntity => Boolean(item));
+}
+
+/**
+ * People a part points at. A part may name its own list; on a character page the
+ * fallback is the character themself, and on gear or a place it is the entity's
+ * related characters.
+ */
+export function getPartPeople(entity: CodexEntity, part: EntityPart): CodexPersonLink[] {
+  const people: CodexPersonLink[] = [];
+  const seen = new Set<string>();
+  const isCharacter = entity.kind === "hero" || entity.kind === "villain";
+  const slugs = part.related ?? (isCharacter ? [entity.slug] : (entity.related ?? []));
+
+  for (const slug of slugs) {
+    if (seen.has(slug)) {
+      continue;
+    }
+
+    seen.add(slug);
+    const item = getEntityBySlug(slug);
+
+    if (item && (item.kind === "hero" || item.kind === "villain")) {
+      people.push({ slug: item.slug, name: item.name, nameEn: item.nameEn });
+    }
+  }
+
+  return people;
 }

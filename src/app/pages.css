@@ -1407,37 +1407,11 @@
   margin-block-end: 1rem;
 }
 
-.exploded-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--mcu-gold) 40%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--mcu-gold) 10%, transparent);
-  color: var(--mcu-gold);
-  font-size: 0.74rem;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.exploded-toggle svg {
-  width: 0.9rem;
-  height: 0.9rem;
-}
-
-.exploded-toggle:hover {
-  background: color-mix(in srgb, var(--mcu-gold) 20%, transparent);
-  color: #fff1cc;
-}
-
 .scene-stage {
   position: relative;
   display: grid;
   place-items: center;
-  height: clamp(22rem, 58vw, 34rem);
+  height: clamp(23rem, 58vw, 34rem);
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -1485,18 +1459,6 @@
   height: 100%;
 }
 
-.scene-labels {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-}
-
-.scene-stage[data-state="exploded"] .scene-labels {
-  opacity: 1;
-}
-
 .scene-loading {
   position: absolute;
   inset: 0;
@@ -1525,32 +1487,266 @@
     animation: none;
   }
 
-  .scene-labels {
+  .scene-callout,
+  .scene-callout__card {
     transition: none;
   }
 }
 
-.scene-label {
+/* Leader lines from each part of the model to its label. */
+.scene-lines {
   position: absolute;
-  top: 0;
-  left: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.12rem 0.45rem;
-  border: 1px solid color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 45%, transparent);
-  border-radius: 999px;
-  background: rgba(6, 6, 11, 0.82);
-  color: #f4f4fa;
-  font-size: 0.62rem;
-  white-space: nowrap;
-  will-change: transform, opacity;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.scene-label b {
+.scene-lines line {
+  stroke: color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 62%, transparent);
+  stroke-width: 1.15;
+  transition: stroke 0.18s ease;
+}
+
+.scene-lines line.is-active {
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+
+.scene-lines circle {
+  fill: var(--scene-accent, var(--mcu-gold));
+  stroke: rgba(5, 6, 10, 0.9);
+  stroke-width: 1.6;
+  transition:
+    fill 0.18s ease,
+    r 0.18s ease;
+}
+
+.scene-lines circle.is-active {
+  fill: #fff;
+  r: 4.6;
+}
+
+.scene-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene-callout {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  max-width: 42%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.3s ease;
+  will-change: top;
+}
+
+/* Sides are physical screen sides, not text direction: the anchor decides them. */
+.scene-callout.is-right {
+  left: auto;
+  right: 14px;
+}
+
+.scene-stage[data-ready="true"] .scene-callout:not(.is-hidden) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The open label and its card sit above the other labels. */
+.scene-callout:hover,
+.scene-callout:focus-within,
+.scene-callout.is-pinned {
+  z-index: 6;
+}
+
+.scene-callout__hit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  max-width: 100%;
+  padding: 0.3rem 0.6rem 0.3rem 0.34rem;
+  border: 1px solid color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 34%, transparent);
+  border-radius: 999px;
+  background: rgba(7, 8, 14, 0.78);
+  color: #ececf4;
+  font: inherit;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.scene-callout.is-right .scene-callout__hit {
+  flex-direction: row-reverse;
+  padding: 0.3rem 0.34rem 0.3rem 0.6rem;
+}
+
+.scene-callout__hit:hover,
+.scene-callout:focus-within .scene-callout__hit,
+.scene-callout.is-pinned .scene-callout__hit {
+  border-color: color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 75%, transparent);
+  background: rgba(16, 18, 27, 0.94);
+}
+
+.scene-callout__num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 18%, transparent);
   color: var(--scene-accent, var(--mcu-gold));
-  font-size: 0.58rem;
+  font-size: 0.6rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-callout__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.scene-callout__card {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 4;
+  display: grid;
+  gap: 0.35rem;
+  width: min(17rem, 44vw);
+  padding: 0.7rem 0.8rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 26%, var(--border));
+  border-radius: 14px;
+  background: rgba(7, 8, 14, 0.96);
+  box-shadow: 0 22px 46px -22px rgba(0, 0, 0, 0.95);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+  text-align: start;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s ease;
+}
+
+.scene-callout.is-right .scene-callout__card {
+  left: auto;
+  right: 0;
+}
+
+.scene-callout.is-low .scene-callout__card {
+  top: auto;
+  bottom: calc(100% + 0.5rem);
+}
+
+.scene-callout:hover .scene-callout__card,
+.scene-callout:focus-within .scene-callout__card,
+.scene-callout.is-pinned .scene-callout__card {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+
+.scene-callout__tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0;
+  padding-inline-end: 1.5rem;
+  color: var(--scene-accent, var(--mcu-gold));
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.scene-callout__close {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.4rem;
+  display: none;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.56rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.scene-callout.is-pinned .scene-callout__close {
+  display: grid;
+}
+
+.scene-callout__close:hover {
+  border-color: var(--scene-accent, var(--mcu-gold));
+  color: #fff;
+}
+
+.scene-callout__en {
+  color: var(--muted);
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.scene-callout__detail {
+  margin: 0;
+  color: #c6c6d3;
+  font-size: 0.74rem;
+  line-height: 1.9;
+}
+
+.scene-callout__people,
+.scene-people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+  margin: 0.1rem 0 0;
+}
+
+.scene-callout__people > span,
+.scene-people > span {
+  color: var(--muted);
+  font-size: 0.6rem;
+}
+
+.scene-callout__people a,
+.scene-people a {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 30%, var(--border));
+  border-radius: 999px;
+  color: #f1f1f8;
+  font-size: 0.62rem;
+  text-decoration: none;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.scene-callout__people a:hover,
+.scene-people a:hover {
+  border-color: var(--scene-accent, var(--mcu-gold));
+  color: #fff;
 }
 
 .scene-hint {
@@ -1588,7 +1784,7 @@
   text-align: center;
 }
 
-.exploded-legend {
+.scene-parts {
   display: grid;
   gap: 0.5rem;
   margin: 0;
@@ -1596,7 +1792,7 @@
   list-style: none;
 }
 
-.exploded-legend__row {
+.scene-parts__row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.7rem;
@@ -1604,9 +1800,14 @@
   border: 1px solid var(--border);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.18s ease;
 }
 
-.exploded-legend__num {
+.scene-parts__row:hover {
+  border-color: color-mix(in srgb, var(--scene-accent, var(--mcu-gold)) 36%, var(--border));
+}
+
+.scene-parts__num {
   display: grid;
   place-items: center;
   width: 1.5rem;
@@ -1618,7 +1819,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.exploded-legend__name {
+.scene-parts__name {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1628,7 +1829,7 @@
   font-weight: 700;
 }
 
-.exploded-legend__en {
+.scene-parts__en {
   color: var(--muted);
   font-family: var(--font-oswald), sans-serif;
   font-size: 0.62rem;
@@ -1637,7 +1838,7 @@
   text-transform: uppercase;
 }
 
-.exploded-legend__tag {
+.scene-parts__tag {
   padding: 0.05rem 0.42rem;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1646,18 +1847,21 @@
   font-weight: 400;
 }
 
-.exploded-legend__detail {
+.scene-parts__detail {
   margin-block-start: 0.25rem;
   color: #bdbdcb;
   font-size: 0.76rem;
   line-height: 1.85;
 }
 
-@media (max-width: 720px) {
-  .scene-label {
+@media (max-width: 820px) {
+  .scene-lines,
+  .scene-callout {
     display: none;
   }
+}
 
+@media (max-width: 720px) {
   .scene-stage {
     height: clamp(19rem, 78vw, 24rem);
   }

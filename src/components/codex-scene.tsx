@@ -1,13 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type * as ThreeNS from "three";
-import { LayersIcon } from "@/components/icons";
 import type { EntityKind, EntityPart } from "@/data/codex/types";
 import { formatFaNumber } from "@/lib/format";
-import { buildFigure, buildProp, buildSpecimen } from "@/lib/three/figure";
+import { getPartAnchors, type PartAnchor } from "@/lib/three/annotations";
+import { buildFigure, buildProp } from "@/lib/three/figure";
 import { getModelAsset, type ModelAsset } from "@/lib/three/models";
 import { getFigureStyle, type FigureStyle } from "@/lib/three/styles";
+
+export type ScenePerson = { slug: string; name: string; nameEn: string };
+export type ScenePart = EntityPart & { people: ScenePerson[] };
 
 type CodexSceneProps = {
   slug: string;
@@ -15,10 +19,14 @@ type CodexSceneProps = {
   nameEn: string;
   kind: EntityKind;
   kindLabel: string;
-  parts: EntityPart[];
+  parts: ScenePart[];
 };
 
-type SceneControls = { rotate: (dx: number, dy: number) => void; reset: () => void };
+type SceneControls = {
+  rotate: (dx: number, dy: number) => void;
+  reset: () => void;
+  highlight: (index: number | null) => void;
+};
 
 type SceneOptions = {
   T: typeof import("three");
@@ -26,14 +34,18 @@ type SceneOptions = {
   host: HTMLDivElement;
   style: FigureStyle;
   kind: EntityKind;
-  parts: EntityPart[];
+  parts: ScenePart[];
   asset?: ModelAsset;
-  targetRef: { current: number };
-  labelRefs: { current: (HTMLSpanElement | null)[] };
   controlsRef: { current: SceneControls | null };
+  chipRefs: { current: (HTMLDivElement | null)[] };
+  lineRefs: { current: (SVGLineElement | null)[] };
+  dotRefs: { current: (SVGCircleElement | null)[] };
+  svgRef: { current: SVGSVGElement | null };
   onReady: () => void;
   onFail: () => void;
 };
+
+type ScreenPoint = { x: number; y: number; shown: boolean };
 
 function createScene({
   T,
@@ -43,15 +55,17 @@ function createScene({
   kind,
   parts,
   asset,
-  targetRef,
-  labelRefs,
   controlsRef,
+  chipRefs,
+  lineRefs,
+  dotRefs,
+  svgRef,
   onReady,
   onFail,
 }: SceneOptions) {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isCharacter = kind === "hero" || kind === "villain";
   const accentColor = new T.Color(style.accent);
+  const anchors = getPartAnchors(kind, parts);
 
   let renderer: ThreeNS.WebGLRenderer;
 
@@ -65,7 +79,7 @@ function createScene({
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.14;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.setClearColor(0x000000, 0);
@@ -74,19 +88,18 @@ function createScene({
 
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(34, 1, 0.1, 100);
-  const targetY = asset ? asset.height * 0.53 : isCharacter ? 0.96 : 0.78;
-  const target = new T.Vector3(0, targetY, 0);
+  const target = new T.Vector3(0, isCharacter ? 0.9 : 0.6, 0);
 
   const pmrem = new T.PMREMGenerator(renderer);
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = environment;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.78;
   pmrem.dispose();
 
   // Studio lighting: warm key, coloured rim and a cold fill.
   scene.add(new T.HemisphereLight(0xa8bce0, 0x08090f, 0.3));
 
-  const key = new T.DirectionalLight(0xfff2e0, 3.6);
+  const key = new T.DirectionalLight(0xfff2e0, 4.4);
   key.position.set(2.6, 4.6, 3.4);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -105,7 +118,7 @@ function createScene({
   rim.position.set(-3.2, 2.4, -2.8);
   scene.add(rim);
 
-  const fill = new T.DirectionalLight(0xbfd4ff, 1.3);
+  const fill = new T.DirectionalLight(0xbfd4ff, 1.6);
   fill.position.set(-2.2, 1.6, 2.6);
   scene.add(fill);
 
@@ -159,13 +172,15 @@ function createScene({
   const model = isCharacter ? buildFigure(T, style) : buildProp(T, kind, style);
   scene.add(model);
 
+  let frameBox = new T.Box3().setFromObject(model);
+  let dirty = true;
+  let disposed = false;
+  let assetRequested = false;
+
   // Real glTF asset (when the manifest has one) replaces the procedural stand-in.
   const assetGroup = new T.Group();
   assetGroup.rotation.y = asset?.rotationY ?? 0;
   scene.add(assetGroup);
-  let disposed = false;
-  let assetRequested = false;
-  let assetBox: ThreeNS.Vector3 | null = null;
 
   const disposeObject = (root: ThreeNS.Object3D) => {
     root.traverse((object) => {
@@ -214,10 +229,8 @@ function createScene({
             root.scale.setScalar(scale);
             root.updateMatrixWorld(true);
             box.setFromObject(root);
-            const size = box.getSize(new T.Vector3());
             const center = box.getCenter(new T.Vector3());
             root.position.set(-center.x, -box.min.y, -center.z);
-            assetBox = size.clone();
 
             root.traverse((object) => {
               if (!(object instanceof T.Mesh)) {
@@ -243,6 +256,9 @@ function createScene({
 
             assetGroup.add(root);
             model.visible = false;
+            assetGroup.updateMatrixWorld(true);
+            frameBox = new T.Box3().setFromObject(assetGroup);
+            dirty = true;
             onReady();
           },
           undefined,
@@ -260,39 +276,8 @@ function createScene({
       });
   }
 
-  const nodes: { group: ThreeNS.Group; index: number }[] = [];
-  const count = Math.max(parts.length, 1);
-  const specimenScale = isCharacter ? 2 : 1.4;
-  const anchor = new T.Vector3(0, isCharacter ? 0.95 : 0.7, 0);
-
-  // Two screen-space columns, so the parts stay readable while the model turns.
-  const layoutFor = (index: number) => {
-    if (count === 1) {
-      return { x: 0.55, y: 0.1 };
-    }
-
-    const columns = count > 2 ? 2 : 1;
-    const perColumn = Math.ceil(count / columns);
-    const column = index % columns;
-    const row = Math.floor(index / columns);
-
-    return {
-      x: columns === 2 ? (column === 0 ? 0.62 : -0.62) : 0,
-      y: perColumn > 1 ? 0.46 - (row / (perColumn - 1)) * 0.9 : 0,
-    };
-  };
-
-  parts.forEach((part, index) => {
-    const specimen = buildSpecimen(T, part, style, index);
-    specimen.visible = false;
-    scene.add(specimen);
-    nodes.push({ group: specimen, index });
-  });
-
-  const rotation = { theta: 0.34, phi: 1.42 };
+  const rotation = { theta: 0.3, phi: 1.42 };
   let zoom = 1;
-  let fit = 3.9;
-  let explode = targetRef.current;
   let dragging = false;
   let lastX = 0;
   let lastY = 0;
@@ -308,11 +293,9 @@ function createScene({
 
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    const objectHeight = asset ? asset.height : 1.78;
-    fit = asset
-      ? Math.max(objectHeight * 2.2, objectHeight * 1.85 / Math.max(0.62, camera.aspect))
-      : Math.max(3.7, 2.55 / Math.max(0.62, camera.aspect));
     camera.updateProjectionMatrix();
+    svgRef.current?.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    dirty = true;
   };
 
   const observer = new ResizeObserver(resize);
@@ -343,6 +326,7 @@ function createScene({
     rotation.phi = Math.min(1.62, Math.max(1.02, rotation.phi + (event.clientY - lastY) * 0.005));
     lastX = event.clientX;
     lastY = event.clientY;
+    dirty = true;
   };
 
   const endDrag = (event: PointerEvent) => {
@@ -356,6 +340,7 @@ function createScene({
   const onWheel = (event: WheelEvent) => {
     event.preventDefault();
     zoom = Math.min(1.45, Math.max(0.82, zoom * Math.exp(event.deltaY * 0.0009)));
+    dirty = true;
   };
 
   renderer.domElement.addEventListener("pointerdown", onPointerDown);
@@ -368,52 +353,238 @@ function createScene({
     rotate: (dx: number, dy: number) => {
       rotation.theta -= dx;
       rotation.phi = Math.min(1.62, Math.max(1.02, rotation.phi + dy));
+      dirty = true;
     },
     reset: () => {
-      rotation.theta = 0.34;
+      rotation.theta = 0.3;
       rotation.phi = 1.42;
       zoom = 1;
+      dirty = true;
+    },
+    highlight: (index: number | null) => {
+      dotRefs.current.forEach((dot, i) => dot?.classList.toggle("is-active", i === index));
+      lineRefs.current.forEach((line, i) => line?.classList.toggle("is-active", i === index));
     },
   };
 
-  const labels = labelRefs.current;
+  const screens: ScreenPoint[] = parts.map(() => ({ x: 0, y: 0, shown: false }));
+  const world = new T.Vector3();
   const projected = new T.Vector3();
-  const view = new T.Vector3();
-  const clock = new T.Clock();
+  const size = new T.Vector3();
+  const center = new T.Vector3();
+  const cameraDirection = new T.Vector3();
+  const relative = new T.Vector3();
+  const surface = new T.Vector3();
+  const corner = new T.Vector3();
+  const raycaster = new T.Raycaster();
   let frame = 0;
 
-  const render = () => {
-    frame = requestAnimationFrame(render);
+  const updateAnnotations = () => {
+    const width = host.clientWidth;
+    const height = host.clientHeight;
+    const svg = svgRef.current;
 
-    if (!visible) {
+    if (!svg || width === 0 || height === 0) {
       return;
     }
 
-    const delta = Math.min(clock.getDelta(), 0.05);
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    frameBox.getSize(size);
+    frameBox.getCenter(center);
+    cameraDirection.copy(camera.position).sub(center).normalize();
+    const subject: ThreeNS.Object3D = assetGroup.children.length > 0 ? assetGroup : model;
 
-    if (!reduceMotion && !dragging) {
-      rotation.theta += delta * 0.12;
+    // Projected silhouette of the subject, so labels sit just outside it.
+    const bounds = { left: width, right: 0 };
+
+    for (let ix = 0; ix < 2; ix += 1) {
+      for (let iy = 0; iy < 2; iy += 1) {
+        for (let iz = 0; iz < 2; iz += 1) {
+          corner
+            .set(
+              ix ? frameBox.max.x : frameBox.min.x,
+              iy ? frameBox.max.y : frameBox.min.y,
+              iz ? frameBox.max.z : frameBox.min.z,
+            )
+            .project(camera);
+          const x = (corner.x * 0.5 + 0.5) * width;
+          bounds.left = Math.min(bounds.left, x);
+          bounds.right = Math.max(bounds.right, x);
+        }
+      }
     }
 
-    if (reduceMotion) {
-      explode = targetRef.current;
-    } else {
-      explode += (targetRef.current - explode) * Math.min(1, delta * 5.5);
+    const buckets: Record<"left" | "right", number[]> = { left: [], right: [] };
+
+    parts.forEach((_, index) => {
+      const anchor: PartAnchor = anchors[index];
+      world.set(
+        frameBox.min.x + (anchor.x + 0.5) * size.x,
+        frameBox.min.y + anchor.y * size.y,
+        frameBox.min.z + anchor.z * size.z,
+      );
+
+      // Land the dot on the closest visible surface, so the line ends on the part
+      // instead of in the air next to it. Narrow props are hit by walking the
+      // anchor back toward the model's axis until the ray finds geometry.
+      if (anchor.z >= 0.3) {
+        const anchorY = world.y;
+        const anchorZ = world.z;
+        let hit: ThreeNS.Intersection | undefined;
+
+        for (const squeeze of [1, 0.62, 0.3, 0]) {
+          world.set(center.x + anchor.x * size.x * squeeze, anchorY, anchorZ);
+          raycaster.set(camera.position, surface.copy(world).sub(camera.position).normalize());
+          hit = raycaster.intersectObject(subject, true)[0];
+
+          if (hit) {
+            world.copy(hit.point);
+            break;
+          }
+        }
+      }
+
+      relative.copy(world).sub(center).normalize();
+      const facing = relative.dot(cameraDirection) > -0.06;
+
+      projected.copy(world).project(camera);
+      const onScreen =
+        projected.z > -1 && projected.z < 1 && Math.abs(projected.x) < 1.1 && Math.abs(projected.y) < 1.1;
+
+      screens[index] = {
+        x: (projected.x * 0.5 + 0.5) * width,
+        y: (-projected.y * 0.5 + 0.5) * height,
+        shown: facing && onScreen,
+      };
+
+      if (screens[index].shown) {
+        buckets[screens[index].x < width / 2 ? "left" : "right"].push(index);
+      }
+    });
+
+    const placed = new Set<number>();
+
+    for (const side of ["left", "right"] as const) {
+      const indices = buckets[side].sort((a, b) => screens[a].y - screens[b].y);
+      const minY = 26;
+      const maxY = height - 26;
+      const gap = 30;
+      const rows = indices.map((index) => ({
+        index,
+        y: Math.min(maxY, Math.max(minY, screens[index].y)),
+      }));
+
+      // Keep every label near its own dot, then separate the ones that collide.
+      for (let i = 1; i < rows.length; i += 1) {
+        if (rows[i].y - rows[i - 1].y < gap) {
+          rows[i].y = rows[i - 1].y + gap;
+        }
+      }
+
+      const overflow = rows.length > 0 ? rows[rows.length - 1].y - maxY : 0;
+
+      if (overflow > 0) {
+        rows.forEach((row) => {
+          row.y = Math.max(minY, row.y - overflow);
+        });
+
+        for (let i = rows.length - 2; i >= 0; i -= 1) {
+          if (rows[i + 1].y - rows[i].y < gap) {
+            rows[i].y = rows[i + 1].y - gap;
+          }
+        }
+      }
+
+      rows.forEach(({ index, y }) => {
+        const chip = chipRefs.current[index];
+        const line = lineRefs.current[index];
+        const dot = dotRefs.current[index];
+        const point = screens[index];
+
+        if (!chip) {
+          return;
+        }
+
+        placed.add(index);
+        chip.style.top = `${y.toFixed(1)}px`;
+        chip.classList.toggle("is-right", side === "right");
+        chip.classList.toggle("is-low", y > height * 0.62);
+        chip.classList.remove("is-hidden");
+
+        const chipWidth = chip.offsetWidth || 120;
+        const chipLeft =
+          side === "left"
+            ? Math.max(8, Math.min(bounds.left - 26 - chipWidth, width * 0.44))
+            : Math.min(width - 8 - chipWidth, Math.max(bounds.right + 26, width * 0.56));
+
+        if (side === "left") {
+          chip.style.left = `${chipLeft.toFixed(1)}px`;
+          chip.style.right = "";
+        } else {
+          chip.style.left = "auto";
+          chip.style.right = `${(width - chipLeft - chipWidth).toFixed(1)}px`;
+        }
+
+        const edge = side === "left" ? chipLeft + chipWidth : chipLeft;
+
+        if (line) {
+          line.setAttribute("x1", point.x.toFixed(1));
+          line.setAttribute("y1", point.y.toFixed(1));
+          line.setAttribute("x2", edge.toFixed(1));
+          line.setAttribute("y2", y.toFixed(1));
+          line.style.opacity = "1";
+        }
+
+        if (dot) {
+          dot.setAttribute("cx", point.x.toFixed(1));
+          dot.setAttribute("cy", point.y.toFixed(1));
+          dot.style.opacity = "1";
+        }
+      });
     }
 
-    let frameDistance = fit;
+    parts.forEach((_, index) => {
+      if (placed.has(index)) {
+        return;
+      }
 
-    if (assetBox) {
-      const halfV = (camera.fov * Math.PI) / 360;
-      const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
-      frameDistance =
-        Math.max(
-          assetBox.x / (2 * Math.tan(halfH)) + assetBox.z / 2,
-          assetBox.y / (2 * Math.tan(halfV)) + assetBox.z / 2,
-        ) * 1.08;
+      chipRefs.current[index]?.classList.add("is-hidden");
+
+      const line = lineRefs.current[index];
+      const dot = dotRefs.current[index];
+
+      if (line) {
+        line.style.opacity = "0";
+      }
+
+      if (dot) {
+        dot.style.opacity = "0";
+      }
+    });
+  };
+
+  const draw = () => {
+    frame = requestAnimationFrame(draw);
+
+    if (!visible || !dirty) {
+      return;
     }
 
-    const distance = frameDistance * zoom * (1 + 0.55 * explode);
+    dirty = false;
+
+    frameBox.getCenter(target);
+    frameBox.getSize(size);
+
+    const halfV = (camera.fov * Math.PI) / 360;
+    const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
+    const distance =
+      Math.max(
+        size.x / (2 * Math.tan(halfH)) + size.z / 2,
+        size.y / (2 * Math.tan(halfV)) + size.z / 2,
+      ) *
+      (isCharacter ? 1.12 : 1.26) *
+      zoom;
+
     const horizontal = Math.sin(rotation.phi) * distance;
     camera.position.set(
       target.x + horizontal * Math.sin(rotation.theta),
@@ -421,45 +592,13 @@ function createScene({
       target.z + horizontal * Math.cos(rotation.theta),
     );
     camera.lookAt(target);
-    halo.material.opacity = 0.18 + 0.2 * (1 - explode);
+    halo.position.y = frameBox.min.y + 0.004;
 
-    const depth = camera.position.distanceTo(target);
-    const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * depth;
-    const visibleWidth = visibleHeight * camera.aspect;
-
-    nodes.forEach((node) => {
-      const group = node.group;
-      const layout = layoutFor(node.index);
-      group.visible = explode > 0.04;
-      view
-        .set((layout.x * visibleWidth) / 2, (layout.y * visibleHeight) / 2, -depth)
-        .applyQuaternion(camera.quaternion)
-        .add(camera.position);
-      group.position.lerpVectors(anchor, view, explode);
-      group.scale.setScalar(specimenScale * Math.max(explode, 0.001));
-      group.rotation.y += delta * 0.35;
-
-      const label = labels[node.index];
-
-      if (!label) {
-        return;
-      }
-
-      group.getWorldPosition(projected);
-      projected.project(camera);
-
-      const x = (projected.x * 0.5 + 0.5) * host.clientWidth;
-      const y = (-projected.y * 0.5 + 0.5) * host.clientHeight;
-      const onScreen = projected.z < 1 && explode > 0.12;
-
-      label.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${(y + 52).toFixed(1)}px)`;
-      label.style.opacity = onScreen ? String(Math.min(1, (explode - 0.12) * 2.4)) : "0";
-    });
-
+    updateAnnotations();
     renderer.render(scene, camera);
   };
 
-  render();
+  draw();
   if (!assetRequested) {
     onReady();
   }
@@ -480,7 +619,15 @@ function createScene({
       if (object instanceof T.Mesh || object instanceof T.LineSegments) {
         object.geometry.dispose();
         const list = Array.isArray(object.material) ? object.material : [object.material];
-        list.forEach((material) => material.dispose());
+        list.forEach((material) => {
+          for (const value of Object.values(material)) {
+            if (value instanceof T.Texture) {
+              value.dispose();
+            }
+          }
+
+          material.dispose();
+        });
       }
     });
 
@@ -501,18 +648,26 @@ const accents: Record<EntityKind, string> = {
 
 export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: CodexSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const targetRef = useRef(0);
+  const chipRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const lineRefs = useRef<(SVGLineElement | null)[]>([]);
+  const dotRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const controlsRef = useRef<SceneControls | null>(null);
-  const [exploded, setExploded] = useState(false);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const [pinned, setPinned] = useState<{ slug: string; index: number } | null>(null);
+  const pinnedIndex = pinned?.slug === slug ? pinned.index : null;
+
+  // The scene owns `is-right`, `is-low` and `is-hidden`, so the pinned flag is
+  // applied straight to the DOM instead of through a className re-render.
+  useEffect(() => {
+    chipRefs.current.forEach((chip, index) => {
+      chip?.classList.toggle("is-pinned", index === pinnedIndex);
+    });
+  }, [pinnedIndex, parts.length, status]);
+
   const style = getFigureStyle(slug, kind);
   const asset = getModelAsset(slug);
   const accent = kind === "hero" || kind === "villain" ? style.accent : accents[kind];
-
-  useEffect(() => {
-    targetRef.current = exploded ? 1 : 0;
-  }, [exploded]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -539,10 +694,12 @@ export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: Codex
         style,
         kind,
         parts,
-        asset: getModelAsset(slug),
-        targetRef,
-        labelRefs,
+        asset,
         controlsRef,
+        chipRefs,
+        lineRefs,
+        dotRefs,
+        svgRef,
         onReady: () => setStatus("ready"),
         onFail: () => setStatus("failed"),
       });
@@ -556,7 +713,9 @@ export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: Codex
       cancelled = true;
       teardown?.();
     };
-  }, [slug, kind, parts, style]);
+  }, [slug, kind, parts, style, asset]);
+
+  const highlight = (index: number | null) => controlsRef.current?.highlight(index);
 
   return (
     <section
@@ -571,23 +730,14 @@ export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: Codex
             مدل سه‌بعدی و اجزا
           </h2>
         </div>
-
-        <button
-          type="button"
-          className="exploded-toggle"
-          onClick={() => setExploded((value) => !value)}
-          aria-pressed={exploded}
-        >
-          <LayersIcon aria-hidden="true" />
-          {exploded ? "جمع‌کردن اجزا" : "بازکردن اجزا"}
-        </button>
       </div>
 
       <div
         className="scene-stage"
-        data-state={exploded ? "exploded" : "assembled"}
+        data-state={status}
+        data-ready={status === "ready"}
         role="img"
-        aria-label={`نمای سه‌بعدی ${name} (${nameEn}) با ${formatFaNumber(parts.length)} جزء جداشدنی`}
+        aria-label={`نمای سه‌بعدی ${name} (${nameEn}) با ${formatFaNumber(parts.length)} بخش نشانه‌گذاری‌شده`}
         tabIndex={0}
         onKeyDown={(event) => {
           const controls = controlsRef.current;
@@ -625,26 +775,96 @@ export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: Codex
           <p className="scene-fallback">
             مرورگر شما WebGL را اجرا نمی‌کند؛ فهرست اجزا و توضیح‌هایشان پایین همین صفحه است.
           </p>
-        ) : (
-          <div className="scene-labels" aria-hidden="true">
-            {parts.map((part, index) => (
-              <span
-                className="scene-label"
-                key={`${part.name}-label-${index}`}
+        ) : null}
+
+        <svg className="scene-lines" ref={svgRef} aria-hidden="true">
+          {parts.map((part, index) => (
+            <g key={`${part.name}-line-${index}`}>
+              <line
                 ref={(element) => {
-                  labelRefs.current[index] = element;
+                  lineRefs.current[index] = element;
+                }}
+              />
+              <circle
+                r="4"
+                ref={(element) => {
+                  dotRefs.current[index] = element;
+                }}
+              />
+            </g>
+          ))}
+        </svg>
+
+        <div className="scene-callouts">
+          {parts.map((part, index) => (
+            <div
+              className="scene-callout"
+              key={`${part.name}-callout-${index}`}
+              ref={(element) => {
+                chipRefs.current[index] = element;
+              }}
+            >
+              <button
+                type="button"
+                className="scene-callout__hit"
+                aria-expanded={pinnedIndex === index}
+                onMouseEnter={() => highlight(index)}
+                onFocus={() => highlight(index)}
+                onMouseLeave={() => highlight(pinnedIndex)}
+                onBlur={() => highlight(pinnedIndex)}
+                onClick={() => {
+                  const next = pinnedIndex === index ? null : { slug, index };
+                  setPinned(next);
+                  highlight(next ? next.index : null);
                 }}
               >
-                <b>{formatFaNumber(index + 1)}</b>
-                {part.name}
-              </span>
-            ))}
-          </div>
-        )}
+                <span className="scene-callout__num" aria-hidden="true">
+                  {formatFaNumber(index + 1)}
+                </span>
+                <span className="scene-callout__name">{part.name}</span>
+              </button>
+
+              <div className="scene-callout__card" role="group" aria-label={part.name}>
+                <button
+                  type="button"
+                  className="scene-callout__close"
+                  aria-label="بستن"
+                  onClick={() => {
+                    setPinned(null);
+                    highlight(null);
+                  }}
+                >
+                  ✕
+                </button>
+                <p className="scene-callout__tag">
+                  <span>{part.tag}</span>
+                  {part.nameEn ? (
+                    <span className="scene-callout__en" dir="ltr">
+                      {part.nameEn}
+                    </span>
+                  ) : null}
+                </p>
+                <p className="scene-callout__detail">{part.detail}</p>
+
+                {part.people.length > 0 ? (
+                  <p className="scene-callout__people">
+                    <span>مرتبط با</span>
+                    {part.people.map((person) => (
+                      <Link href={`/codex/${person.slug}`} key={person.slug}>
+                        {person.name}
+                      </Link>
+                    ))}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <p className="scene-hint">
-        {kindLabel} · با کشیدن یا کلیدهای جهت‌دار بچرخانید، با چرخ ماوس نزدیک شوید و با دکمهٔ بالا اجزا را از هم جدا کنید.
+        {kindLabel} · مدل را با کشیدن یا کلیدهای جهت‌دار بچرخانید و با چرخ ماوس نزدیک شوید. روی هر برچسب بزنید یا ماوس را
+        روی آن ببرید تا نام، توضیح و افراد مرتبط همان بخش را ببینید؛ فهرست پایین صفحه همین اطلاعات را کامل دارد.
       </p>
 
       {asset ? (
@@ -665,23 +885,39 @@ export function CodexScene({ slug, name, nameEn, kind, kindLabel, parts }: Codex
         </p>
       ) : null}
 
-      <ol className="exploded-legend">
+      <ol className="scene-parts">
         {parts.map((part, index) => (
-          <li className="exploded-legend__row" key={`${part.name}-legend-${index}`}>
-            <span className="exploded-legend__num" aria-hidden="true">
+          <li
+            className="scene-parts__row"
+            key={`${part.name}-legend-${index}`}
+            onMouseEnter={() => highlight(index)}
+            onMouseLeave={() => highlight(null)}
+          >
+            <span className="scene-parts__num" aria-hidden="true">
               {formatFaNumber(index + 1)}
             </span>
             <div>
-              <p className="exploded-legend__name">
+              <p className="scene-parts__name">
                 {part.name}
                 {part.nameEn ? (
-                  <span className="exploded-legend__en" dir="ltr">
+                  <span className="scene-parts__en" dir="ltr">
                     {part.nameEn}
                   </span>
                 ) : null}
-                <span className="exploded-legend__tag">{part.tag}</span>
+                <span className="scene-parts__tag">{part.tag}</span>
               </p>
-              <p className="exploded-legend__detail">{part.detail}</p>
+              <p className="scene-parts__detail">{part.detail}</p>
+
+              {part.people.length > 0 ? (
+                <p className="scene-people">
+                  <span>مرتبط با</span>
+                  {part.people.map((person) => (
+                    <Link href={`/codex/${person.slug}`} key={person.slug}>
+                      {person.name}
+                    </Link>
+                  ))}
+                </p>
+              ) : null}
             </div>
           </li>
         ))}

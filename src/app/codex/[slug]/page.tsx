@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CodexScene } from "@/components/codex-scene";
-import { getEntitiesForTitle, getEntityBySlug, getEntityTitles, getRelated, entities, kindLabels } from "@/data/codex";
+import { getEntitiesForTitle, getEntityBySlug, getEntityTitles, getPartPeople, getRelated, entities, kindLabels } from "@/data/codex";
 import { getPhaseByNumber } from "@/data/phases";
 import { getPerson } from "@/lib/filmography";
 import { formatFaNumber, formatFaYear } from "@/lib/format";
@@ -70,6 +70,7 @@ export default async function CodexEntityPage({ params }: CodexPageProps) {
   const companions = [...new Map(otherEntities.map((item) => [item.slug, item])).values()].slice(0, 8);
   const kind = kindLabels[entity.kind];
   const actor = entity.actor ? getPerson(entity.actor) : undefined;
+  const sceneParts = entity.parts.map((part) => ({ ...part, people: getPartPeople(entity, part) }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Thing",
@@ -135,7 +136,7 @@ export default async function CodexEntityPage({ params }: CodexPageProps) {
           nameEn={entity.nameEn}
           kind={entity.kind}
           kindLabel={kind}
-          parts={entity.parts}
+          parts={sceneParts}
         />
 
         <section className="detail-section" aria-labelledby="codex-facts">

@@ -1,7 +1,7 @@
 import type { CodexEntity } from "./types";
 
 /**
- * Places that carry the story. The exploded view treats the landmarks of each
+ * Places that carry the story. The 3D callouts treat the landmarks of each
  * place as its parts: gates, halls, towers and the pieces that define it.
  */
 export const locations: CodexEntity[] = [

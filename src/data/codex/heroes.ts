@@ -1,7 +1,7 @@
 import type { CodexEntity } from "./types";
 
 /**
- * Heroes and anti-heroes. `parts` drives the exploded view, so every part is a
+ * Heroes and anti-heroes. `parts` drives the 3D callouts, so every part is a
  * physical piece of the costume, a weapon or a defining ability.
  */
 export const heroes: CodexEntity[] = [

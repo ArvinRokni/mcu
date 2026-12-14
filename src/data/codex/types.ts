@@ -1,15 +1,24 @@
 export type EntityKind = "hero" | "villain" | "gear" | "artifact" | "location";
 
 /**
- * One piece of a costume, a weapon or a landmark. These are the blocks the
- * exploded view spreads around the subject, so every part needs a short name
- * and a sentence that explains what it does.
+ * One piece of a costume, a weapon or a landmark. Each part gets a leader line
+ * on the 3D model, so every part needs a short name and a sentence that
+ * explains what it does.
  */
 export interface EntityPart {
   name: string;
   nameEn?: string;
   tag: string;
   detail: string;
+  /** Entity slugs (people, gear, places) tied to this specific part. Falls back to the entity's `related`. */
+  related?: string[];
+}
+
+/** A resolved link to a person page, shown with a part. */
+export interface CodexPersonLink {
+  slug: string;
+  name: string;
+  nameEn: string;
 }
 
 export interface EntityFact {

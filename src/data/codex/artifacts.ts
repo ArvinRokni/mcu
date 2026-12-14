@@ -2,8 +2,8 @@ import type { CodexEntity } from "./types";
 
 /**
  * Equipment and objects. `gear` is something a character wears or carries;
- * `artifact` is a unique object with its own history. Both use the exploded
- * view, so their parts are the physical pieces of the object.
+ * `artifact` is a unique object with its own history. Both use leader-line
+ * callouts, so their parts are the physical pieces of the object.
  */
 export const artifacts: CodexEntity[] = [
   {

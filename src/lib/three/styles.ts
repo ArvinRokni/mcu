@@ -2,6 +2,7 @@ export type Headgear =
   | "none"
   | "half"
   | "full"
+  | "ant"
   | "panther"
   | "horns"
   | "crown"
@@ -225,7 +226,7 @@ const styles: Record<string, FigureStyle> = {
     suit: "#1b1d24",
     secondary: "#b01423",
     accent: "#7fe8ff",
-    headgear: "full",
+    headgear: "ant",
     features: ["belt"],
     metalness: 0.7,
     roughness: 0.35,
