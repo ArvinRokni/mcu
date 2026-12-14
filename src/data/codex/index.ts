@@ -3,13 +3,20 @@ import { getTitleBySlug } from "@/data/titles";
 import { artifacts } from "./artifacts";
 import { heroes } from "./heroes";
 import { locations } from "./locations";
+import { stoneEntities } from "./stones";
 import { villains } from "./villains";
 import type { CodexEntity, CodexPersonLink, EntityKind, EntityPart } from "./types";
 
 export type { CodexEntity, CodexPersonLink, EntityFact, EntityKind, EntityPart } from "./types";
 export { kindLabels, kindOrder, kindPlural } from "./labels";
 
-export const entities: CodexEntity[] = [...heroes, ...villains, ...artifacts, ...locations];
+export const entities: CodexEntity[] = [
+  ...heroes,
+  ...villains,
+  ...artifacts,
+  ...stoneEntities,
+  ...locations,
+];
 
 export function getEntityBySlug(slug: string): CodexEntity | undefined {
   return entities.find((entity) => entity.slug === slug);

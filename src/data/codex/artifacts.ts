@@ -652,7 +652,7 @@ export const artifacts: CodexEntity[] = [
       },
     ],
     appearances: ["captain-america-the-first-avenger", "the-avengers", "captain-marvel", "avengers-endgame"],
-    related: ["infinity-stones", "red-skull", "carol-danvers", "loki"],
+    related: ["infinity-stones", "space-stone", "red-skull", "carol-danvers", "loki"],
   },
   {
     slug: "infinity-stones",
@@ -714,7 +714,18 @@ export const artifacts: CodexEntity[] = [
       "avengers-infinity-war",
       "avengers-endgame",
     ],
-    related: ["infinity-gauntlet", "thanos", "tesseract", "eye-of-agamotto"],
+    related: [
+      "infinity-gauntlet",
+      "thanos",
+      "tesseract",
+      "eye-of-agamotto",
+      "space-stone",
+      "mind-stone",
+      "reality-stone",
+      "power-stone",
+      "time-stone",
+      "soul-stone",
+    ],
   },
   {
     slug: "infinity-gauntlet",
@@ -750,7 +761,7 @@ export const artifacts: CodexEntity[] = [
       },
     ],
     appearances: ["avengers-infinity-war", "avengers-endgame"],
-    related: ["thanos", "infinity-stones", "titan"],
+    related: ["thanos", "infinity-stones", "power-stone", "soul-stone", "titan"],
   },
   {
     slug: "eye-of-agamotto",
@@ -786,7 +797,7 @@ export const artifacts: CodexEntity[] = [
       },
     ],
     appearances: ["doctor-strange", "avengers-infinity-war"],
-    related: ["stephen-strange", "infinity-stones", "kamar-taj"],
+    related: ["stephen-strange", "infinity-stones", "time-stone", "kamar-taj"],
   },
   {
     slug: "ten-rings",

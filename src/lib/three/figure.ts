@@ -828,6 +828,71 @@ export function buildProp(T: Three, kind: EntityKind, style: FigureStyle): Group
     return mesh;
   };
 
+  if (style.propShape === "gem") {
+    // An Infinity Stone: a faceted crystal over a dark plinth. Transmission with
+    // attenuation gives the deep tint of a cut gemstone, the glowing core shows
+    // through it, and the edge lines keep the facets readable from any angle.
+    const plinth = new T.MeshPhysicalMaterial({
+      color: new T.Color("#12141c"),
+      metalness: 0.72,
+      roughness: 0.34,
+      clearcoat: 0.4,
+    });
+    const gem = new T.MeshPhysicalMaterial({
+      color: new T.Color(style.suit),
+      metalness: 0.02,
+      roughness: 0.05,
+      transmission: 0.55,
+      thickness: 0.8,
+      ior: 2.1,
+      attenuationColor: new T.Color(style.suit),
+      attenuationDistance: 0.32,
+      clearcoat: 1,
+      clearcoatRoughness: 0.05,
+      flatShading: true,
+      envMapIntensity: 1.5,
+      emissive: new T.Color(style.accent),
+      emissiveIntensity: 0.16,
+    });
+
+    add(new T.CylinderGeometry(0.5, 0.58, 0.1, 56), plinth, [0, 0.05, 0]);
+    add(new T.CylinderGeometry(0.4, 0.46, 0.04, 56), plinth, [0, 0.12, 0], undefined, [1, 1, 0.92]);
+
+    const halo = new T.Mesh(
+      new T.RingGeometry(0.62, 0.634, 80),
+      new T.MeshBasicMaterial({
+        color: new T.Color(style.accent),
+        transparent: true,
+        opacity: 0.4,
+        side: T.DoubleSide,
+      }),
+    );
+    halo.rotation.x = -Math.PI / 2;
+    halo.position.y = 0.016;
+    root.add(halo);
+
+    const crystal = add(new T.OctahedronGeometry(0.44, 0), gem, [0, 0.78, 0], [0.1, 0.6, 0.04]);
+    crystal.scale.set(1, 1.36, 1);
+
+    const core = add(new T.OctahedronGeometry(0.18, 0), glow, [0, 0.78, 0], [0.1, 0.6, 0.04]);
+    core.scale.set(1, 1.36, 1);
+
+    const edges = new T.LineSegments(
+      new T.EdgesGeometry(crystal.geometry),
+      new T.LineBasicMaterial({
+        color: new T.Color(style.secondary),
+        transparent: true,
+        opacity: 0.42,
+      }),
+    );
+    edges.position.copy(crystal.position);
+    edges.rotation.copy(crystal.rotation);
+    edges.scale.copy(crystal.scale);
+    root.add(edges);
+
+    return root;
+  }
+
   add(new T.CylinderGeometry(0.62, 0.7, 0.09, 48), body, [0, 0.045, 0]);
   add(new T.CylinderGeometry(0.46, 0.52, 0.06, 48), trim, [0, 0.12, 0]);
   add(new T.TorusGeometry(0.58, 0.008, 8, 64), glow, [0, 0.095, 0], [Math.PI / 2, 0, 0]);

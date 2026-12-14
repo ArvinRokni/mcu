@@ -162,7 +162,15 @@ function TitleCard({ item, phase }: { item: Title; phase: PhaseInfo }) {
             <p className="film-card__stones">
               <span className="film-card__stones-label">سنگ‌های بی‌نهایت</span>
               {itemStones.map((stone) => (
-                <StoneIcon key={stone.id} id={stone.id} size={15} />
+                <Link
+                  key={stone.id}
+                  className="film-card__stone"
+                  href={`/codex/${stone.slug}`}
+                  title={`${stone.name} — ${stone.form}`}
+                  aria-label={`${stone.name} در دانشنامه`}
+                >
+                  <StoneIcon id={stone.id} size={15} decorative />
+                </Link>
               ))}
             </p>
           ) : null}

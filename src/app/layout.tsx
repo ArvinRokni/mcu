@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Oswald, Vazirmatn } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { StoneWikiProvider } from "@/components/stone-wiki";
 import { WatchProvider } from "@/components/watch-provider";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -82,11 +83,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="cosmos__glow cosmos__glow--teal" />
         </div>
         <WatchProvider>
-          <SiteHeader />
-          <main id="main-content" className="site-main">
-            {children}
-          </main>
-          <SiteFooter />
+          <StoneWikiProvider>
+            <SiteHeader />
+            <main id="main-content" className="site-main">
+              {children}
+            </main>
+            <SiteFooter />
+          </StoneWikiProvider>
         </WatchProvider>
       </body>
     </html>

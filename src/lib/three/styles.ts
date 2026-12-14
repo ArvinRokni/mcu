@@ -1,3 +1,5 @@
+import { stoneById, type StoneId } from "@/data/stones";
+
 export type Headgear =
   | "none"
   | "half"
@@ -53,6 +55,8 @@ export interface FigureStyle {
   roughness: number;
   /** Relative body height; 1 is a 1.75 m adult. */
   height?: number;
+  /** Replaces the generic prop mock-up with a dedicated shape. */
+  propShape?: "gem";
 }
 
 const base = {
@@ -527,7 +531,34 @@ const styles: Record<string, FigureStyle> = {
     metalness: 0.3,
     roughness: 0.55,
   },
+  "space-stone": gemStone("space"),
+  "mind-stone": gemStone("mind"),
+  "reality-stone": gemStone("reality"),
+  "power-stone": gemStone("power"),
+  "time-stone": gemStone("time"),
+  "soul-stone": gemStone("soul"),
 };
+
+/**
+ * A stone's palette comes straight from `src/data/stones.ts`, so the gem in the
+ * scene is the same colour as its icon on the timeline.
+ */
+function gemStone(id: StoneId): FigureStyle {
+  const { color } = stoneById[id];
+
+  return {
+    ...base,
+    build: "normal",
+    suit: color,
+    secondary: "#e8f2ff",
+    accent: color,
+    headgear: "none",
+    features: [],
+    metalness: 0.12,
+    roughness: 0.12,
+    propShape: "gem",
+  };
+}
 
 const kindFallback: Record<string, FigureStyle> = {
   hero: {

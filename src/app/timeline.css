@@ -926,6 +926,32 @@
   margin-inline-end: 0.1rem;
 }
 
+/* The gem opens that stone's Wikipedia section in the reader. */
+.film-card__stone {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease;
+}
+
+.film-card__stone:hover,
+.film-card__stone:focus-visible {
+  transform: translateY(-2px) scale(1.14);
+  filter: brightness(1.3);
+}
+
+.film-card__stone:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .film-card__cast {
   overflow: hidden;
   margin-block-start: 0.45rem;

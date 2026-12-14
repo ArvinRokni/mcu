@@ -253,7 +253,7 @@ export function TitleDetail({ item }: { item: Title }) {
                       <li key={stone.id}>
                         <Link
                           className="detail-stones__chip"
-                          href="/codex/infinity-stones"
+                          href={`/codex/${stone.slug}`}
                           title={`${stone.name} — ${stone.form}`}
                           style={{ "--stone": stone.color } as CSSProperties}
                         >
