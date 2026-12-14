@@ -1,0 +1,56 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - master
+      - main
+
+jobs:
+  build-and-deploy:
+    steps:
+      - name: Clone directly into deploy directory
+        run: |
+          DEPLOY_DIR="/srv/devops/${{ gitea.event.repository.name }}"
+          SERVER_HOST="${{ gitea.server_url }}"
+          SERVER_HOST="${SERVER_HOST#http://}"
+          SERVER_HOST="${SERVER_HOST#https://}"
+
+          rm -rf "$DEPLOY_DIR"
+          git clone --depth 1 --branch "${{ gitea.ref_name }}" \
+            "http://oauth2:${{ gitea.token }}@${SERVER_HOST}/${{ gitea.repository }}.git" \
+            "$DEPLOY_DIR"
+                      
+      - name: Create .env from Gitea variables and secrets
+        env:
+          # secrets
+          AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+          APP_ORIGIN: ${{ secrets.APP_ORIGIN }}
+          POD_SSO_PUBLIC_URL: ${{ secrets.POD_SSO_PUBLIC_URL }}
+          POD_SSO_INTERNAL_URL: ${{ secrets.POD_SSO_INTERNAL_URL }}
+          # variables
+          POD_SSO_CLIENT_ID: ${{ vars.POD_SSO_CLIENT_ID }}
+          POD_SSO_CLIENT_SECRET: ${{ vars.POD_SSO_CLIENT_SECRET }}
+          POD_SSO_SCOPE: ${{ vars.POD_SSO_SCOPE }}
+          POD_SSO_PKCE: ${{ vars.POD_SSO_PKCE }}
+
+        run: |
+          ENV_FILE="/srv/devops/${{ gitea.event.repository.name }}/.env"
+          : > "$ENV_FILE"
+
+          for name in AUTH_SECRET APP_ORIGIN POD_SSO_PUBLIC_URL POD_SSO_INTERNAL_URL \
+                      POD_SSO_CLIENT_ID POD_SSO_CLIENT_SECRET POD_SSO_SCOPE POD_SSO_PKCE ; do
+            value="${!name}"
+            if [ -n "$value" ]; then
+              printf "%s='%s'\n" "$name" "$value" >> "$ENV_FILE"
+              echo "✅ $name"
+            else
+              echo "⚪ $name خالی است (default داکرکامپوز استفاده می‌شود)"
+            fi
+          done
+          chmod 600 "$ENV_FILE"          
+
+      - name: Deploy with docker compose
+        run: |
+          cd /srv/devops/${{ gitea.event.repository.name }}
+          docker compose up -d --build          
