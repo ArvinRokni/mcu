@@ -405,12 +405,17 @@ function creditsFromTable(table, kind, personName) {
       continue;
     }
 
-    // A "television film" is broadcast on TV but is still a film.
-    const rowKind =
-      medium && /television|series|web|streaming|tv/i.test(medium)
-        ? /television film|tv film|television special|tv special|television movie/i.test(medium)
-          ? "movie"
-          : "series"
+    // A "television film" is broadcast on TV but is still a film. It shows up
+    // either in a Medium column or only in the Notes column of a Television
+    // table, so both are checked before the section decides the kind.
+    const rowText = plain.join(" ");
+    const televisionFilm = /television film|tv film|television special|tv special|television movie/i.test(
+      `${medium} ${rowText}`,
+    );
+    const rowKind = televisionFilm
+      ? "movie"
+      : medium && /television|series|web|streaming|tv/i.test(medium)
+        ? "series"
         : kind;
     credits.push({ title, year, kind: rowKind });
   }

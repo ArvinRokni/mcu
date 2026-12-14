@@ -8,6 +8,14 @@ export type TitleImportance = "essential" | "important" | "optional";
 
 export type TitleMedium = "live-action" | "animation";
 
+/**
+ * Titles that belong to a studio outside Marvel Studios but still feed into the
+ * MCU (Sony's Spider-Man films, Fox's X-Men, Marvel Television on Netflix).
+ * They sit in the phase they were listed under on the old watchlist page and
+ * carry a badge instead of a saga.
+ */
+export type TitleUniverse = "sony" | "fox" | "netflix";
+
 export type MediaKind = "movie" | "series";
 
 export interface CastMember {
@@ -27,6 +35,7 @@ interface TitleBase {
   medium: TitleMedium;
   synopsis: string;
   cast: CastMember[];
+  universe?: TitleUniverse;
   poster?: string;
   backdrop?: string;
 }

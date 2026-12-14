@@ -1,0 +1,272 @@
+{
+  "generated": "2026-12-14T05:58:36+00:00",
+  "requests": 6,
+  "totalTitles": 63,
+  "ok": [],
+  "skipped": [
+    {
+      "slug": "agatha-all-along",
+      "file": "agatha-all-along.jpg"
+    },
+    {
+      "slug": "ant-man",
+      "file": "ant-man.jpg"
+    },
+    {
+      "slug": "ant-man-and-the-wasp",
+      "file": "ant-man-and-the-wasp.jpg"
+    },
+    {
+      "slug": "ant-man-and-the-wasp-quantumania",
+      "file": "ant-man-and-the-wasp-quantumania.jpg"
+    },
+    {
+      "slug": "avengers-age-of-ultron",
+      "file": "avengers-age-of-ultron.jpg"
+    },
+    {
+      "slug": "avengers-doomsday",
+      "file": "avengers-doomsday.jpg"
+    },
+    {
+      "slug": "avengers-endgame",
+      "file": "avengers-endgame.jpg"
+    },
+    {
+      "slug": "avengers-infinity-war",
+      "file": "avengers-infinity-war.jpg"
+    },
+    {
+      "slug": "avengers-secret-wars",
+      "file": "avengers-secret-wars.jpg"
+    },
+    {
+      "slug": "black-panther",
+      "file": "black-panther.jpg"
+    },
+    {
+      "slug": "black-panther-wakanda-forever",
+      "file": "black-panther-wakanda-forever.jpg"
+    },
+    {
+      "slug": "black-widow",
+      "file": "black-widow.jpg"
+    },
+    {
+      "slug": "captain-america-brave-new-world",
+      "file": "captain-america-brave-new-world.jpg"
+    },
+    {
+      "slug": "captain-america-civil-war",
+      "file": "captain-america-civil-war.jpg"
+    },
+    {
+      "slug": "captain-america-the-first-avenger",
+      "file": "captain-america-the-first-avenger.jpg"
+    },
+    {
+      "slug": "captain-america-the-winter-soldier",
+      "file": "captain-america-the-winter-soldier.jpg"
+    },
+    {
+      "slug": "captain-marvel",
+      "file": "captain-marvel.jpg"
+    },
+    {
+      "slug": "daredevil-born-again-season-1",
+      "file": "daredevil-born-again-season-1.jpg"
+    },
+    {
+      "slug": "deadpool-and-wolverine",
+      "file": "deadpool-and-wolverine.jpg"
+    },
+    {
+      "slug": "doctor-strange",
+      "file": "doctor-strange.jpg"
+    },
+    {
+      "slug": "doctor-strange-in-the-multiverse-of-madness",
+      "file": "doctor-strange-in-the-multiverse-of-madness.jpg"
+    },
+    {
+      "slug": "echo",
+      "file": "echo.jpg"
+    },
+    {
+      "slug": "eternals",
+      "file": "eternals.jpg"
+    },
+    {
+      "slug": "eyes-of-wakanda",
+      "file": "eyes-of-wakanda.jpg"
+    },
+    {
+      "slug": "guardians-of-the-galaxy",
+      "file": "guardians-of-the-galaxy.jpg"
+    },
+    {
+      "slug": "guardians-of-the-galaxy-vol-2",
+      "file": "guardians-of-the-galaxy-vol-2.jpg"
+    },
+    {
+      "slug": "guardians-of-the-galaxy-vol-3",
+      "file": "guardians-of-the-galaxy-vol-3.jpg"
+    },
+    {
+      "slug": "hawkeye",
+      "file": "hawkeye.jpg"
+    },
+    {
+      "slug": "iron-man",
+      "file": "iron-man.jpg"
+    },
+    {
+      "slug": "iron-man-2",
+      "file": "iron-man-2.jpg"
+    },
+    {
+      "slug": "iron-man-3",
+      "file": "iron-man-3.jpg"
+    },
+    {
+      "slug": "ironheart",
+      "file": "ironheart.jpg"
+    },
+    {
+      "slug": "loki-season-1",
+      "file": "loki-season-1.jpg"
+    },
+    {
+      "slug": "marvel-zombies",
+      "file": "marvel-zombies.jpg"
+    },
+    {
+      "slug": "moon-knight",
+      "file": "moon-knight.jpg"
+    },
+    {
+      "slug": "ms-marvel",
+      "file": "ms-marvel.jpg"
+    },
+    {
+      "slug": "secret-invasion",
+      "file": "secret-invasion.jpg"
+    },
+    {
+      "slug": "shang-chi-and-the-legend-of-the-ten-rings",
+      "file": "shang-chi-and-the-legend-of-the-ten-rings.jpg"
+    },
+    {
+      "slug": "she-hulk-attorney-at-law",
+      "file": "she-hulk-attorney-at-law.jpg"
+    },
+    {
+      "slug": "spider-man-brand-new-day",
+      "file": "spider-man-brand-new-day.jpg"
+    },
+    {
+      "slug": "spider-man-far-from-home",
+      "file": "spider-man-far-from-home.jpg"
+    },
+    {
+      "slug": "spider-man-homecoming",
+      "file": "spider-man-homecoming.jpg"
+    },
+    {
+      "slug": "spider-man-no-way-home",
+      "file": "spider-man-no-way-home.jpg"
+    },
+    {
+      "slug": "the-avengers",
+      "file": "the-avengers.jpg"
+    },
+    {
+      "slug": "the-falcon-and-the-winter-soldier",
+      "file": "the-falcon-and-the-winter-soldier.jpg"
+    },
+    {
+      "slug": "the-fantastic-four-first-steps",
+      "file": "the-fantastic-four-first-steps.jpg"
+    },
+    {
+      "slug": "the-incredible-hulk",
+      "file": "the-incredible-hulk.jpg"
+    },
+    {
+      "slug": "the-marvels",
+      "file": "the-marvels.jpg"
+    },
+    {
+      "slug": "thor",
+      "file": "thor.jpg"
+    },
+    {
+      "slug": "thor-love-and-thunder",
+      "file": "thor-love-and-thunder.jpg"
+    },
+    {
+      "slug": "thor-ragnarok",
+      "file": "thor-ragnarok.jpg"
+    },
+    {
+      "slug": "thor-the-dark-world",
+      "file": "thor-the-dark-world.jpg"
+    },
+    {
+      "slug": "thunderbolts",
+      "file": "thunderbolts.jpg"
+    },
+    {
+      "slug": "visionquest",
+      "file": "visionquest.jpg"
+    },
+    {
+      "slug": "wandavision",
+      "file": "wandavision.jpg"
+    },
+    {
+      "slug": "what-if-season-1",
+      "file": "what-if-season-1.jpg"
+    },
+    {
+      "slug": "what-if-season-2",
+      "file": "what-if-season-2.jpg"
+    },
+    {
+      "slug": "what-if-season-3",
+      "file": "what-if-season-3.jpg"
+    },
+    {
+      "slug": "wonder-man",
+      "file": "wonder-man.jpg"
+    },
+    {
+      "slug": "your-friendly-neighborhood-spider-man-season-1",
+      "file": "your-friendly-neighborhood-spider-man-season-1.jpg"
+    }
+  ],
+  "missing": [
+    {
+      "slug": "daredevil-born-again-season-2",
+      "title": "Daredevil: Born Again",
+      "year": 2026,
+      "kind": "series",
+      "reason": "type mismatch: Daredevil: Born Again Official Podcast (2026, movie)"
+    },
+    {
+      "slug": "loki-season-2",
+      "title": "Loki",
+      "year": 2023,
+      "kind": "series",
+      "reason": "type mismatch: Loki and Me (2023, movie)"
+    },
+    {
+      "slug": "your-friendly-neighborhood-spider-man-season-2",
+      "title": "Your Friendly Neighborhood Spider-Man",
+      "year": 2027,
+      "kind": "series",
+      "reason": "Movie not found!"
+    }
+  ],
+  "errors": []
+}
