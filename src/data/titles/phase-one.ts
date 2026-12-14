@@ -4,7 +4,7 @@ export const phaseOneTitles: Title[] = [
   {
     slug: "iron-man",
     kind: "movie",
-    number: 1,
+    number: 11,
     title: "Iron Man",
     titleFa: "آیرون‌من",
     releaseDate: "2008-05-02",
@@ -27,7 +27,7 @@ export const phaseOneTitles: Title[] = [
   {
     slug: "the-incredible-hulk",
     kind: "movie",
-    number: 2,
+    number: 12,
     title: "The Incredible Hulk",
     titleFa: "هالک باورنکردنی",
     releaseDate: "2008-06-13",
@@ -50,7 +50,7 @@ export const phaseOneTitles: Title[] = [
   {
     slug: "iron-man-2",
     kind: "movie",
-    number: 3,
+    number: 14,
     title: "Iron Man 2",
     titleFa: "آیرون‌من ۲",
     releaseDate: "2010-05-07",
@@ -74,7 +74,7 @@ export const phaseOneTitles: Title[] = [
   {
     slug: "thor",
     kind: "movie",
-    number: 4,
+    number: 15,
     title: "Thor",
     titleFa: "ثور",
     releaseDate: "2011-05-06",
@@ -98,7 +98,7 @@ export const phaseOneTitles: Title[] = [
   {
     slug: "captain-america-the-first-avenger",
     kind: "movie",
-    number: 5,
+    number: 17,
     title: "Captain America: The First Avenger",
     titleFa: "کاپیتان آمریکا: نخستین انتقام‌جو",
     releaseDate: "2011-07-22",
@@ -122,7 +122,7 @@ export const phaseOneTitles: Title[] = [
   {
     slug: "the-avengers",
     kind: "movie",
-    number: 6,
+    number: 18,
     title: "The Avengers",
     titleFa: "انتقام‌جویان",
     releaseDate: "2012-05-04",

@@ -4,7 +4,7 @@ export const phaseTwoTitles: Title[] = [
   {
     slug: "iron-man-3",
     kind: "movie",
-    number: 7,
+    number: 20,
     title: "Iron Man 3",
     titleFa: "آیرون‌من ۳",
     releaseDate: "2013-05-03",
@@ -29,7 +29,7 @@ export const phaseTwoTitles: Title[] = [
   {
     slug: "thor-the-dark-world",
     kind: "movie",
-    number: 8,
+    number: 22,
     title: "Thor: The Dark World",
     titleFa: "ثور: دنیای تاریک",
     releaseDate: "2013-11-08",
@@ -54,7 +54,7 @@ export const phaseTwoTitles: Title[] = [
   {
     slug: "captain-america-the-winter-soldier",
     kind: "movie",
-    number: 9,
+    number: 23,
     title: "Captain America: The Winter Soldier",
     titleFa: "کاپیتان آمریکا: سرباز زمستان",
     releaseDate: "2014-04-04",
@@ -80,7 +80,7 @@ export const phaseTwoTitles: Title[] = [
   {
     slug: "guardians-of-the-galaxy",
     kind: "movie",
-    number: 10,
+    number: 26,
     title: "Guardians of the Galaxy",
     titleFa: "نگهبانان کهکشان",
     releaseDate: "2014-08-01",
@@ -106,7 +106,7 @@ export const phaseTwoTitles: Title[] = [
   {
     slug: "avengers-age-of-ultron",
     kind: "movie",
-    number: 11,
+    number: 27,
     title: "Avengers: Age of Ultron",
     titleFa: "انتقام‌جویان: عصر آلترون",
     releaseDate: "2015-05-01",
@@ -134,7 +134,7 @@ export const phaseTwoTitles: Title[] = [
   {
     slug: "ant-man",
     kind: "movie",
-    number: 12,
+    number: 28,
     title: "Ant-Man",
     titleFa: "مرد مورچه‌ای",
     releaseDate: "2015-07-17",
