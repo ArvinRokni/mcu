@@ -436,7 +436,10 @@ function createScene({
         for (const squeeze of [1, 0.62, 0.3, 0]) {
           world.set(center.x + anchor.x * size.x * squeeze, anchorY, anchorZ);
           raycaster.set(camera.position, surface.copy(world).sub(camera.position).normalize());
-          const hit = raycaster.intersectObject(subject, true)[0];
+          // Only meshes count: a line's pick radius is one unit in three.js, so an
+          // edge outline would swallow every nearby ray and pull all the dots onto
+          // the same point.
+          const hit = raycaster.intersectObject(subject, true).find((item) => item.object instanceof T.Mesh);
 
           if (hit) {
             world.copy(hit.point);
@@ -460,6 +463,7 @@ function createScene({
         y: (-projected.y * 0.5 + 0.5) * height,
         shown: facing && onScreen,
       };
+
 
       if (screens[index].shown) {
         buckets[screens[index].x < width / 2 ? "left" : "right"].push(index);
