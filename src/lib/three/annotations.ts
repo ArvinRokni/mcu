@@ -59,15 +59,17 @@ const FALLBACK: Slot[] = [
 
 /** Props (gear, artifacts, places) get anchors spread over their front face. */
 const PROP_SLOTS: PartAnchor[] = [
-  { x: 0, y: 0.84, z: 0.92 },
-  { x: 0.4, y: 0.6, z: 0.78 },
-  { x: -0.4, y: 0.44, z: 0.8 },
-  { x: 0.3, y: 0.24, z: 0.88 },
-  { x: -0.3, y: 0.14, z: 0.88 },
-  { x: 0.42, y: 0.82, z: 0.24 },
-  { x: -0.42, y: 0.26, z: 0.46 },
-  { x: 0.06, y: 0.5, z: 0.97 },
-  { x: -0.18, y: 0.7, z: 0.36 },
+  // The first three run down the object's axis, which is where its head, body
+  // and base usually are; later parts spread out.
+  { x: 0, y: 0.82, z: 0.58 },
+  { x: 0, y: 0.5, z: 0.58 },
+  { x: 0, y: 0.2, z: 0.58 },
+  { x: 0.26, y: 0.66, z: 0.5 },
+  { x: -0.22, y: 0.3, z: 0.5 },
+  { x: 0.08, y: 0.92, z: 0.45 },
+  { x: -0.08, y: 0.08, z: 0.45 },
+  { x: 0.16, y: 0.38, z: 0.5 },
+  { x: -0.16, y: 0.78, z: 0.5 },
 ];
 
 function preferredSlot(part: EntityPart): Slot | null {

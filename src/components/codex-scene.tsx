@@ -427,25 +427,29 @@ function createScene({
       // Land the dot on the closest visible surface, so the line ends on the part
       // instead of in the air next to it. Narrow props are hit by walking the
       // anchor back toward the model's axis until the ray finds geometry.
+      let snapped = false;
+
       if (anchor.z >= 0.3) {
         const anchorY = world.y;
         const anchorZ = world.z;
-        let hit: ThreeNS.Intersection | undefined;
 
         for (const squeeze of [1, 0.62, 0.3, 0]) {
           world.set(center.x + anchor.x * size.x * squeeze, anchorY, anchorZ);
           raycaster.set(camera.position, surface.copy(world).sub(camera.position).normalize());
-          hit = raycaster.intersectObject(subject, true)[0];
+          const hit = raycaster.intersectObject(subject, true)[0];
 
           if (hit) {
             world.copy(hit.point);
+            snapped = true;
             break;
           }
         }
       }
 
+      // A snapped dot lies on the surface the camera can see, so it is never on
+      // the far side. Unsapped anchors (capes, wings) keep the hemisphere test.
       relative.copy(world).sub(center).normalize();
-      const facing = relative.dot(cameraDirection) > -0.06;
+      const facing = snapped || relative.dot(cameraDirection) > -0.06;
 
       projected.copy(world).project(camera);
       const onScreen =
