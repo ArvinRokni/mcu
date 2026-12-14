@@ -29,7 +29,7 @@ const RULES: { test: RegExp; slot: Slot }[] = [
     test: /دست|دستک|پنجه|مچ|بازو|gauntlet|repulsor|palm|hand|wrist|glove|claw|blaster/i,
     slot: "handRight",
   },
-  { test: /کمر|کمربند|belt|waist|مخزن|reservoir|پیم|pym/i, slot: "waist" },
+  { test: /کمر|کمربند|belt|waist|مخزن|reservoir|پیم|pym|دیسک|disc/i, slot: "waist" },
   {
     test: /پا|چکمه|ران|ساق|boot|leg|thigh|foot|heel|thruster|پیشران/i,
     slot: "footRight",
@@ -106,6 +106,15 @@ export function getPartAnchors(
       return SLOTS[preferred];
     }
 
+    // A second part in the same region stays in that region, nudged sideways, so
+    // "size discs" keeps pointing at the belt instead of jumping to a hand.
+    if (preferred) {
+      return {
+        ...SLOTS[preferred],
+        x: SLOTS[preferred].x + (used.size % 2 === 0 ? 0.09 : -0.09),
+      };
+    }
+
     const free = FALLBACK.find((slot) => !used.has(slot));
 
     if (free) {
@@ -113,12 +122,6 @@ export function getPartAnchors(
       return SLOTS[free];
     }
 
-    // More parts than slots: stack the extra anchors slightly off their preferred spot.
-    const slot = preferred ?? "chest";
-    return {
-      x: SLOTS[slot].x + (used.size % 2 === 0 ? 0.08 : -0.08),
-      y: SLOTS[slot].y,
-      z: SLOTS[slot].z,
-    };
+    return SLOTS[preferred ?? "chest"];
   });
 }

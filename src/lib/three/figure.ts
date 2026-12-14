@@ -299,6 +299,28 @@ export function buildFigure(T: Three, style: FigureStyle): Group {
     add(torsoGroup, new T.BoxGeometry(0.062, 0.052, 0.014), mats.accent, [0, 0.045, 0.1 * dims.depth]);
   }
 
+  if (features.has("antBelt")) {
+    // Pym particle canister on the hip and a row of size discs along the belt.
+    add(
+      torsoGroup,
+      new T.CylinderGeometry(0.026, 0.026, 0.064, 18),
+      mats.metal,
+      [-0.152, 0.02, -0.012],
+      [0, 0, Math.PI / 2],
+    );
+    add(torsoGroup, new T.CylinderGeometry(0.03, 0.03, 0.012, 18), mats.accent, [-0.184, 0.02, -0.012], [0, 0, Math.PI / 2]);
+
+    for (let disc = 0; disc < 3; disc += 1) {
+      add(
+        torsoGroup,
+        new T.CylinderGeometry(0.021, 0.021, 0.007, 18),
+        disc === 1 ? mats.secondary : mats.metal,
+        [0.132 - disc * 0.052, 0.052, 0.118 * dims.depth],
+        [Math.PI / 2, 0, 0],
+      );
+    }
+  }
+
   const shoulderY = 0.935 + 0.442;
   const forearms: Record<string, Group> = {};
   const hands: Record<string, Group> = {};

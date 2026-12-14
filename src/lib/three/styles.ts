@@ -28,6 +28,7 @@ export type FigureFeature =
   | "skirt"
   | "shoulderPads"
   | "belt"
+  | "antBelt"
   | "bareChest"
   | "beard"
   | "hair"
@@ -227,7 +228,7 @@ const styles: Record<string, FigureStyle> = {
     secondary: "#b01423",
     accent: "#7fe8ff",
     headgear: "ant",
-    features: ["belt"],
+    features: ["belt", "antBelt"],
     metalness: 0.7,
     roughness: 0.35,
   },
