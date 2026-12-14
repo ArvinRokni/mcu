@@ -2,7 +2,27 @@
 FROM docker.arvancloud.ir/node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+
+# The committed lockfile resolves every tarball from the internal Nexus
+# registry, which a server outside the company network cannot reach, so the URLs
+# are rewritten to the registry used for this build. NPM_REGISTRY accepts a
+# space-separated list and the first one that installs wins, which keeps the same
+# Dockerfile usable on the office network and on a public host.
+ARG NPM_REGISTRY=https://registry.npmjs.org
+ARG NPM_STRICT_SSL=true
+RUN cp package-lock.json /tmp/lock.orig.json \
+ && for registry in $NPM_REGISTRY; do \
+      registry="${registry%/}"; \
+      echo "Installing dependencies from $registry"; \
+      cp /tmp/lock.orig.json package-lock.json; \
+      sed -i "s#https://nexus3.dotin.ir/repository/Dotin-NPM#${registry}#g" package-lock.json; \
+      if npm ci --no-audit --no-fund --registry "$registry" --strict-ssl="$NPM_STRICT_SSL"; then \
+        rm -f /tmp/lock.orig.json; \
+        break; \
+      fi; \
+      rm -rf node_modules; \
+    done \
+ && test -d node_modules/next
 
 ##### Stage 2: build the app #####
 FROM docker.arvancloud.ir/node:22-alpine AS builder

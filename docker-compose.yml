@@ -8,6 +8,10 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_SITE_URL: "${NEXT_PUBLIC_SITE_URL:-https://mcu.ctrlspace.ir}"
+        # The lockfile points at the internal Nexus; list the registries the
+        # build host can reach, space separated. The first working one is used.
+        NPM_REGISTRY: "${NPM_REGISTRY:-https://registry.npmjs.org}"
+        NPM_STRICT_SSL: "${NPM_STRICT_SSL:-true}"
     <<: *common
     container_name: mcu_app
     environment:
