@@ -1,7 +1,5 @@
-const faNumberFormatter = new Intl.NumberFormat("fa-IR");
-
-// Years and other codes must not gain a thousands separator (۲٬۰۱۶).
-const faPlainNumberFormatter = new Intl.NumberFormat("fa-IR", { useGrouping: false });
+// No thousands separator anywhere: a year like 2015 must read ۲۰۱۵, not ۲٬۰۱۵.
+const faNumberFormatter = new Intl.NumberFormat("fa-IR", { useGrouping: false });
 
 const faDateFormatter = new Intl.DateTimeFormat("fa-IR", {
   year: "numeric",
@@ -25,8 +23,9 @@ export function formatFaNumber(value: number): string {
   return faNumberFormatter.format(value);
 }
 
+/** Kept as a named helper for years and other codes that read as labels. */
 export function formatFaDigits(value: number): string {
-  return faPlainNumberFormatter.format(value);
+  return faNumberFormatter.format(value);
 }
 
 export function formatFaDate(isoDate: string): string {
