@@ -169,6 +169,32 @@ async function request(url: URL, init: RequestInit): Promise<Response> {
   }
 }
 
+/**
+ * Pod compares `redirect_uri` with the address registered for the client as a
+ * literal string and does not decode the query string; a percent-encoded value
+ * is rejected with "Redirect URI معتبر نمی باشد". `:` and `/` are legal inside
+ * a query, so the value can travel as written. Query strings, fragments and
+ * credentials are refused here, which is the only way a raw value could end the
+ * parameter early or append parameters of its own.
+ */
+function plainRedirect(value: string): string | null {
+  try {
+    const url = new URL(value);
+
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return null;
+    }
+
+    if (url.search || url.hash || url.username || url.password) {
+      return null;
+    }
+
+    return `${url.origin}${url.pathname}`;
+  } catch {
+    return null;
+  }
+}
+
 export function authorizeUrl(options: {
   redirectUri: string;
   state: string;
@@ -180,10 +206,16 @@ export function authorizeUrl(options: {
     throw new PodError("Pod SSO is not configured", 503);
   }
 
+  const redirect = plainRedirect(options.redirectUri);
+
+  if (!redirect) {
+    throw new PodError("Pod SSO received an unusable redirect URI", 503);
+  }
+
   const url = new URL(current.authorize);
+  url.searchParams.delete("redirect_uri");
   url.searchParams.set("response_type", "code");
   url.searchParams.set("client_id", current.clientId);
-  url.searchParams.set("redirect_uri", options.redirectUri);
   url.searchParams.set("state", options.state);
 
   if (current.scope) {
@@ -195,7 +227,9 @@ export function authorizeUrl(options: {
     url.searchParams.set("code_challenge", options.codeChallenge);
   }
 
-  return url.toString();
+  const rest = url.searchParams.toString();
+
+  return `${url.origin}${url.pathname}?redirect_uri=${redirect}${rest ? `&${rest}` : ""}`;
 }
 
 export async function exchangeCode(options: {
