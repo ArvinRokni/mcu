@@ -41,10 +41,14 @@ docker compose up -d --build
 
 ایمیج سه‌مرحله‌ای است (`Dockerfile`): نصب وابستگی‌ها، `npm run build`، و اجرای `npm start` روی `node:22-alpine`. مسیر `docker.arvancloud.ir` برای ایمیج پایه استفاده می‌شود چون Docker Hub از بعضی شبکه‌ها فیلتر است؛ اگر شبکه‌تان به Docker Hub دسترسی دارد می‌توانید هر سه `FROM` را به `node:22-alpine` برگردانید.
 
-`package-lock.json` همهٔ بسته‌ها را از رجیستری داخلی Nexus می‌گیرد. مرحلهٔ نصب، این آدرس‌ها را پیش از `npm ci` به رجیستری زمان ساخت عوض می‌کند؛ فهرست رجیستری‌ها را با `NPM_REGISTRY` بدهید (با فاصله جدا شود، اولی که جواب بدهد استفاده می‌شود):
+`package-lock.json` همهٔ بسته‌ها را از رجیستری داخلی `nexus3.dotin.ir` می‌گیرد که از بیرون شبکهٔ شرکت دیده نمی‌شود. مرحلهٔ نصب، این آدرس‌ها را پیش از `npm ci` به رجیستری زمان ساخت عوض می‌کند، پس سرور بیرونی به Nexus وابسته نیست. با `NPM_REGISTRY` می‌توانید رجیستری را عوض کنید؛ چند آدرس را با فاصله بدهید تا اولی که جواب می‌دهد استفاده شود:
 
 ```bash
+# سرور بیرونی (پیش‌فرض)
 NPM_REGISTRY="https://registry.npmjs.org" docker compose build
+
+# داخل شبکهٔ شرکت
+NPM_REGISTRY="https://nexus3.dotin.ir/repository/Dotin-NPM" NPM_STRICT_SSL=false docker compose build
 ```
 
 اگر رجیستری‌تان گواهی self-signed دارد، `NPM_STRICT_SSL=false` را هم ست کنید. سرویس به شبکهٔ خارجی `edgenet` وصل می‌شود؛ اگر روی سرور وجود ندارد، اول `docker network create edgenet` را اجرا کنید.
