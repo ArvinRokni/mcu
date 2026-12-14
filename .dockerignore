@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.gitea
+.env*
+!.env.example
+mcu.html
+tsconfig.tsbuildinfo
+npm-debug.log*
