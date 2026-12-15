@@ -3,17 +3,18 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Pointer glow for the timeline: follows the cursor and takes the accent colour
- * of the phase under it, so the light matches where you are in the list.
+ * Pointer glow for the timeline. It is a viewport-sized light layer above the
+ * cards, so the light is visible anywhere over the list and takes the accent
+ * colour of the phase under the cursor.
  */
 export function TimelineSpotlight() {
   const layerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const layer = layerRef.current;
-    const host = layer?.parentElement;
+    const section = layer?.closest<HTMLElement>("#timeline");
 
-    if (!layer || !host) {
+    if (!layer || !section) {
       return;
     }
 
@@ -28,49 +29,51 @@ export function TimelineSpotlight() {
     let frame = 0;
     let clientX = 0;
     let clientY = 0;
+    let accent = "";
 
     const paint = () => {
       frame = 0;
-      const rect = host.getBoundingClientRect();
-      layer.style.setProperty("--spot-x", `${clientX - rect.left}px`);
-      layer.style.setProperty("--spot-y", `${clientY - rect.top}px`);
+      layer.style.setProperty("--spot-x", `${clientX}px`);
+      layer.style.setProperty("--spot-y", `${clientY}px`);
     };
 
     const onMove = (event: PointerEvent) => {
+      const bounds = section.getBoundingClientRect();
+      const inside = event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+
+      layer.classList.toggle("is-active", inside);
+
+      if (!inside) {
+        return;
+      }
+
       clientX = event.clientX;
       clientY = event.clientY;
 
       const target = event.target instanceof Element ? event.target : null;
       const block = target?.closest<HTMLElement>(".phase-block");
-      const accent = block
+      const next = block
         ? getComputedStyle(block).getPropertyValue("--accent").trim()
         : "";
 
-      if (accent) {
-        layer.style.setProperty("--spot-accent", accent);
+      if (next && next !== accent) {
+        accent = next;
+        layer.style.setProperty("--spot-accent", next);
       }
-
-      layer.classList.add("is-active");
 
       if (!frame) {
         frame = window.requestAnimationFrame(paint);
       }
     };
 
-    const onLeave = () => {
-      layer.classList.remove("is-active");
-    };
-
-    host.addEventListener("pointermove", onMove, { passive: true });
-    host.addEventListener("pointerleave", onLeave);
+    window.addEventListener("pointermove", onMove, { passive: true });
 
     return () => {
       if (frame) {
         window.cancelAnimationFrame(frame);
       }
 
-      host.removeEventListener("pointermove", onMove);
-      host.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("pointermove", onMove);
     };
   }, []);
 

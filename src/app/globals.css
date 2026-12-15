@@ -22,7 +22,8 @@
   --muted: #9b9bad;
   --mcu-red: #e62429;
   --mcu-gold: #f5c451;
-  --container: 1200px;
+  /* The layout fills the window; these are only breathing gutters. */
+  --page-gutter: clamp(1rem, 2.5vw, 3rem);
   --header-h: 72px;
   /* Effective header height for anchor offsets; the mobile nav adds a row. */
   --header-offset: var(--header-h);
@@ -133,14 +134,24 @@ svg {
 }
 
 .container {
-  width: min(100% - 2.5rem, var(--container));
+  /* Tailwind ships a `.container` utility with its own max-width; the layout
+     here is meant to fill the window, so opt out of it. */
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: none;
   margin-inline: auto;
 }
 
 @media (max-width: 640px) {
   .container {
-    width: min(100% - 1.5rem, var(--container));
+    width: calc(100% - 1.75rem);
   }
+}
+
+/* The shell is full-bleed, but a detail page is a reading page: its synopsis,
+   info grid and cast list would stretch into unreadable lines on a wide monitor,
+   so those pages keep a comfortable measure inside the same full-width shell. */
+.detail-page > .container {
+  width: min(1440px, 100% - 2 * var(--page-gutter));
 }
 
 .cosmos {
