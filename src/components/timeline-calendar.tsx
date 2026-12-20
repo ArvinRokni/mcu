@@ -185,8 +185,6 @@ export function TimelineCalendar() {
         childList: true,
         subtree: true,
         characterData: true,
-        // The toolbar collapses into a shorter pinned bar, which shifts the
-        // whole list; re-measure when that class flips.
         attributes: true,
         attributeFilter: ["class", "style"],
       });
