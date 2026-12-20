@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { HeaderSearch } from "@/components/header-search";
 import { AccountMenu } from "@/components/account-menu";
 import { ArrowLeftIcon, LogoIcon } from "@/components/icons";
-import { releasedTitles } from "@/data/titles";
+import { releasedTitles, titles } from "@/data/titles";
 import { getTitleHref } from "@/lib/media";
 
 const navItems = [
@@ -11,6 +12,15 @@ const navItems = [
   { href: "/#sagas", label: "ساگاها" },
   { href: "/#about", label: "درباره" },
 ];
+
+const searchItems = titles.map((item) => ({
+  href: getTitleHref(item),
+  title: item.title,
+  titleFa: item.titleFa,
+  detail: item.kind === "series"
+    ? `فصل ${item.seasonNumber.toLocaleString("fa-IR")}`
+    : item.releaseDate.slice(0, 4),
+}));
 
 export function SiteHeader() {
   const latest = releasedTitles[releasedTitles.length - 1];
@@ -41,6 +51,7 @@ export function SiteHeader() {
               <ArrowLeftIcon aria-hidden="true" />
             </Link>
           ) : null}
+          <HeaderSearch items={searchItems} />
           <AccountMenu />
         </div>
       </div>
